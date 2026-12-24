@@ -1,0 +1,67 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:L;font-weight:400;src:url(lexend-latin-400-normal.woff2)}@font-face{font-family:L;font-weight:700;src:url(lexend-latin-700-normal.woff2)}@font-face{font-family:N;src:url(noto-nastaliq-urdu-arabic-700-normal.woff2)}body{margin:0;background:#000}</style><canvas id=c width=1920 height=1080></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d'),R=Math.PI/180,W=1220;
+const BL='#5aa2ff',RD='#ff7a55',WH='#fff6dc',el=14,E=[400,800];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ea=(t,a,d=.8)=>{const k=cl((t-a)/d);return k*k*(3-2*k)};
+const P=(p,a,r)=>[p[0]+r*Math.cos(a*R),p[1]-r*Math.sin(a*R)];
+const SUN=P(E,el,780),N=P(E,el+11,520),O=P(E,98,470);
+function T(s,X,Y,z,col,al='center',f='L',w=700){x.font=`${w} ${z}px ${f=='N'?'L,N':f}`;x.fillStyle=col;x.textAlign=al;x.direction=f=='N'?'rtl':'ltr';x.fillText(s,X,Y)}
+const U=(s,X,Y,z,col,al='center')=>T(s,X,Y,z,col,al,'N',400);
+// ray from a to b that grows with k (0..1), with moving dashes
+function ray(a,b,col,k,t,w=6,al=1,head=1){if(k<=0)return;const e=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];x.save();x.globalAlpha=al*.35;x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(...a);x.lineTo(...e);x.stroke();x.globalAlpha=al;x.setLineDash([24,22]);x.lineDashOffset=-t*110;x.stroke();x.setLineDash([]);
+ if(head&&k>.98){const g=Math.atan2(b[1]-a[1],b[0]-a[0]);x.fillStyle=col;x.beginPath();x.moveTo(e[0]+12*Math.cos(g),e[1]+12*Math.sin(g));for(const s of[2.5,-2.5])x.lineTo(e[0]+17*Math.cos(g+s),e[1]+17*Math.sin(g+s));x.fill()}x.restore()}
+const inc=(p,o)=>{const L=(W-p[0])/Math.cos(el*R);const q=P(p,el,L);return[[q[0],q[1]+o],[p[0],p[1]+o]]};
+let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;const dust=[...Array(150)].map(()=>[rn()*W,110+rn()*700,1.5+rn()*3]);
+function grain(p,k){if(k<=0)return;x.save();x.globalAlpha=k;x.fillStyle='#e0a066';x.strokeStyle='#ffe2b8';x.lineWidth=3;x.beginPath();for(let i=0;i<9;i++){const r=20+(i*7%5)*2,a=i*40*R;x.lineTo(p[0]+r*Math.cos(a),p[1]+r*Math.sin(a))}x.closePath();x.fill();x.stroke();x.restore()}
+// forward direction of sunlight = 180+el (math angle)
+const F=180+el;
+function fan(p,list,col,k,t,toEye,w){list.forEach(([d,r])=>ray(p,P(p,F+d,r),col,k,t,w||4,toEye==null?.95:.5));}
+function person(){x.strokeStyle='#fff';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(400,828);x.lineTo(400,890);x.moveTo(400,890);x.lineTo(380,926);x.moveTo(400,890);x.lineTo(420,926);x.moveTo(374,856);x.lineTo(426,856);x.stroke();x.fillStyle='#0a1226';x.beginPath();x.arc(400,800,26,0,7);x.fill();x.lineWidth=5;x.stroke();x.fillStyle='#fff';x.beginPath();x.ellipse(404,800,15,9,0,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(409,800,6,0,7);x.fill()}
+function view(sun,blue,red){const X=1260,Y=130,w=620,h=430,sx=X+w*.62,sy=Y+h*.66;x.save();x.beginPath();x.roundRect(X,Y,w,h,22);x.clip();x.fillStyle='#141020';x.fillRect(X,Y,w,h);
+ x.globalAlpha=red;let g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,'#6b3f33');g.addColorStop(1,'#c07c55');x.fillStyle=g;x.fillRect(X,Y,w,h);
+ x.globalAlpha=blue;g=x.createRadialGradient(sx,sy,10,sx,sy,215);g.addColorStop(0,'rgba(190,220,255,1)');g.addColorStop(.3,'rgba(120,165,225,.75)');g.addColorStop(.65,'rgba(110,145,195,.35)');g.addColorStop(1,'rgba(95,140,205,0)');x.fillStyle=g;x.fillRect(X,Y,w,h);
+ x.globalAlpha=sun;x.fillStyle='#f6fbff';x.beginPath();x.arc(sx,sy,20,0,7);x.fill();x.globalAlpha=1;
+ x.fillStyle='#4a2418';x.beginPath();x.moveTo(X,Y+h);x.lineTo(X,Y+h-62);x.quadraticCurveTo(X+w*.3,Y+h-98,X+w*.6,Y+h-60);x.quadraticCurveTo(X+w*.85,Y+h-40,X+w,Y+h-66);x.lineTo(X+w,Y+h);x.fill();x.restore();x.strokeStyle='#ffd9a8';x.lineWidth=3;x.beginPath();x.roundRect(X,Y,w,h,22);x.stroke();return[sx,sy]}
+function bars(Y,title,b,r,k){if(k<=0)return;x.save();x.globalAlpha=k;U(title,1870,Y,30,'#fff','right');[['Blue',BL,b],['Red',RD,r]].forEach(([n,col,v],i)=>{const y=Y+28+i*42;T(n,1262,y+23,25,col,'left');x.fillStyle='#24304f';x.beginPath();x.roundRect(1350,y,520,28,14);x.fill();x.fillStyle=col;x.beginPath();x.roundRect(1350,y,Math.max(28,520*v*k),28,14);x.fill()});x.restore()}
+const caps=[[0,5,'سورج کی روشنی براہ راست آنکھ میں آئی، تو سورج نظر آیا'],
+[5,11,'اب سورج کے قریب والی سمت میں dust کا ایک ذرہ دیکھیں'],
+[11,17,'Blue تھوڑی سی مڑتی ہے، اس لیے زیادہ تر آنکھ میں آ جاتی ہے'],
+[17,24,'Red ہر طرف پھیل جاتی ہے، اس لیے یہاں سے آنکھ میں کم آتی ہے'],
+[24,30,'اب سورج سے دور، اوپر والے آسمان کا ایک ذرہ دیکھیں'],
+[30,36,'Blue آگے کی طرف نکل گئی، آنکھ میں نہیں آئی'],
+[36,42,'Red پھیلی، تو اس کا کچھ حصہ آنکھ میں آ گیا'],
+[42,49,'سورج کے قریب Blue زیادہ آتی ہے، باقی آسمان سے Red زیادہ'],
+[49,56,'اس لیے سورج کے گرد نیلا، اور باقی آسمان سرخی مائل نظر آتا ہے']];
+const DUR=56;
+function draw(t){x.globalAlpha=1;x.fillStyle='#0a1226';x.fillRect(0,0,1920,1080);
+ x.save();x.beginPath();x.rect(0,0,W,940);x.clip();let g=x.createLinearGradient(0,0,0,930);g.addColorStop(0,'#1d1420');g.addColorStop(1,'#432a24');x.fillStyle=g;x.fillRect(0,0,W,940);
+ dust.forEach(d=>{x.fillStyle='rgba(224,160,102,.35)';x.beginPath();x.arc((d[0]+t*3)%W,d[1],d[2],0,7);x.fill()});
+ x.fillStyle='#7a3a22';x.beginPath();x.moveTo(0,940);x.lineTo(0,925);x.quadraticCurveTo(500,905,W,930);x.lineTo(W,940);x.fill();
+ // sun
+ g=x.createRadialGradient(...SUN,20,...SUN,95);g.addColorStop(0,'rgba(255,246,220,.8)');g.addColorStop(1,'rgba(255,246,220,0)');x.fillStyle=g;x.fillRect(SUN[0]-100,SUN[1]-100,200,200);x.fillStyle='#fffaf0';x.beginPath();x.arc(...SUN,40,0,7);x.fill();
+ const B=t>=5&&t<24,C=t>=24&&t<42,Dd=t>=42;
+ const eye=p=>{const d=Math.hypot(p[0]-E[0],p[1]-E[1]),k=(d-34)/d;return[p[0]+(E[0]-p[0])*k,p[1]+(E[1]-p[1])*k]};
+ ray(SUN,eye(SUN),WH,ea(t,.6,1.6),t,7,t<5?1:.28);
+ if(B||Dd){const s=Dd?41:0;const kb=Dd?1:ea(t,11,1.6),kr=Dd?1:ea(t,17.2,1.6),ki=Dd?1:ea(t,6.5,1.5);const[a,b]=inc(N,-7),[a2,b2]=inc(N,7);
+  ray(a,b,BL,ki,t,6,1,0);ray(a2,b2,RD,ki,t,6,1,0);
+  const db=t>=17&&!Dd?.35:1; // narrow blue fan, all near the eye direction
+  x.save();x.globalAlpha=db;[[4,470],[18,470]].forEach(([d,r])=>ray(N,P(N,F+d,r),BL,kb,t,5,db*.75));ray(N,eye(N),BL,kb,t,9,db);x.restore();
+  if(!Dd||1){[[-120,190],[-85,200],[-50,220],[45,220],[80,200],[115,180]].forEach(([d,r])=>ray(N,P(N,F+d,r),RD,kr,t,5,Dd?.45:.9));
+   const q=eye(N);ray([N[0],N[1]+16],[q[0]+6,q[1]+14],RD,kr,t,3,.8)}grain(N,ea(t,5.2))}
+ if(C||Dd){const kb=Dd?1:ea(t,30,1.6),kr=Dd?1:ea(t,36,1.6),ki=Dd?1:ea(t,25.5,1.5);const[a,b]=inc(O,-7),[a2,b2]=inc(O,7);
+  ray(a,b,BL,ki,t,6,1,0);ray(a2,b2,RD,ki,t,6,1,0);
+  [-9,0,9].forEach(d=>ray(O,P(O,F+d,300),BL,kb,t,6,Dd?.6:(t>=36?.45:1)));
+  [[-120,190],[-80,200],[-40,230],[40,230],[125,190]].forEach(([d,r])=>ray(O,P(O,F+d,r),RD,kr,t,5,Dd?.45:.7));ray(O,eye(O),RD,kr,t,9,1);grain(O,Dd?1:ea(t,24.2))}
+ person();x.restore();
+ T('Sun',SUN[0],SUN[1]+78,28,'#fff4cc');U('دیکھنے والا',505,893,28,'#fff','left');
+ if(B||Dd)U('dust کا ذرہ',N[0]+95,N[1]-62,26,'#ffd9a8');
+ if(C)U('dust کا ذرہ',O[0]+110,O[1]+72,26,'#ffd9a8');
+ U('مارس پر sunset نیلا کیوں؟',W-30,80,42,'#ffd9a8','right');
+ const vb=ea(t,12.6,2),vr=ea(t,37.6,2),v=[ea(t,2.2),vb,vr];U('دیکھنے والے کو کیا نظر آتا ہے',1570,88,34,'#fff');const s=view(...v);
+ if(B||Dd){const k=B?ea(t,5.5):ea(t,42);x.save();x.globalAlpha=k;x.strokeStyle=BL;x.lineWidth=5;x.setLineDash([12,9]);x.beginPath();x.arc(s[0],s[1],92,0,7);x.stroke();x.restore()}
+ if(C){x.save();x.globalAlpha=ea(t,24.5);x.strokeStyle=RD;x.lineWidth=5;x.setLineDash([12,9]);x.beginPath();x.roundRect(1290,155,250,120,16);x.stroke();x.restore()}
+ bars(636,'سورج کے قریب والی سمت سے',.85,.3,ea(t,18.5,1.2));bars(786,'باقی آسمان سے',.1,.55,ea(t,37.6,1.2));
+ if(t>18.5)U('یہ خاکہ سمجھانے کے لیے ہے، اصل پیمائش نہیں',1570,925,22,'#a9b6d3');
+ // captions
+ x.fillStyle='#000814';x.fillRect(0,940,1920,140);const q=caps.find(q=>t>=q[0]&&t<q[1])||caps.at(-1);x.globalAlpha=Math.min(ea(t,q[0],.35),t>q[1]-.25&&q[1]<DUR?cl((q[1]-t)/.25):1);U(q[2],960,1025,46,'#fff');x.globalAlpha=1}
+window.ready=Promise.all(['700 30px L','400 30px L'].map(f=>document.fonts.load(f)).concat(document.fonts.load('30px N','مارس'))).then(()=>draw(0));
+</script>
