@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why objects have colour</title>
+<meta name="claude:search" content="An interactive physics simulation of how we see the colour of objects. Choose a red apple, blue book, green leaf, white paper or black cloth, then change the lamp to white, red, green or blue light or switch it off. Moving rays show which colours are absorbed and which are reflected to the eye. Dark classroom scene with a guided demo and exam questions on absorption and reflection of light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#081226;--panel:#0f1d3a;--ink:#eef3ff;--mute:#a9b6d3;--acc:#ff8a3d;--line:#2c4170}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 6px}
+h2{font-size:24px;line-height:1.2;margin:40px 0 10px}
+h3{font-size:18px;margin:22px 0 6px;color:var(--acc)}
+p{margin:0;max-width:70ch}
+header p{color:var(--mute);margin-bottom:14px}
+#stage{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#070b16}
+#stage:fullscreen{border:0;border-radius:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:100%;height:auto}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+#say{font-size:20px;line-height:1.4;font-weight:600;margin:14px 0 6px;min-height:2.8em;max-width:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.row span{width:64px;color:var(--mute)}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b0d02;font-weight:600}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#rows{display:none;margin-top:12px}
+#rows div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){#rows{display:block}.row span{width:100%}}
+.note{color:var(--mute);margin-top:14px;font-size:15px}
+ol{padding-left:24px;margin:0;max-width:80ch}li{margin:0 0 12px}
+details{margin-top:4px;color:var(--mute)}summary{cursor:pointer;color:#8fc0ff;min-height:32px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Why objects have colour</h1>
+<p>An object absorbs some colours of light and reflects the rest. We see the colours that it reflects to our eyes.</p>
+</header>
+<div id="stage"><canvas id="cv" role="img" aria-label="A lamp shines on an object. Some colours are absorbed and others are reflected to an eye."></canvas></div>
+<p id="say" aria-live="polite"></p>
+<div class="row" id="objs" role="group" aria-label="Object"><span>Object</span></div>
+<div class="row" id="lamps" role="group" aria-label="Light"><span>Light</span></div>
+<div class="row"><span>Play</span>
+<button id="demo">Play demo</button><button id="play">Pause</button><button id="labels" aria-pressed="true">Labels</button><button id="full">Full screen</button></div>
+<div id="rows"></div>
+<p class="note">Simplified: a real red apple also reflects a little of the other colours. Keys: 1–5 object, W R G B light, O light off, D demo, Space pause, L labels, F full screen.</p>
+
+<h2>Questions for the exam</h2>
+<h3>Multiple choice questions</h3>
+<ol>
+<li>A red apple looks red in white light because it:<br>(a) absorbs red light (b) reflects red light (c) produces red light (d) refracts red light<details><summary>Answer</summary>(b) reflects red light</details></li>
+<li>An object that absorbs nearly all colours of light looks:<br>(a) white (b) red (c) blue (d) black<details><summary>Answer</summary>(d) black</details></li>
+<li>White paper seen in blue light looks:<br>(a) white (b) black (c) blue (d) red<details><summary>Answer</summary>(c) blue</details></li>
+<li>A red apple placed in pure blue light looks:<br>(a) red (b) blue (c) black (d) white<details><summary>Answer</summary>(c) black</details></li>
+</ol>
+<h3>Short questions</h3>
+<ol>
+<li>Why does a blue book look blue in white light?<details><summary>Answer</summary>It reflects blue light to our eyes and absorbs the other colours.</details></li>
+<li>Why is black not called a colour of light?<details><summary>Answer</summary>We see black when almost no light reaches the eye from an object, so no colour of light is being seen.</details></li>
+<li>Why do we feel hotter in black clothes than in white clothes in sunlight?<details><summary>Answer</summary>Black cloth absorbs most of the light falling on it and its energy warms the cloth. White cloth reflects most of it.</details></li>
+<li>Why can we not see the colour of an apple in a completely dark room?<details><summary>Answer</summary>The apple does not produce light. With no light falling on it, there is none to reflect to the eye.</details></li>
+</ol>
+<h3>Long question</h3>
+<ol>
+<li>Explain how we see the colours of objects. Discuss red, blue, white and black objects in white light, and describe what happens when a red object is seen in blue light.<details><summary>Points for the answer</summary>White light is a mixture of colours. An object absorbs some and reflects others. Red object: reflects red. Blue object: reflects blue. White: reflects all colours. Black: absorbs nearly all. In blue light a red object absorbs the blue, and there is no red to reflect, so it looks black. So the colour we see depends on both the object and the light falling on it.</details></li>
+</ol>
+</main>
+<script>
+{
+let x;const $=id=>document.getElementById(id),cv=$('cv'),H=720,F='Lexend,system-ui,sans-serif';
+x=cv.getContext('2d');
+const C=[['Red','#ff4d4d'],['Orange','#ff9838'],['Yellow','#ffe14a'],['Green','#3ddc6f'],['Blue','#4a8cff'],['Indigo','#7a6cff'],['Violet','#c07bff']];
+const all=[0,1,2,3,4,5,6];
+const O=[{n:'Red apple',s:'apple',r:[0]},{n:'Blue book',s:'book',r:[4]},{n:'Green leaf',s:'leaf',r:[3]},{n:'White paper',s:'paper',r:all},{n:'Black cloth',s:'cloth',r:[]}];
+const L=[{n:'White',k:'w',c:all,h:'#ffffff',w:[150,156,172]},{n:'Red',k:'r',c:[0],h:'#ff4d4d',w:[120,32,32]},{n:'Green',k:'g',c:[3],h:'#3ddc6f',w:[28,104,52]},{n:'Blue',k:'b',c:[4],h:'#4a8cff',w:[34,66,150]},{n:'Off',k:'o',c:[],h:'#30364a',w:[9,11,20]}];
+// what reaches the eye = colours in the light that the object also reflects
+const seen=(o,l)=>O[o].r.filter(i=>L[l].c.includes(i));
+const look=(o,l)=>{const s=seen(o,l);return s.length===7?['white','#f7f8fc']:s.length?[C[s[0]][0].toLowerCase(),C[s[0]][1]]:['black','#08090d']};
+const sentence=(o,l)=>{const n=O[o].s,s=seen(o,l),w=look(o,l)[0],ln=L[l].n.toLowerCase();
+ if(l===4)return`No light falls on the ${n}, so none is reflected to the eye. It looks black.`;
+ if(l===0)return s.length===7?`The ${n} reflects all colours. Together they look white.`:s.length?`The ${n} reflects ${w} and absorbs the other colours. It looks ${w}.`:`The ${n} absorbs nearly all colours. Almost no light reaches the eye, so it looks black.`;
+ if(s.length)return`The ${n} reflects the ${ln} light. It looks ${w}.`;
+ return O[o].r.length?`The ${n} absorbs ${ln}, and there is no ${C[O[o].r[0]][0].toLowerCase()} light to reflect. It looks black.`:`The ${n} absorbs the ${ln} light. It looks black.`};
+let o=0,l=0,t=0,run=true,lab=true,demo=-1,left=0,narrow=false,W=1280,dpr=1;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)run=false;
+const T=(s,a,b,z=20,c='#eef3ff',al='left',w=600)=>{if(!lab)return;x.font=`${w} ${z}px ${F}`;x.fillStyle=c;x.textAlign=al;x.textBaseline='middle';x.fillText(s,a,b)};
+const path=(p,f,s,w=3)=>{x.beginPath();p();if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle=s;x.lineWidth=w;x.stroke()}};
+const glow=(a,b,r,c)=>{const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+function obj(s,cx,cy,k,c,edge){x.save();x.translate(cx,cy);x.scale(k,k);x.lineJoin='round';
+ const shade=p=>{x.save();x.beginPath();p();x.clip();const g=x.createLinearGradient(-110,-80,120,110);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.42)');x.fillStyle=g;x.fillRect(-200,-200,400,400);x.restore()};
+ if(s==='apple'){const p=()=>{x.moveTo(0,-62);x.bezierCurveTo(40,-98,118,-72,112,0);x.bezierCurveTo(108,72,58,118,22,108);x.quadraticCurveTo(0,100,-22,108);x.bezierCurveTo(-58,118,-108,72,-112,0);x.bezierCurveTo(-118,-72,-40,-98,0,-62);x.closePath()};path(p,c,edge);shade(p);path(()=>{x.moveTo(0,-62);x.quadraticCurveTo(2,-96,22,-116)},0,'#17120f',9)}
+ if(s==='book'){const p=()=>x.roundRect(-115,-85,230,190,8);path(p,c,edge);shade(p);path(()=>{x.moveTo(-88,-85);x.lineTo(-88,105)},0,'rgba(0,0,0,.45)',5);path(()=>x.rect(-50,-45,130,42),0,'rgba(0,0,0,.4)',4)}
+ if(s==='leaf'){const p=()=>{x.moveTo(-120,96);x.bezierCurveTo(-130,-60,0,-120,130,-96);x.bezierCurveTo(140,40,30,130,-120,96);x.closePath()};path(p,c,edge);shade(p);path(()=>{x.moveTo(-150,118);x.quadraticCurveTo(-20,20,112,-80);for(const[a,b,d,e]of[[-62,55,-70,-20],[-5,12,0,-62],[-40,40,30,70],[25,-10,85,15]]){x.moveTo(a,b);x.lineTo(d,e)}},0,'rgba(0,0,0,.4)',4)}
+ if(s==='paper'){const p=()=>{x.moveTo(-85,-115);x.lineTo(60,-115);x.lineTo(95,-80);x.lineTo(95,108);x.lineTo(-85,108);x.closePath()};path(p,c,edge);shade(p);path(()=>{x.moveTo(60,-115);x.lineTo(60,-80);x.lineTo(95,-80);for(let i=0;i<5;i++){x.moveTo(-58,-48+i*32);x.lineTo(66,-48+i*32)}},0,'rgba(0,0,0,.28)',3)}
+ if(s==='cloth'){const p=()=>{x.moveTo(-60,-105);x.quadraticCurveTo(0,-70,60,-105);x.lineTo(130,-60);x.lineTo(98,-8);x.lineTo(72,-22);x.lineTo(76,108);x.lineTo(-76,108);x.lineTo(-72,-22);x.lineTo(-98,-8);x.lineTo(-130,-60);x.closePath()};path(p,c,edge);shade(p)}
+ x.restore()}
+const scene=(cx,cy,k,view)=>{const[n,c]=look(o,l);obj(O[o].s,cx,cy,k,c,n==='black'?(l===4?'rgba(150,165,205,.35)':'rgba(8,9,13,.9)'):'rgba(0,0,0,.35)')};
+const wall=(a,b,w,h,cx,cy,r)=>{const q=L[l].w,g=x.createRadialGradient(cx,cy,30,cx,cy,r);g.addColorStop(0,`rgb(${q})`);g.addColorStop(1,`rgb(${q.map(v=>Math.round(v*.13+6))})`);x.fillStyle=g;x.fillRect(a,b,w,h)};
+const from=[175,215],hit=[480,455],eye=[765,205];
+// silhouette of each object, so every ray stops exactly at its surface
+const M=O.map(e=>{const k=document.createElement('canvas');k.width=880;k.height=H;const g=k.getContext('2d',{willReadFrequently:true}),keep=x;x=g;obj(e.s,480,475,1.08,'#fff');x=keep;return g.getImageData(0,0,880,H).data});
+const surf=(p,q)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);for(let i=60;i<d;i+=2){const a=p[0]+(q[0]-p[0])*i/d,b=p[1]+(q[1]-p[1])*i/d;if(M[o][(Math.round(b)*880+Math.round(a))*4]>90)return[a,b]}return q};
+const strand=(a,b,i,n,w)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),q=(i-(n-1)/2)*w;return[[a[0]-dy/d*q,a[1]+dx/d*q],[b[0]-dy/d*q,b[1]+dx/d*q]]};
+function ray(p,q,c){x.lineCap='round';x.setLineDash([]);x.globalAlpha=.3;path(()=>{x.moveTo(...p);x.lineTo(...q)},0,c,8);x.globalAlpha=1;x.setLineDash([20,16]);x.lineDashOffset=-t*70;path(()=>{x.moveTo(...p);x.lineTo(...q)},0,c,5);x.setLineDash([])}
+function draw(){
+ x.setTransform(dpr,0,0,dpr,0,0);wall(0,0,W,H,450,400,560);
+ const q=L[l].w;path(()=>x.rect(0,585,W,H-585),`rgb(${q.map(v=>Math.round(v*.3+5))})`);path(()=>x.rect(0,585,W,5),`rgb(${q.map(v=>Math.round(v*.62+7))})`);
+ path(()=>x.ellipse(490,594,165,20,0,0,7),'rgba(0,0,0,.45)');
+ const lit=L[l].c,s=seen(o,l);
+ scene(480,475,1.08);
+ const at={};
+ lit.forEach((c,i)=>{const[p,z]=strand(from,hit,i,lit.length,13),e=at[c]=surf(p,z);ray(p,e,C[c][1]);
+  if(!s.includes(c)){const f=(t*.9+i*.31)%1;x.globalAlpha=1-f;glow(e[0]+f*26,e[1]+f*18,20,C[c][1]);x.globalAlpha=1}});
+ s.forEach((c,i)=>{const e=strand([480,455],[eye[0]-52,eye[1]+34],i,s.length,11)[1];ray(at[c],e,C[c][1])});
+ // lamp
+ if(l<4)glow(165,205,120,L[l].h+'aa');
+ x.save();x.translate(150,190);x.rotate(.6);path(()=>{x.moveTo(-34,-34);x.lineTo(20,-52);x.lineTo(20,52);x.lineTo(-34,34);x.closePath()},'#39435e','#1a2136');path(()=>x.ellipse(22,0,12,50,0,0,7),L[l].h,'#1a2136');x.restore();
+ path(()=>{x.moveTo(128,172);x.lineTo(60,120);x.lineTo(60,0)},0,'#39435e',12);
+ // eye
+ x.save();x.translate(...eye);const ep=()=>{x.moveTo(-62,0);x.quadraticCurveTo(0,-58,62,0);x.quadraticCurveTo(0,58,-62,0);x.closePath()};path(ep,'#f4f6fb','#10141f',4);x.beginPath();ep();x.save();x.clip();path(()=>x.arc(-12,6,26,0,7),'#7a4a24');path(()=>x.arc(-12,6,12,0,7),'#0a0a0a');x.restore();x.restore();
+ T(l<4?L[l].n+' light':'Light off',112,302,22,'#fff','center');T('Eye',765,280,22,'#fff','center');T(O[o].n,490,650,24,'#fff','center',700);
+ const ab=lit.length-s.length;if(ab)T('Absorbed',285,455,22,'#fff','center',700);if(s.length)T('Reflected',590,220,22,'#fff','center',700);
+ T(`Looks ${look(o,l)[0]}`,490,688,22,'#fff','center');
+ if(!narrow){x.fillStyle='#0f1d3a';x.fillRect(880,0,400,H);T('What the eye sees',1080,40,23,'#fff','center',700);
+  x.save();x.beginPath();x.roundRect(910,68,340,230,14);x.clip();wall(910,68,340,230,1080,190,230);scene(1080,188,.78);x.restore();
+  T(`${O[o].n} in ${l<4?L[l].n.toLowerCase()+' light':'the dark'}`,1080,328,20,'#ffb37a','center',700);
+  C.forEach((c,i)=>{const y=374+i*46,st=!lit.includes(i)?'Not in light':s.includes(i)?'Reflected':'Absorbed',on=lit.includes(i);x.globalAlpha=on?1:.35;path(()=>x.arc(926,y,10,0,7),c[1]);T(c[0],950,y,19,'#eef3ff');T(st,1246,y,19,s.includes(i)?c[1]:'#c3cde4','right',s.includes(i)?700:400);x.globalAlpha=1});
+ }}
+function size(){narrow=cv.parentNode.clientWidth<680&&!document.fullscreenElement;W=narrow?880:1280;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;draw()}
+const mk=(id,a,f)=>a.forEach((e,i)=>{const b=document.createElement('button');b.id=id+i;b.textContent=e.n;b.onclick=()=>{stop();f(i)};$(id).append(b)});
+function sync(){O.forEach((_,i)=>$('objs'+i).setAttribute('aria-pressed',i===o));L.forEach((_,i)=>$('lamps'+i).setAttribute('aria-pressed',i===l));$('say').textContent=sentence(o,l);
+ $('rows').innerHTML=C.map((c,i)=>`<div><b style="color:${c[1]}">${c[0]}</b><i style="font-style:normal">${!L[l].c.includes(i)?'Not in light':seen(o,l).includes(i)?'Reflected':'Absorbed'}</i></div>`).join('');draw()}
+const setO=i=>{o=i;sync()},setL=i=>{l=i;sync()};
+mk('objs',O,setO);mk('lamps',L,setL);
+const D=[[0,0],[1,0],[2,0],[3,0],[4,0],[0,3],[3,3],[0,4]];
+function stop(){demo=-1;$('demo').textContent='Play demo'}
+function step(){demo++;if(demo>=D.length)return stop();[o,l]=D[demo];left=6;sync()}
+function toggleDemo(){if(demo>=0)return stop();$('demo').textContent='Stop demo';if(!run)pause();step()}
+function pause(){run=!run;$('play').textContent=run?'Pause':'Play'}
+function lbl(){lab=!lab;$('labels').setAttribute('aria-pressed',lab);draw()}
+function full(){try{document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen().catch(()=>{})}catch(e){}}
+$('demo').onclick=toggleDemo;$('play').onclick=pause;$('labels').onclick=lbl;$('full').onclick=full;$('play').textContent=run?'Pause':'Play';
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase(),i=L.findIndex(a=>a.k===k);
+ if(k>='1'&&k<='5'){stop();setO(k-1)}else if(i>=0){stop();setL(i)}else if(k==='d')toggleDemo();else if(k==='l')lbl();else if(k==='f')full();else if(k===' '&&!/BUTTON|SUMMARY/.test(e.target.tagName)){e.preventDefault();pause()}});
+let last=0;function loop(n){const d=Math.min(.05,(n-last)/1000);last=n;if(run){t+=d;if(demo>=0&&(left-=d)<=0)step();draw()}requestAnimationFrame(loop)}
+const ro=new ResizeObserver(size);ro.observe($('stage'));document.addEventListener('fullscreenchange',size);
+size();sync();requestAnimationFrame(loop);document.fonts?.ready.then(draw);
+}
+</script>
+</body>
+</html>
