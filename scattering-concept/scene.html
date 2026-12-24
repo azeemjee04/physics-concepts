@@ -1,0 +1,49 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:L;font-weight:400;src:url(lexend-latin-400-normal.woff2)}@font-face{font-family:L;font-weight:700;src:url(lexend-latin-700-normal.woff2)}@font-face{font-family:N;src:url(noto-nastaliq-urdu-arabic-700-normal.woff2)}body{margin:0;background:#000}</style><canvas id=c width=1920 height=1080></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d'),R=Math.PI/180,PX=720,W=1280,BL='#5aa2ff',RD='#ff6b5a',SK='#cfe4ff',DU='#e0a066',DUR=70;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ea=(t,a,d=.8)=>{const k=cl((t-a)/d);return k*k*(3-2*k)};
+function T(s,X,Y,z,col,al='center',f='L',w=700){x.font=`${w} ${z}px ${f=='N'?'L,N':f}`;x.fillStyle=col;x.textAlign=al;x.direction=f=='N'?'rtl':'ltr';x.fillText(s,X,Y)}
+const U=(s,X,Y,z,col,al='center')=>T(s,X,Y,z,col,al,'N',400);
+function ball(X,Y,r,col,k=1){if(k<=0)return;x.save();x.globalAlpha=k;const g=x.createRadialGradient(X-r*.3,Y-r*.35,r*.1,X,Y,r);g.addColorStop(0,'#fff');g.addColorStop(1,col);x.fillStyle=g;x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.stroke();x.restore()}
+function arrow(a,b,col,w,al){x.save();x.globalAlpha=al;x.strokeStyle=x.fillStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();const g=Math.atan2(b[1]-a[1],b[0]-a[0]);x.beginPath();x.moveTo(b[0]+13*Math.cos(g),b[1]+13*Math.sin(g));for(const s of[2.5,-2.5])x.lineTo(b[0]+16*Math.cos(g+s),b[1]+16*Math.sin(g+s));x.fill();x.restore()}
+const iso=()=>1,fwd=a=>.1+.9*Math.exp(-a*a/.5),big=a=>.55+.45*Math.exp(-a*a/.4);
+// one light wave meeting a particle. ki incoming, ko outgoing, ks scattering
+function lane(Y,col,lam,rad,str,w,ki,ko,ks,t,pass,hasP){const v=95,A=36;x.save();x.beginPath();x.rect(0,0,W,940);x.clip();
+ const seg=(a,b,am)=>{if(b<=a)return;x.strokeStyle=col;x.lineWidth=6;x.lineJoin='round';x.beginPath();for(let X=a;X<=b;X+=2){const y=Y+A*am*Math.sin(2*Math.PI*(X-v*t)/lam);X==a?x.moveTo(X,y):x.lineTo(X,y)}x.stroke()};
+ const end=hasP?PX-rad:W-40;seg(50,50+(end-50)*ki,1);if(hasP&&ko>0)seg(PX+rad,PX+rad+(W-40-PX-rad)*ko,1+(pass-1)*ks);
+ if(ks>0){const RM=172,off=(v*t)%lam;for(let r=rad+off;r<RM;r+=lam){for(let i=-18;i<18;i++){const a=(i+.5)*10*R;x.globalAlpha=cl(ks*str*w(a)*(1-(r-rad)/(RM-rad)*.75));x.strokeStyle=col;x.lineWidth=5;x.beginPath();x.arc(PX,Y,r,a-5.3*R,a+5.3*R);x.stroke()}}x.globalAlpha=1;for(const d of[0,30,60,90,120,150,180,210,240,270,300,330]){const a=d*R,b=a>Math.PI?a-2*Math.PI:a,l=(rad>90?95:150)*str*w(b)*ks,r0=rad+10;if(l>7)arrow([PX+r0*Math.cos(a),Y+r0*Math.sin(a)],[PX+(r0+l)*Math.cos(a),Y+(r0+l)*Math.sin(a)],col,7,.95)}}x.restore()}
+function lam(Y,l,col,k,n){if(k<=0)return;x.save();x.globalAlpha=k;const X=300;x.strokeStyle='#fff';x.lineWidth=3;for(const q of[X,X+l]){x.beginPath();x.moveTo(q,Y-78);x.lineTo(q,Y-50);x.stroke()}x.beginPath();x.moveTo(X,Y-64);x.lineTo(X+l,Y-64);x.stroke();T('λ',X+l/2,Y-84,38,'#fff');x.restore()}
+function bars(X,Y,w,v,k,h=40){[['Blue',BL],['Red',RD]].forEach(([n,col],i)=>{const y=Y+i*(h+20);T(n,X,y+h*.75,h*.72,col,'left');const a=X+h*2.5,l=w-h*2.5;x.fillStyle='#24304f';x.beginPath();x.roundRect(a,y,l,h,h/2);x.fill();if(k>0&&v[i]>0){x.fillStyle=col;x.beginPath();x.roundRect(a,y,Math.max(h,l*v[i]*k),h,h/2);x.fill()}})}
+const V={s:[1,.23],m:[.9,.8],b:[.9,.9]};
+const caps=[[0,7,'Scattering: روشنی ذرے سے ٹکرا کر مختلف سمتوں میں بکھر جاتی ہے'],
+[7,14,'Red کی wavelength لمبی ہے اور Blue کی چھوٹی، amplitude برابر ہے'],
+[14,20,'اصل بات: ذرہ wavelength کے مقابلے میں کتنا بڑا ہے؟'],
+[20,27,'بہت چھوٹا ذرہ: Red تقریباً ویسے ہی گزر جاتی ہے'],
+[27,34,'لیکن Blue اسی ذرے سے بہت زیادہ بکھرتی ہے'],
+[34,41,'ذرہ wavelength کے قریب ہو تو دونوں رنگ خوب بکھرتے ہیں'],
+[41,47,'اور زیادہ تر روشنی آگے کی طرف جاتی ہے، جیسے مارس کی dust میں'],
+[47,55,'بہت بڑا ذرہ: تمام رنگ تقریباً برابر بکھرتے ہیں'],
+[55,62,'ذرہ جتنا چھوٹا ہو، رنگ کا فرق اتنا زیادہ ہوتا ہے'],
+[62,70,'چھوٹا ذرہ نیلا رنگ زیادہ بکھیرتا ہے، بڑا ذرہ تمام رنگ برابر']];
+function draw(t){x.globalAlpha=1;x.fillStyle='#0a1226';x.fillRect(0,0,1920,1080);
+ if(t<7){U('Scattering کیا ہے؟',960,110,56,SK);const X=960,Y=500;const k=ea(t,.6,1.4),s=ea(t,2.4,1.4);
+  for(const o of[-26,0,26])if(k>0)arrow([200,Y+o],[200+(X-75-200)*k,Y+o],'#fff6dc',6,1);
+  if(s>0)[0,30,62,118,150,-30,-62,-118,-150].forEach(d=>{const a=d*R;arrow([X+62*Math.cos(a),Y+62*Math.sin(a)],[X+(62+250*s)*Math.cos(a),Y+(62+250*s)*Math.sin(a)],'#fff6dc',6,s)});ball(X,Y,46,DU);U('ذرہ',X,Y+150,36,'#ffd9a8');U('روشنی',300,Y-90,38,'#fff6dc')}
+ else if(t<55){const sc=t<34?'s':t<47?'m':'b',P=t>=14;const L=sc=='b'?[26,18]:[130,90],rad=sc=='s'?9:sc=='m'?52:100;
+  U(t<14?'Wavelength کا فرق':sc=='s'?'1. بہت چھوٹا ذرہ':sc=='m'?'2. ذرہ wavelength کے قریب':'3. بہت بڑا ذرہ',W-20,82,46,SK,'right');
+  const a0=t<34?7.2:sc=='m'?34.2:47.2,ki=ea(t,a0,1.3),kP=sc=='s'?ea(t,14.3):1;
+  const kR=sc=='s'?ea(t,20.5,1.2):ea(t,a0+1.4,1.2),kB=sc=='s'?ea(t,27.4,1.2):kR,str=sc=='s'?[.95,.2]:sc=='m'?[.95,.85]:[.85,.85],w=sc=='s'?iso:sc=='m'?fwd:big,pass=sc=='s'?[.72,.95]:sc=='m'?[.55,.6]:[.45,.45];
+  const go=sc=='s'?1:kR;
+  lane(300,RD,L[0],rad,str[1],w,ki,P?go:1,P?kR:0,t,pass[1],P);lane(690,BL,L[1],rad,str[0],w,ki,P?go:1,P?kB:0,t,pass[0],P);
+  if(P)for(const Y of[300,690])ball(PX,Y,rad,sc=='m'?DU:'#4d9fd8',kP);
+  T('Red',60,225,38,RD,'left');T('Blue',60,615,38,BL,'left');if(sc=='s'){lam(300,130,RD,ea(t,8.6),1);lam(690,90,BL,ea(t,9.4),1)}
+  x.fillStyle='#0f1a38';x.beginPath();x.roundRect(1310,120,580,800,24);x.fill();
+  if(t<14){U('Red کی لہر لمبی',1600,330,44,RD);U('Blue کی لہر چھوٹی',1600,440,44,BL);U('اونچائی (amplitude) برابر',1600,580,38,'#fff')}
+  else{U('ذرے کا سائز',1600,195,36,'#fff');T(sc=='s'?'d ≪ λ':sc=='m'?'d ≈ λ':'d ≫ λ',1600,285,62,'#ffe14a');
+   const kb=sc=='s'?ea(t,28.4,1.4):ea(t,a0+2,1.4);U('کون سا رنگ کتنا بکھرتا ہے',1600,410,36,'#fff');if(sc=='s'&&t<28.4&&t>=20.5){bars(1345,450,510,[0,.23],ea(t,21,1.2),44)}else bars(1345,450,510,V[sc],kb,44);
+   if(t>(sc=='s'?29:a0+3)){U('تیر جتنا لمبا، روشنی اتنی زیادہ',1600,868+20,26,'#a9b6d3')}if(t>(sc=='s'?29:a0+3)){U('مثال',1600,660,32,'#a9b6d3');U(sc=='s'?'ہوا کے مالیکیول':sc=='m'?'مارس کی باریک dust، دھواں':'بادل کے قطرے',1600,730,42,'#fff');U(sc=='s'?'نیلا آسمان':sc=='m'?'سورج کے گرد نیلی روشنی':'سفید بادل',1600,815,42,sc=='b'?'#fff':BL)}
+   if(sc=='b')U('یہ منظر دور سے دکھایا ہے، اس لیے لہریں چھوٹی نظر آ رہی ہیں',330,905,23,'#a9b6d3')}}
+ else{U('Scattering کا خلاصہ',960,92,54,SK);[['s','بہت چھوٹا ذرہ','d ≪ λ',10,'#4d9fd8','ہوا کے مالیکیول','نیلا آسمان',BL],['m','ذرہ wavelength کے قریب','d ≈ λ',46,DU,'باریک dust','مارس کا نیلا sunset',BL],['b','بہت بڑا ذرہ','d ≫ λ',92,'#4d9fd8','بادل کے قطرے','سفید بادل','#fff']].forEach(([s,n,m,r,col,e,o,oc],i)=>{const k=ea(t,55.3+i*1.1),X=330+i*630;if(k<=0)return;x.save();x.globalAlpha=k;x.fillStyle='#0f1a38';x.beginPath();x.roundRect(X-300,130,600,755,24);x.fill();x.restore();x.save();x.globalAlpha=k;U(n,X,205,40,'#fff');T(m,X,285,50,'#ffe14a');x.restore();ball(X,410,r,col,k);x.save();x.globalAlpha=k;bars(X-260,545,520,V[s],k,42);U(e,X,735,38,'#cfd9ee');U(o,X,835,44,oc);x.restore()})
+  U('بار ایک ہی ذرے کے لیے رنگوں کا موازنہ دکھاتے ہیں (خاکہ)',960,924,22,'#a9b6d3')}
+ x.fillStyle='#000814';x.fillRect(0,945,1920,135);const q=caps.find(q=>t>=q[0]&&t<q[1])||caps.at(-1);x.globalAlpha=Math.min(ea(t,q[0],.35),t>q[1]-.25&&q[1]<DUR?cl((q[1]-t)/.25):1);U(q[2],960,1028,45,'#fff');x.globalAlpha=1}
+window.ready=Promise.all(['700 30px L','400 30px L'].map(f=>document.fonts.load(f)).concat(document.fonts.load('30px N','مارس'))).then(()=>draw(0));
+</script>
