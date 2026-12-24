@@ -1,0 +1,58 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:L;font-weight:400;src:url(lexend-latin-400-normal.woff2)}@font-face{font-family:L;font-weight:700;src:url(lexend-latin-700-normal.woff2)}@font-face{font-family:N;src:url(noto-nastaliq-urdu-arabic-700-normal.woff2)}body{margin:0;background:#000}</style><canvas id=c width=1920 height=1080></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d'),R=Math.PI/180,W=1220;
+const BL='#5aa2ff',GR='#5fe08a',RD='#ff6b5a',WH='#fff6dc',el=50,E=[400,800],COL=[RD,GR,BL];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ea=(t,a,d=.8)=>{const k=cl((t-a)/d);return k*k*(3-2*k)};
+const P=(p,a,r)=>[p[0]+r*Math.cos(a*R),p[1]-r*Math.sin(a*R)];
+const SUN=P(E,el,790),M=P(E,106,430),K=P(E,21,600),F=180+el;
+function T(s,X,Y,z,col,al='center',f='L',w=700){x.font=`${w} ${z}px ${f=='N'?'L,N':f}`;x.fillStyle=col;x.textAlign=al;x.direction=f=='N'?'rtl':'ltr';x.fillText(s,X,Y)}
+const U=(s,X,Y,z,col,al='center')=>T(s,X,Y,z,col,al,'N',400);
+// ray from a to b that grows with k (0..1), with moving dashes
+function ray(a,b,col,k,t,w=6,al=1,head=1){if(k<=0)return;const e=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];x.save();x.globalAlpha=al*.35;x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(...a);x.lineTo(...e);x.stroke();x.globalAlpha=al;x.setLineDash([24,22]);x.lineDashOffset=-t*110;x.stroke();x.setLineDash([]);
+ if(head&&k>.98){const g=Math.atan2(b[1]-a[1],b[0]-a[0]);x.fillStyle=col;x.beginPath();x.moveTo(e[0]+12*Math.cos(g),e[1]+12*Math.sin(g));for(const s of[2.5,-2.5])x.lineTo(e[0]+17*Math.cos(g+s),e[1]+17*Math.sin(g+s));x.fill()}x.restore()}
+const beam=(p,o)=>{const a=(el-90)*R,q=[p[0]+o*Math.cos(a),p[1]-o*Math.sin(a)];const L=Math.min(q[1]/Math.sin(el*R),(W-q[0])/Math.cos(el*R));return[P(q,el,L),q]};
+const eye=(p,o=0)=>{const d=Math.hypot(p[0]-E[0],p[1]-E[1]),k=(d-36)/d,ux=(E[0]-p[0])/d,uy=(E[1]-p[1])/d;return[[p[0]-uy*o,p[1]+ux*o],[p[0]+(E[0]-p[0])*k-uy*o*.5,p[1]+(E[1]-p[1])*k+ux*o*.5]]};
+function mol(p,k){if(k<=0)return;x.save();x.globalAlpha=k;x.fillStyle='#cfe4ff';x.strokeStyle='#fff';x.lineWidth=2;for(const s of[-8,8]){x.beginPath();x.arc(p[0]+s,p[1],11,0,7);x.fill();x.stroke()}x.restore()}
+function puff(X,Y,s,a,col){x.save();x.globalAlpha=a;x.fillStyle=col;x.beginPath();for(const[u,v,r]of[[-95,18,48],[-45,-18,62],[25,-30,72],[85,8,56],[0,25,60]]){x.moveTo(X+u*s+r*s,Y+v*s);x.arc(X+u*s,Y+v*s,r*s,0,7)}x.fill();x.restore()}
+function drop(p,k){if(k<=0)return;x.save();x.globalAlpha=k;const g=x.createRadialGradient(p[0]-10,p[1]-12,3,p[0],p[1],34);g.addColorStop(0,'#fff');g.addColorStop(1,'#4d9fd8');x.fillStyle=g;x.strokeStyle='#0b3d66';x.lineWidth=3;x.beginPath();x.arc(...p,34,0,7);x.fill();x.stroke();x.restore()}
+function person(){x.strokeStyle='#fff';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(400,828);x.lineTo(400,890);x.moveTo(400,890);x.lineTo(380,926);x.moveTo(400,890);x.lineTo(420,926);x.moveTo(374,856);x.lineTo(426,856);x.stroke();x.fillStyle='#0a1226';x.beginPath();x.arc(400,800,26,0,7);x.fill();x.lineWidth=5;x.stroke();x.fillStyle='#fff';x.beginPath();x.ellipse(404,800,15,9,0,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(409,800,6,0,7);x.fill()}
+function view(sky,cloud){const X=1260,Y=125,w=620,h=420;x.save();x.beginPath();x.roundRect(X,Y,w,h,22);x.clip();x.fillStyle='#05060c';x.fillRect(X,Y,w,h);
+ x.globalAlpha=sky;let g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,'#2f7fe0');g.addColorStop(1,'#a9d4fb');x.fillStyle=g;x.fillRect(X,Y,w,h);x.globalAlpha=1;
+ g=x.createRadialGradient(X+500,Y+75,20,X+500,Y+75,80);g.addColorStop(0,'rgba(255,255,245,.8)');g.addColorStop(1,'rgba(255,255,245,0)');x.fillStyle=g;x.fillRect(X+400,Y,200,170);x.fillStyle='#fffef6';x.beginPath();x.arc(X+500,Y+75,27,0,7);x.fill();
+ puff(X+215,Y+205,1.05,cloud,'#fff');x.fillStyle='#2f7a45';x.beginPath();x.moveTo(X,Y+h);x.lineTo(X,Y+h-50);x.quadraticCurveTo(X+w*.4,Y+h-95,X+w,Y+h-45);x.lineTo(X+w,Y+h);x.fill();x.restore();x.strokeStyle='#cfe4ff';x.lineWidth=3;x.beginPath();x.roundRect(X,Y,w,h,22);x.stroke()}
+function bars(Y,title,v,k){if(k<=0)return;x.save();x.globalAlpha=k;U(title,1870,Y,29,'#fff','right');[['Blue',BL],['Green',GR],['Red',RD]].forEach(([n,col],i)=>{const y=Y+26+i*33;T(n,1262,y+20,23,col,'left');x.fillStyle='#24304f';x.beginPath();x.roundRect(1350,y,520,23,11);x.fill();x.fillStyle=col;x.beginPath();x.roundRect(1350,y,Math.max(23,520*v[i]*k),23,11);x.fill()});x.restore()}
+const caps=[[0,6,'سورج کی روشنی میں تمام رنگ ہوتے ہیں، مل کر یہ سفید نظر آتی ہے'],
+[6,12,'اگر ہوا نہ ہوتی تو آسمان سے کوئی روشنی نہ آتی، وہ سیاہ نظر آتا'],
+[12,18,'اب ہوا کا ایک مالیکیول دیکھیں، یہ wavelength سے بہت چھوٹا ہے'],
+[18,24,'Red اور Green زیادہ تر آگے گزر جاتی ہیں'],
+[24,31,'Blue سب سے زیادہ بکھرتی ہے اور آنکھ میں آتی ہے، اس لیے آسمان نیلا ہے'],
+[31,37,'اب بادل کا ایک قطرہ دیکھیں، یہ wavelength سے بہت بڑا ہے'],
+[37,43,'بڑا قطرہ تمام رنگوں کو تقریباً برابر بکھیرتا ہے'],
+[43,50,'تمام رنگ مل کر آنکھ میں آئے، اس لیے بادل سفید نظر آتا ہے'],
+[50,58,'چھوٹا ذرہ نیلا رنگ زیادہ بکھیرتا ہے، بڑا قطرہ تمام رنگ برابر']];
+const DUR=58;
+function draw(t){x.globalAlpha=1;x.fillStyle='#0a1226';x.fillRect(0,0,1920,1080);
+ x.save();x.beginPath();x.rect(0,0,W,940);x.clip();let g=x.createLinearGradient(0,0,0,930);const s1=ea(t,27,2);g.addColorStop(0,'#0b1330');g.addColorStop(1,'#16305e');x.fillStyle=g;x.fillRect(0,0,W,940);
+ x.fillStyle='#24603a';x.beginPath();x.moveTo(0,940);x.lineTo(0,925);x.quadraticCurveTo(500,905,W,930);x.lineTo(W,940);x.fill();
+ const A=t<12,B=t>=12&&t<31,C=t>=31&&t<50,Z=t>=50;
+ g=x.createRadialGradient(...SUN,20,...SUN,95);g.addColorStop(0,'rgba(255,246,220,.8)');g.addColorStop(1,'rgba(255,246,220,0)');x.fillStyle=g;x.fillRect(SUN[0]-100,SUN[1]-100,200,200);
+ const da=A?1:.22;[[-9,RD],[0,GR],[9,BL]].forEach(([o,c])=>{const[a,b]=eye(SUN,o);ray(a,b,c,ea(t,.6,1.6),t,6,da,A)});x.fillStyle='#fffaf0';x.beginPath();x.arc(...SUN,40,0,7);x.fill();
+ if(B||Z){const ki=Z?1:ea(t,13.5,1.5),kf=Z?1:ea(t,18.3,1.5),kb=Z?1:ea(t,24.2,1.6),al=Z?.75:1;
+  [[-11,RD],[0,GR],[11,BL]].forEach(([o,c])=>{const[a,b]=beam(M,o);ray(a,b,c,ki,t,6,al,0)});
+  const off=o=>beam(M,o)[1];ray(off(-11),P(off(-11),F,330),RD,kf,t,7,al);ray(off(0),P(off(0),F,330),GR,kf,t,6,al*.9);ray(off(11),P(off(11),F,250),BL,kf,t,3,al*.45);
+  [15,75,130,170,205,325].forEach(d=>ray(M,P(M,d,175),BL,kb,t,5,Z?.5:.85));[100,345].forEach(d=>ray(M,P(M,d,95),GR,kb,t,4,Z?.3:.55));[55+90].forEach(d=>ray(M,P(M,d,62),RD,kb,t,4,Z?.3:.55));
+  ray(...eye(M),BL,kb,t,10,1);mol(M,Z?1:ea(t,12.2))}
+ if(C||Z){const ap=Z?1:ea(t,31.2);puff(K[0],K[1],.92,ap*.8,'#8fa3bd');const ki=Z?1:ea(t,32.8,1.5),ks=Z?1:ea(t,37.3,1.6),ke=Z?1:ea(t,40,1.6),al=Z?.75:1;
+  [[-11,RD],[0,GR],[11,BL]].forEach(([o,c])=>{const[a,b]=beam(K,o);ray(a,b,c,ki,t,6,al,0)});
+  [250,300,350,95,140].forEach(d=>[[-9,RD],[0,GR],[9,BL]].forEach(([o,c])=>{const q=[K[0]-o*Math.sin(d*R),K[1]-o*Math.cos(d*R)];ray(q,P(q,d,185),c,ks,t,4,Z?.45:.85)}));
+  [[-11,RD],[0,GR],[11,BL]].forEach(([o,c])=>ray(...eye(K,o),c,ke,t,7,1));drop(K,ap)}
+ person();x.restore();
+ T('Sun',SUN[0]+62,SUN[1]+10,28,'#fff4cc','left');U('دیکھنے والا',345,893,28,'#fff','right');
+ if(B||Z){U('ہوا کا مالیکیول',M[0]+255,M[1]+8,27,'#cfe4ff');U('(بڑا کر کے دکھایا گیا)',M[0]+255,M[1]+52,22,'#a9b6d3')}if(C&&t<37.3)U('بادل کا قطرہ',K[0],K[1]+130,28,'#cfe4ff');
+ 
+ if(t>=43&&t<50){x.save();x.globalAlpha=ea(t,43.2);x.globalCompositeOperation='lighter';[[640,835,'#f00'],[684,835,'#0f0'],[662,872,'#00f']].forEach(([a,b,c])=>{x.fillStyle=c;x.beginPath();x.arc(a,b,38,0,7);x.fill()});x.restore();x.save();x.globalAlpha=ea(t,43.2);T('= White',716,865,28,'#fff','left');x.restore()}
+ U('آسمان نیلا اور بادل سفید کیوں؟',30,74,34,'#cfe4ff','left');U('دیکھنے والے کو کیا نظر آتا ہے',1570,84,34,'#fff');view(ea(t,25.8,2),ea(t,41.8,2));
+ bars(606,'ہوا کے مالیکیول سے کتنی بکھرتی ہے',[1,.52,.23],ea(t,19,1.2));bars(766,'بادل کے قطرے سے کتنی بکھرتی ہے',[.9,.9,.9],ea(t,38,1.2));
+ if(t>19)U('ہوا کے لیے نسبت ⁦1/λ⁴⁩ کے مطابق ہے',1570,925,22,'#a9b6d3');
+ x.fillStyle='#000814';x.fillRect(0,940,1920,140);const q=caps.find(q=>t>=q[0]&&t<q[1])||caps.at(-1);x.globalAlpha=Math.min(ea(t,q[0],.35),t>q[1]-.25&&q[1]<DUR?cl((q[1]-t)/.25):1);U(q[2],960,1025,45,'#fff');x.globalAlpha=1}
+window.ready=Promise.all(['700 30px L','400 30px L'].map(f=>document.fonts.load(f)).concat(document.fonts.load('30px N','مارس'))).then(()=>draw(0));
+</script>
