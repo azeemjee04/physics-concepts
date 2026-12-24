@@ -1,0 +1,140 @@
+{
+"a0": {
+"s": 0.862,
+"e": 5.288,
+"scene": 1,
+"cap": "Hello students! I am Muhammad Azeem Sharif, your physics teacher."
+},
+"a1": {
+"s": 5.671,
+"e": 9.401,
+"scene": 1,
+"cap": "How can a magnet produce electricity, with no battery at all?"
+},
+"a2": {
+"s": 9.688,
+"e": 14.601,
+"scene": 1,
+"cap": "In 1831, Michael Faraday found the answer: electromagnetic induction."
+},
+"b1": {
+"s": 15.463,
+"e": 20.956,
+"scene": 2,
+"cap": "Connect a coil to a galvanometer. While the magnet is at rest, the needle stays at zero."
+},
+"b2": {
+"s": 21.243,
+"e": 24.64,
+"scene": 2,
+"cap": "Push the north pole towards the coil, and the needle deflects."
+},
+"b3": {
+"s": 25.119,
+"e": 27.814,
+"scene": 2,
+"cap": "Stop the magnet, and the current disappears."
+},
+"b4": {
+"s": 28.101,
+"e": 31.19,
+"scene": 2,
+"cap": "Pull it away, and the needle deflects the opposite way."
+},
+"b5": {
+"s": 31.669,
+"e": 36.336,
+"scene": 2,
+"cap": "So a current is induced only while the magnet and coil are in relative motion."
+},
+"b6": {
+"s": 36.719,
+"e": 41.376,
+"scene": 2,
+"cap": "A stronger magnet, more turns, or faster motion gives a larger current."
+},
+"c1": {
+"s": 42.238,
+"e": 47.187,
+"scene": 3,
+"cap": "The reason is magnetic flux: a measure of the field lines passing through the coil."
+},
+"c2": {
+"s": 47.475,
+"e": 53.78,
+"scene": 3,
+"cap": "Flux equals B A cos θ, where θ is the angle between the field and the normal to the coil."
+},
+"c3": {
+"s": 54.068,
+"e": 58.071,
+"scene": 3,
+"cap": "Face-on, the flux is maximum. Edge-on, it is zero."
+},
+"d1": {
+"s": 58.933,
+"e": 64.784,
+"scene": 4,
+"cap": "Faraday's law: the induced emf equals the number of turns times the rate of change of flux."
+},
+"d2": {
+"s": 65.167,
+"e": 71.434,
+"scene": 4,
+"cap": "For example, the flux through 100 turns changes by 0.02 weber in 0.5 second."
+},
+"d3": {
+"s": 71.722,
+"e": 74.256,
+"scene": 4,
+"cap": "The induced emf is 4 volts."
+},
+"e1": {
+"s": 75.118,
+"e": 80.365,
+"scene": 5,
+"cap": "The minus sign is Lenz's law: the induced current opposes the change that causes it."
+},
+"e2": {
+"s": 80.652,
+"e": 85.73,
+"scene": 5,
+"cap": "As a north pole approaches, the near face of the coil also becomes north, and repels it."
+},
+"e3": {
+"s": 86.017,
+"e": 91.521,
+"scene": 5,
+"cap": "The work you do against this force becomes electrical energy. Energy is conserved."
+},
+"f1": {
+"s": 92.384,
+"e": 97.582,
+"scene": 6,
+"cap": "A generator uses the same idea: a rotating coil gives an alternating emf."
+},
+"f2": {
+"s": 97.869,
+"e": 101.612,
+"scene": 6,
+"cap": "This is how power stations produce electricity for our homes."
+},
+"g1": {
+"s": 102.378,
+"e": 105.85,
+"scene": 7,
+"cap": "Remember: no change in flux, no induced emf."
+},
+"g2": {
+"s": 106.329,
+"e": 111.069,
+"scene": 7,
+"cap": "Now it is your turn. Pause the video, and solve the question on the board."
+},
+"g3": {
+"s": 113.943,
+"e": 117.4,
+"scene": 7,
+"cap": "The answer is 20 volts. Thank you for watching!"
+}
+}

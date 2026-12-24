@@ -1,0 +1,129 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}</style><canvas id=c width=1920 height=1080></canvas>
+<script src="data.js"></script><script>
+const c=document.getElementById('c').getContext('2d');
+const {T,A,FPS,DUR}=D, P=Math.PI;
+const W='#f4f1e4',Y='#ffd75e',R='#ff7b6b',B='#7cc4ff',G='#8fe39a',DIM='rgba(244,241,228,.35)';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), es=x=>{x=cl(x);return x*x*(3-2*x)}, lerp=(a,b,u)=>a+(b-a)*u;
+const rmp=(t,a,b)=>es((t-a)/(b-a));
+const txt=(s,x,y,z,col=W,al='left',w=500,f='Inter')=>{c.font=`${w} ${z}px ${f}`;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y)};
+const math=(s,x,y,z,col=W,al='center')=>{c.font=`italic ${z}px "DejaVu Serif"`;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y);return c.measureText(s).width};
+const ln=(x1,y1,x2,y2,col=W,w=4,d=[])=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(d);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])};
+const arr=(x1,y1,x2,y2,col=W,w=5,h=16)=>{const a=Math.atan2(y2-y1,x2-x1);ln(x1,y1,x2-h*.8*Math.cos(a),y2-h*.8*Math.sin(a),col,w);c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*1.3*Math.cos(a-.45),y2-h*1.3*Math.sin(a-.45));c.lineTo(x2-h*1.3*Math.cos(a+.45),y2-h*1.3*Math.sin(a+.45));c.fill()};
+const rr=(x,y,w,h,r,f,s,lw=3)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw;c.stroke()}};
+const fade=(a,f)=>{if(a<=0)return;c.save();c.globalAlpha*=cl(a);f();c.restore()};
+const at=(t,id,d=0)=>rmp(t,T[id].s+d,T[id].s+d+.5);
+function head(s){txt(s,60,70,46,Y,'left',700);ln(60,108,1270,108,DIM,2)}
+function magnet(x,y){rr(x-130,y-45,130,90,[8,0,0,8],'#3f7fd0');rr(x,y-45,130,90,[0,8,8,0],'#d8483e');txt('S',x-65,y+3,48,'#fff','center',700);txt('N',x+65,y+3,48,'#fff','center',700);
+ for(const s of[-1,1])for(const k of[1,2]){c.strokeStyle='rgba(124,196,255,.45)';c.lineWidth=2.5;c.beginPath();c.moveTo(x+130,y+s*22*k*.8);c.bezierCurveTo(x+200+k*25,y+s*(60+60*k),x-200-k*25,y+s*(60+60*k),x-130,y+s*22*k*.8);c.stroke()}}
+function coil(x0,y,cur,n=7){const g=36,ry=115,rx=22;
+ for(let i=0;i<n;i++){c.strokeStyle='#8a5a2c';c.lineWidth=8;c.beginPath();c.ellipse(x0+i*g,y,rx,ry,0,P/2,P*1.5);c.stroke()}
+ for(let i=0;i<n;i++){c.strokeStyle='#e9a354';c.lineWidth=9;c.beginPath();c.ellipse(x0+i*g,y,rx,ry,0,-P/2,P/2);c.stroke();
+  if(i%2==0&&Math.abs(cur)>.06)fade(Math.abs(cur)*2.5,()=>{const s=cur>0?-1:1,X=x0+i*g+rx;arr(X,y-s*26,X,y+s*30,Y,6,15)})}}
+function galv(x,y,v){rr(x-120,y-95,240,190,16,'#f4f1e4','#c9c2a8',5);c.strokeStyle='#333';c.lineWidth=3;c.beginPath();c.arc(x,y+60,115,P*1.25,P*1.75);c.stroke();
+ for(let i=-4;i<=4;i++){const a=-P/2+i*P/16;ln(x+107*Math.cos(a),y+60+107*Math.sin(a),x+120*Math.cos(a),y+60+120*Math.sin(a),'#333',3)}
+ txt('0',x,y-32,20,'#333','center',600);txt('G',x+88,y+68,26,'#333','center',700);
+ const a=-P/2+v*P/4.2;ln(x,y+60,x+104*Math.cos(a),y+60+104*Math.sin(a),'#d8483e',5);c.fillStyle='#333';c.beginPath();c.arc(x,y+60,9,0,7);c.fill()}
+// physics: flux through coil against magnet position; current from its numerical derivative
+const flux=x=>1/Math.pow(1+((890-x)/260)**2,1.5);
+function mx(t){const X0=250,X1=600;let a=rmp(t,T.b2.s+.3,T.b2.e),b=rmp(t,T.b4.s,T.b4.e-.2);let x=lerp(X0,X1,a-b);
+ const s=T.b5.s+.2;if(t>s)x=X0+(X1-X0)*.5*(1-Math.cos((t-s)*2.2));return x}
+const cur=t=>Math.tanh(1.6*(flux(mx(t+.02))-flux(mx(t-.02)))/.04/.35);
+function wires(x0,y,gx,gy){c.strokeStyle='#e9a354';c.lineWidth=5;c.lineJoin='round';c.beginPath();c.moveTo(x0,y+115);c.lineTo(x0,gy+40);c.lineTo(gx-120,gy+40);c.moveTo(x0+216,y+115);c.lineTo(x0+216+40,y+150);c.lineTo(x0+256,gy+40);c.lineTo(gx+120,gy+40);c.stroke()}
+const SC={
+1(t){fade(rmp(t,.2,1),()=>{txt('PHYSICS  •  GRADE 12',80,110,30,G,'left',600);txt('Electromagnetic',80,220,104,W,'left',800);txt('Induction',80,335,104,W,'left',800);ln(85,412,85+520*rmp(t,.6,2),412,Y,7)});
+ fade(at(t,'a1'),()=>{const x=lerp(230,430,.5-.5*Math.cos(t*2));magnet(x,620);coil(760,620,.5*Math.sin(t*2));});
+ fade(at(t,'a2',.2),()=>{txt('1831',1150,590,60,Y,'center',700);txt('Michael Faraday',1150,645,28,W,'center',500)})},
+2(t){head("Faraday's experiment");const i=cur(t),x=mx(t);wires(790,320,910,680);magnet(x,320);coil(790,320,i);galv(910,680,i);
+ const v=(mx(t+.02)-mx(t-.02))/.04;fade(Math.abs(v)/90,()=>{const s=Math.sign(v);arr(x-s*60,490,x+s*70,490,G,8,22)});
+ let m,k;if(t<T.b2.s+.3){m='Magnet at rest';k='No current'}else if(t<T.b3.s-.2){m='Moving towards the coil';k='Current induced'}else if(t<T.b4.s){m='Magnet at rest';k='No current'}else if(t<T.b5.s){m='Moving away from the coil';k='Current reversed'}else if(t<T.b6.s){m='Relative motion';k='Current induced'}
+ else{m='Larger current:';k='higher B, N or speed'}
+ rr(70,590,560,180,18,'rgba(0,0,0,.22)',DIM,2);txt(m,105,645,36,W,'left',600);txt(k,105,712,40,k[0]=='N'?R:G,'left',700)},
+3(t){head('Magnetic flux, Φ');let th=lerp(0,50,rmp(t,T.c2.s+.6,T.c2.s+2.6));const m=T.c3.s;th=lerp(th,0,rmp(t,m-.6,m+.3));const mid=lerp(m,T.c3.e,.5);th=lerp(th,90,rmp(t,mid,mid+1.3));const a=th*P/180,X=420,Yc=450,Rr=185;
+ c.lineCap='round';c.strokeStyle='#8a5a2c';c.lineWidth=10;c.beginPath();c.ellipse(X,Yc,Rr*.22,Rr,-a,P/2,P*1.5);c.stroke();
+ for(let k=-4;k<=4;k++){const y=k*58,inn=Math.abs(y)<Rr*Math.cos(a)-2;arr(80,Yc+y,770,Yc+y,inn?B:'rgba(124,196,255,.28)',inn?5:3,14)}
+ c.strokeStyle='#e9a354';c.lineWidth=11;c.beginPath();c.ellipse(X,Yc,Rr*.22,Rr,-a,-P/2,P/2);c.stroke();c.lineCap='butt';
+ math('B',800,Yc,42,B);
+ fade(at(t,'c2',.4),()=>{const q=235;arr(X,Yc,X+q*Math.cos(a),Yc-q*Math.sin(a),Y,6,18);if(th<80||1)txt('normal',X+(q+(th>70?0:20))*Math.cos(a)+14,Yc-(q+30)*Math.sin(a)-(th<15?30:0),28,Y,'left',600);
+  if(th>8){c.strokeStyle=Y;c.lineWidth=3;c.beginPath();c.arc(X,Yc,95,-a,0);c.stroke();math('θ',X+125*Math.cos(a/2),Yc-125*Math.sin(a/2),34,Y)}
+  math('Φ = B A cos θ',1070,220,54,W);txt('unit: weber (Wb)',1070,285,28,DIM.replace('.35','.75'),'center',500)});
+ fade(at(t,'c1',1),()=>{const h=300*Math.cos(a);rr(1020,380,100,300,10,'rgba(0,0,0,.25)',DIM,3);if(h>1)rr(1020,680-h,100,h,h>12?10:0,B);txt('Flux',1070,715,30,W,'center',600);txt(Math.round(100*Math.cos(a))+'%',1140,680-h*.97,30,B,'left',700)
+  ;txt('θ = '+Math.round(th)+'°',1070,768,34,Y,'center',700)});
+ fade(rmp(t,m,m+.4),()=>{const e=t>mid+1.15;txt(e?'Edge-on: zero flux':'Face-on: maximum flux',420,790,38,e?R:G,'center',700)})},
+4(t){head("Faraday's law");const y=270;fade(at(t,'d1',.2),()=>{math('ε  =  −',470,y,84,W);math('N',655,y,84,G);math('ΔΦ',800,y-52,72,B);ln(725,y,875,y,W,5);math('Δt',800,y+58,72,R)});
+ fade(at(t,'d1',1),()=>txt('induced emf (V)',345,y+100,28,W,'center'));fade(at(t,'d1',2.2),()=>txt('turns',655,y+100,28,G,'center',600));fade(at(t,'d1',3.2),()=>txt('rate of change of flux',1060,y,30,B,'center',600));
+ fade(at(t,'d2'),()=>{rr(70,440,1190,360,18,'rgba(0,0,0,.22)',DIM,2);txt('Example',105,490,34,Y,'left',700)});
+ fade(at(t,'d2',.8),()=>txt('N = 100',105,560,36,G,'left',600));fade(at(t,'d2',2.4),()=>txt('ΔΦ = 0.02 Wb',105,625,36,B,'left',600));fade(at(t,'d2',4),()=>txt('Δt = 0.5 s',105,690,36,R,'left',600));
+ fade(at(t,'d2',4.4),()=>{math('|ε| = 100 ×',660,600,46,W);math('0.02',880,568,46,B);ln(815,600,945,600,W,4);math('0.5',880,634,46,R)});
+ fade(at(t,'d3',.4),()=>{rr(980,545,240,110,14,'rgba(255,215,94,.15)',Y,4);txt('= 4 V',1100,601,56,Y,'center',800)})},
+5(t){head("Lenz's law");const u=rmp(t,T.e1.s,T.e3.e),x=lerp(290,470,(t-T.e1.s+.5)/(T.e3.e-T.e1.s+1));magnet(x,360);coil(830,360,.6);
+ arr(x-60,520,x+60,520,G,8,22);txt('motion',x,560,28,G,'center',600);
+ fade(at(t,'e1',2.4),()=>txt('induced current',938,205,30,Y,'center',600));
+ fade(at(t,'e2',1.8),()=>{for(const[X,s,k]of[[768,'N','#d8483e'],[1110,'S','#3f7fd0']]){c.fillStyle=k;c.beginPath();c.arc(X,360,34,0,7);c.fill();txt(s,X,363,40,'#fff','center',700)}});
+ fade(at(t,'e2',3.6),()=>{arr(x+20,215,x-150,215,R,9,24);txt('repulsion',x-65,175,30,R,'center',700)});
+ fade(at(t,'e3',.2),()=>{rr(110,650,420,110,16,'rgba(143,227,154,.15)',G,3);txt('Work done',320,706,38,G,'center',700)});
+ fade(at(t,'e3',1.7),()=>{arr(560,705,710,705,W,7,20);rr(740,650,480,110,16,'rgba(255,215,94,.15)',Y,3);txt('Electrical energy',980,706,38,Y,'center',700)});
+ fade(at(t,'e1',1)*(1-at(t,'e3',-.4)),()=>math('ε = − N ΔΦ/Δt',640,700,54,W))},
+6(t){head('A.C. generator');const s0=T.f1.s-.4,th=(t-s0)*2*P/2.6,X=340,Yc=430,r=135;
+ rr(60,310,110,240,10,'#d8483e');rr(510,310,110,240,10,'#3f7fd0');txt('N',115,433,56,'#fff','center',700);txt('S',565,433,56,'#fff','center',700);
+ for(const k of[-90,-45,0,45,90])arr(180,Yc+k,500,Yc+k,'rgba(124,196,255,.4)',3,12);
+ const al=th+P/2,e=Math.sin(th),px=r*Math.cos(al),py=-r*Math.sin(al);ln(X-px,Yc-py,X+px,Yc+py,'#e9a354',10);
+ for(const s of[1,-1]){const x=X+s*px,y=Yc+s*py;c.fillStyle='#24453a';c.strokeStyle='#e9a354';c.lineWidth=6;c.beginPath();c.arc(x,y,26,0,7);c.fill();c.stroke();const o=s*e;fade(Math.abs(e)*3,()=>{if(o>0){c.fillStyle=Y;c.beginPath();c.arc(x,y,8,0,7);c.fill()}else{ln(x-11,y-11,x+11,y+11,Y,5);ln(x-11,y+11,x+11,y-11,Y,5)}})}
+ txt('coil rotating in a magnetic field',340,640,30,W,'center',500);txt('(end view)',340,680,26,W,'center',400);
+ arr(730,Yc+190,730,Yc-210,W,4,14);arr(730,Yc,1215,Yc,W,4,14);math('ε',700,Yc-200,42,Y);math('t',1200,Yc+36,38,W);
+ c.strokeStyle=Y;c.lineWidth=6;c.beginPath();const k=80,E=Math.min((t-s0)*k,455);for(let q=0;q<=E;q+=2)c.lineTo(730+q,Yc-140*Math.sin(q/k*2*P/2.6));c.stroke();
+ txt('alternating emf',970,680,32,Y,'center',600)},
+7(t){head('Remember');const I=[['Magnetic flux','Φ = B A cos θ',B],["Faraday's law",'ε = − N ΔΦ/Δt',G],["Lenz's law",'opposes the change',R]];
+ I.forEach((q,i)=>fade(at(t,'g1',i*.7-.3),()=>{const y=195+i*95;c.fillStyle=q[2];c.beginPath();c.arc(85,y,11,0,7);c.fill();txt(q[0],120,y,40,W,'left',700);math(q[1],520,y,42,q[2],'left')}));
+ fade(at(t,'g2'),()=>{rr(60,470,1210,330,18,'rgba(0,0,0,.22)',Y,3);txt('Your turn',100,525,38,Y,'left',700);txt('The flux through a coil of 200 turns changes by 0.01 Wb',100,592,34);txt('in 0.1 s. Find the magnitude of the induced emf.',100,642,34)});
+ fade(at(t,'g3',.2),()=>{math('|ε| = 200 × 0.01 / 0.1 =',100,735,42,W,'left');txt('20 V',720,735,52,G,'left',800)})}};
+function limb(x1,y1,x2,y2,bend,col,w){const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy),L=155,h=Math.sqrt(Math.max(0,L*L-d*d/4)),ex=(x1+x2)/2-dy/d*h*bend,ey=(y1+y2)/2+dx/d*h*bend;c.lineCap=c.lineJoin='round';c.strokeStyle='#6f6048';c.lineWidth=w+5;c.beginPath();c.moveTo(x1,y1);c.lineTo(ex,ey);c.lineTo(x2,y2);c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke();c.lineCap='butt';return Math.atan2(y2-ey,x2-ex)}
+let _tw;function TW(){if(!_tw){const k=document.createElement('canvas');k.width=k.height=8;const q=k.getContext('2d');q.fillStyle='#a8977a';q.fillRect(0,0,8,8);q.fillStyle='#8a7a60';q.fillRect(0,0,4,4);q.fillRect(4,4,4,4);_tw=c.createPattern(k,'repeat')}return _tw}
+const SK='#c98f65',SD='#a86f49';
+function hand(x,y,a,pt){c.save();c.translate(x,y);c.rotate(a);rr(-4,-20,12,40,5,'#17181d');rr(12,-20,42,40,16,SK);if(pt>.5)rr(40,-18,46,13,7,SK);c.strokeStyle=SD;c.lineWidth=2;for(const k of[-6,4]){c.beginPath();c.moveTo(38,k);c.lineTo(52,k);c.stroke()}c.restore()}
+function teacher(t,X,Y0,S,point){const f=Math.round(t*FPS),m=A[Math.min(f,A.length-1)]||0;c.save();c.translate(X,Y0);c.scale(S,S);const br=Math.sin(t*1.7)*3,tilt=Math.sin(t*.9)*.025+m*.02*Math.sin(t*5);
+ // body: tweed blazer over black kurta
+ c.fillStyle=TW();c.beginPath();c.moveTo(-55,125);c.bezierCurveTo(-130,140,-160,165,-165,230+br);c.lineTo(-145,640);c.lineTo(145,640);c.lineTo(165,230+br);c.bezierCurveTo(160,165,130,140,55,125);c.fill();
+ c.fillStyle='#17181d';c.beginPath();c.moveTo(-52,118);c.lineTo(-62,330);c.lineTo(-78,640);c.lineTo(52,640);c.lineTo(36,400);c.lineTo(62,300);c.lineTo(52,118);c.fill();
+ ln(-14,170,-18,420,'#30323a',2);ln(14,170,10,420,'#30323a',2);ln(-18,420,10,420,'#30323a',2);
+ for(let i=0;i<4;i++){c.fillStyle='#6b6456';c.beginPath();c.arc(-i,192+i*62,5.5,0,7);c.fill();c.fillStyle='#17181d';c.beginPath();c.arc(-i,192+i*62,2,0,7);c.fill()}
+ for(const s of[-1,1]){c.fillStyle=TW();c.strokeStyle='#6f6048';c.lineWidth=3;c.lineJoin='round';c.beginPath();c.moveTo(s*50,116);c.lineTo(s*104,205);c.lineTo(s*82,222);c.lineTo(s*96,246);c.lineTo(s*46,415);c.lineTo(s*52,260);c.closePath();c.fill();c.stroke()}
+ ln(-46,415,-78,640,'#6f6048',3);ln(46,415,54,640,'#6f6048',3);
+ // neck, head
+ c.fillStyle=SD;c.beginPath();c.moveTo(-38,70);c.lineTo(38,70);c.lineTo(42,130);c.lineTo(0,165);c.lineTo(-42,130);c.fill();
+ c.fillStyle='#17181d';c.strokeStyle='#3a3c45';c.lineWidth=2;for(const s of[-1,1]){c.beginPath();c.moveTo(s*45,104);c.quadraticCurveTo(s*34,138,s*5,150);c.lineTo(s*5,176);c.quadraticCurveTo(s*48,168,s*58,122);c.closePath();c.fill();c.stroke()}
+ c.save();c.translate(0,60);c.rotate(tilt);c.translate(-6*point,-60+br*.4);
+ c.fillStyle=SK;for(const s of[-1,1]){c.beginPath();c.ellipse(s*88,0,16,25,0,0,7);c.fill()}
+ c.fillStyle='#231d1c';c.beginPath();c.moveTo(-90,8);c.bezierCurveTo(-104,-60,-84,-122,-10,-128);c.bezierCurveTo(70,-134,102,-70,90,8);c.closePath();c.fill();
+ c.fillStyle=SK;c.beginPath();c.moveTo(-80,-20);c.bezierCurveTo(-76,-62,-62,-82,-30,-88);c.bezierCurveTo(10,-94,52,-84,66,-62);c.bezierCurveTo(78,-46,80,-30,81,-15);c.bezierCurveTo(88,45,64,108,0,110);c.bezierCurveTo(-64,108,-88,45,-80,-20);c.fill();
+ c.fillStyle='rgba(90,62,48,.13)';c.beginPath();c.moveTo(-74,40);c.bezierCurveTo(-45,48,-35,46,0,46);c.bezierCurveTo(35,46,45,48,74,40);c.bezierCurveTo(56,92,36,108,0,109);c.bezierCurveTo(-36,108,-56,92,-74,40);c.fill();
+ c.fillStyle='#231d1c';c.beginPath();c.moveTo(-84,-30);c.bezierCurveTo(-74,-74,-50,-86,-20,-86);c.bezierCurveTo(20,-90,58,-84,80,-40);c.bezierCurveTo(88,-98,40,-128,-10,-122);c.bezierCurveTo(-60,-118,-92,-84,-84,-30);c.fill();
+ c.strokeStyle='#4a403d';c.lineWidth=3;for(const k of[0,1,2]){c.beginPath();c.moveTo(-52+k*12,-96-k*7);c.quadraticCurveTo(5+k*10,-116-k*4,58+k*4,-86-k*8);c.stroke()}
+ const lk=-6*point,bl=(t%3.7)<.13?.1:1;for(const s of[-1,1]){c.fillStyle='#fff';c.beginPath();c.ellipse(s*34,-4,16,11*bl,0,0,7);c.fill();if(bl==1){c.fillStyle='#3a2415';c.beginPath();c.arc(s*34+lk,-3,8,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(s*34+lk+3,-6,2.5,0,7);c.fill()}
+  c.strokeStyle='#2c2a2b';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(s*16,-30-m*5);c.quadraticCurveTo(s*36,-40-m*6,s*56,-27-m*4);c.stroke()}
+ c.strokeStyle=SD;c.lineWidth=5;c.beginPath();c.moveTo(-2,2);c.quadraticCurveTo(-16,32,2,36);c.stroke();
+ for(const s of[-1,1]){c.beginPath();c.roundRect(s*39-31,-21,62,42,[6,6,15,15]);c.fillStyle='rgba(200,235,215,.16)';c.fill();c.strokeStyle='rgba(90,90,90,.55)';c.lineWidth=2;c.stroke();
+  c.lineCap='round';ln(s*39-31,-20,s*39+31,-20,'#26221f',6);ln(s*70,-18,s*86,-12,'#26221f',5);ln(s*39-12,12,s*39+4,-10,'rgba(255,255,255,.3)',3)}
+ ln(-9,-12,9,-12,'#26221f',4);
+ if(m<.1){c.strokeStyle='#7d3b2c';c.lineWidth=5;c.beginPath();c.moveTo(-24,62);c.quadraticCurveTo(0,76,24,62);c.stroke()}
+ else{c.fillStyle='#5b1f1a';c.beginPath();c.ellipse(0,65,24-m*4,4+m*17,0,0,7);c.fill();c.save();c.clip();c.fillStyle='#fff';c.fillRect(-15,58-m*17,30,8);c.restore()}
+ c.lineCap='butt';c.restore();
+ // arms
+ let hx=lerp(-72,-335,point),hy=lerp(425,95,point)+Math.sin(t*2.3)*7;let a=limb(-138,220,hx,hy,lerp(1,-1,point),TW(),62);hand(hx,hy,a,point);
+ const gx=78+Math.sin(t*1.9)*10,gy=420-m*28;a=limb(138,220,gx,gy,-1,TW(),62);hand(gx,gy,a,0);
+ c.restore()}
+const IDS=Object.keys(T),ST={};for(const k of IDS)ST[T[k].scene]??=T[k].s-.6;
+function draw(t){let s=1;for(const k in ST)if(k>1&&t>=ST[k])s=+k;const st=s==1?0:ST[s],nx=ST[s+1]??1e9;
+ let g=c.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#efe6d3');g.addColorStop(1,'#dccdb0');c.fillStyle=g;c.fillRect(0,0,1920,1080);
+ c.fillStyle='#b79d75';c.fillRect(0,900,1920,180);
+ rr(34,24,1382,862,14,'#8a5d34');rr(54,44,1342,822,6,'#1f4a3d');
+ c.save();c.beginPath();c.rect(54,44,1342,822);c.clip();c.translate(60,40);fade(Math.min(s==1?1:(t-st)/.35,(nx-t)/.25),()=>SC[s](t));c.restore();
+ rr(120,872,1200,16,6,'#a87443');rr(260,862,70,11,4,'#fff');rr(345,862,45,11,4,Y);
+ // point near the start of each board item, relax otherwise
+ let p=0;for(const k of IDS)if(!['a0','a1','g1','g3'].includes(k))p=Math.max(p,rmp(t,T[k].s-.1,T[k].s+.4)*(1-rmp(t,T[k].s+2.6,T[k].s+3.2)));
+ c.save();c.beginPath();c.rect(0,0,1920,948);c.clip();teacher(t,1672,360,.96,p);c.restore();
+ fade(rmp(t,.5,1.1)*(1-rmp(t,ST[2]+1.5,ST[2]+2)),()=>{rr(1455,60,435,112,14,'#17263f');txt('Muhammad Azeem Sharif',1672,100,32,'#fff','center',700);txt('Physics Teacher',1672,142,26,Y,'center',500)});
+ c.fillStyle='#14202f';c.fillRect(0,944,1920,136);
+ for(const k of IDS){const q=T[k];if(t>=q.s-.1&&t<q.e+.25){let z=40;c.font=`500 ${z}px Inter`;const w=c.measureText(q.cap).width;if(w>1800)z=z*1800/w;txt(q.cap,960,1012,z,'#fff','center',500)}}
+ c.fillStyle=Y;c.fillRect(0,1074,1920*t/DUR,6);
+ const o=1-Math.min(1,t/.5,(DUR-t)/.5);if(o>0){c.fillStyle=`rgba(0,0,0,${o})`;c.fillRect(0,0,1920,1080)}}
+</script>

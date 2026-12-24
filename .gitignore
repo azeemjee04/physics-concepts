@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+.env*
+*.pem
+*.key
+# rendered parts and preview frames
+p[0-9].mp4
+s_*.jpg
+l.txt
+chk.jpg
+/sunset-red-sun/*.mp4
+/electromagnetic-induction/**/*.mp4

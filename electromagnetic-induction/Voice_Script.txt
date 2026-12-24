@@ -1,0 +1,41 @@
+VOICE SCRIPT: Electromagnetic Induction (Grade 12)
+
+Read each numbered line, then stay silent for 2 seconds.
+If you make a mistake, pause and read that line again.
+
+INTRODUCTION
+1. Hello students! I am Muhammad Azeem Sharif, your physics teacher.
+2. How can a magnet produce electricity, with no battery at all?
+3. In 1831, Michael Faraday found the answer: electromagnetic induction.
+
+FARADAY'S EXPERIMENT
+4. Connect a coil to a galvanometer. While the magnet is at rest, the needle stays at zero.
+5. Push the north pole towards the coil, and the needle deflects.
+6. Stop the magnet, and the current disappears.
+7. Pull it away, and the needle deflects the opposite way.
+8. So a current is induced only while the magnet and coil are in relative motion.
+9. A stronger magnet, more turns, or faster motion gives a larger current.
+
+MAGNETIC FLUX
+10. The reason is magnetic flux: a measure of the field lines passing through the coil.
+11. Flux equals B A cos θ, where θ is the angle between the field and the normal to the coil.
+12. Face-on, the flux is maximum. Edge-on, it is zero.
+
+FARADAY'S LAW
+13. Faraday's law: the induced emf equals the number of turns times the rate of change of flux.
+14. For example, the flux through 100 turns changes by 0.02 weber in 0.5 second.
+15. The induced emf is 4 volts.
+
+LENZ'S LAW
+16. The minus sign is Lenz's law: the induced current opposes the change that causes it.
+17. As a north pole approaches, the near face of the coil also becomes north, and repels it.
+18. The work you do against this force becomes electrical energy. Energy is conserved.
+
+A.C. GENERATOR
+19. A generator uses the same idea: a rotating coil gives an alternating emf.
+20. This is how power stations produce electricity for our homes.
+
+SUMMARY AND QUESTION
+21. Remember: no change in flux, no induced emf.
+22. Now it is your turn. Pause the video, and solve the question on the board.
+23. The answer is 20 volts. Thank you for watching!

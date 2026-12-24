@@ -1,0 +1,37 @@
+a1|0.60|السلام علیکم students!^ میں ہوں محمد عظیم شریف۔
+a2|6.30|آج ہم ایک بہت ہی interesting concept کو understand کریں گے
+a3|11.80|کہ جو sun ہے، وہ غروب ہوتے وقت، sunset time پہ
+a4|17.30|reddish نظر آتا ہے، اور afternoon time پہ وہ white نظر آتا ہے۔
+b1|25.10|تو اس چیز کو سمجھنے کے لیے سب سے پہلے آپ کو یہ پتہ ہونا چاہیے
+b2|30.30|کہ جو sunlight ہے، اس کا ہمیں کیسے پتہ چلے گا؟
+b3|36.60|جب ہم اس light کو prism میں سے pass کرتے ہیں
+b4|40.00|تو prism اس کے اندر موجود تمام colours کو علیحدہ علیحدہ کر دیتا ہے،
+b5|45.60|سارے colours کو علیحدہ علیحدہ bend کرتا ہے، اور اس طرح سے ہمارے پاس approximately seven main colours آ جاتے ہیں۔
+b6|50.60|اس کا مطلب ہے کہ سورج کی روشنی میں ایک colour نہیں ہے، ایک wavelength نہیں ہے،
+b7|59.00|اس میں تمام colours ہیں۔
+c1|61.00|سب سے longer جو wavelength ہے وہ red colour ہے،
+c2|64.06|Visible light جو ہوتی ہے، اس میں shortest wavelength violet ہے،
+c2a|68.70|اس سے تھوڑی بڑی blue ہے، اور سب سے بڑی red ہے۔
+c2b|73.25|اب ہوتا کیا ہے؟ ایک بات یاد رکھیں۔
+c3|76.55|Scattering بھی ایک phenomenon ہے۔ Scattering، یعنی light کا بکھرنا،
+c4|81.45|وہ wavelength پر depend کرتا ہے۔
+c5|83.55|جو shorter wavelength ہے، اس کی scattering زیادہ ہوتی ہے،
+c6|89.35|اور جو longer wavelength ہے، اس کی scattering کم ہوتی ہے۔
+d1|92.65|Scattering کرنا کس نے ہے؟ کسی نہ کسی material نے۔ جیسے کہ ہم بات کرتے ہیں کہ
+d2|99.05|جو light کی radiations ہیں، وہ normally fall کرتی ہیں
+d3|103.75|earth surface کے اوپر، اور air atmosphere میں سے pass کرتی ہیں۔
+d4|108.35|اس میں dust particles بھی ہیں، air particles بھی ہیں۔
+d5|111.75|اور یہ relatively thick layer نہیں ہوتی، thin layer ہوتی ہے۔ Thin layer میں سے light گزرتی ہے،
+d6|119.75|اور اس طرح سے سارے colours جو وہاں سے گزریں گے، ان کی scattering ہو گی، لیکن
+d7|125.85|ان کو جن air particles کو face کرنا پڑتا ہے، ان کی تعداد کم ہوتی ہے، جس کی وجہ سے less scattering ہوتی ہے۔
+d8|134.45|سارے کے سارے colours atmosphere میں سے گزر کے ہماری آنکھوں تک پہنچتے ہیں،
+d9|138.55|اور سارے colours mix ہو کے ہمیں سورج کو white دکھاتے ہیں۔
+e1|144.25|لیکن جب شام ہوتی ہے، تو اس وقت سورج کی orientation کیسے بن چکی ہوتی ہے؟
+e2|150.75|جس سے اس کی light earth atmosphere میں سے زیادہ دیر کے لیے گزرتی ہے۔
+e3|158.05|جب اس کو زیادہ pass کرنا پڑے گا، تو وہاں پہ تمام colours کی scattering ہو گی،
+e4|163.25|لیکن shorter wavelength کی scattering زیادہ ہو گی، اور longer wavelength کی scattering کم ہو گی۔
+e5|168.65|اس طرح سے red سب سے longer wavelength ہے، وہ relatively کم scatter ہو گا، اور pass کرتا ہوا ہماری آنکھوں تک پہنچے گا۔
+e6|180.35|لیکن جو shorter wavelength radiations ہیں، وہ scatter ہو جائیں گی، ہماری آنکھوں تک نہیں آئیں گی۔
+e7|185.95|وہ جو radiations ہم تک پہنچیں گی، وہ red ہوں گی۔
+f1|190.55|اگر ہماری آنکھوں میں red آ رہی ہے، تو ہمیں red ہی نظر آئے گا۔
+f2|194.75|یہی وجہ ہے کہ سورج ہمیں غروب ہوتے وقت reddish نظر آتا ہے۔

@@ -1,1 +1,28 @@
 # video-file-extraction-from-macbook
+
+Physics lesson videos and the code that draws them.
+
+## Videos (`videos/`)
+
+| File | What it is |
+|---|---|
+| `Why_Sun_Looks_Red_at_Sunset_Azeem_Red_Sun.mp4` | **Latest sunset lesson** (3:18): own voice, Urdu captions, simulation, red Sun at sunset |
+| `Why_Sun_Looks_Red_at_Sunset_Azeem_Full_Simulation.mp4` | Earlier: Sun still white in the main diagram |
+| `Why_Sun_Looks_Red_at_Sunset_Azeem_with_Simulation.mp4` | Earlier: simulation in three places only |
+| `Why_Sun_Looks_Red_at_Sunset_Azeem_Corrected.mp4` | Earlier: violet corrected as the shortest wavelength, no simulation |
+| `Why_Sun_Looks_Red_at_Sunset_Azeem.mp4` | First version: says blue is the shortest wavelength (wrong, it is violet) |
+| `Electromagnetic_Induction_Photo_Version.mp4` | Electromagnetic induction (2:00), photo of the teacher, computer voice |
+| `Electromagnetic_Induction_Grade12.mp4` | The same lesson with a cartoon teacher |
+
+## Source
+
+- `sunset-red-sun/`: the latest sunset lesson. `scene.html` draws every frame, `voice.wav` is the edited narration, `data.js` holds the caption times, `caps.txt` the captions.
+- `electromagnetic-induction/`: the cartoon and photo versions, and `Voice_Script.txt`.
+
+To rebuild the sunset video you need Node.js with Playwright (Chromium) and ffmpeg:
+
+```bash
+cd sunset-red-sun && bash build.sh
+```
+
+`prep.py` made `voice.wav` and `data.js` from the original recordings, which are not in this repository, so it will not run as it is.
