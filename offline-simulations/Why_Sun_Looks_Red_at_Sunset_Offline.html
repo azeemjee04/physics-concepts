@@ -207,7 +207,7 @@ function drawSunset(dt){
  const AM=airmass(e),Tr=B.map(b=>Math.exp(-b.tau*AM));
  const pd=RE*Math.sin(er),L=-pd+Math.sqrt(pd*pd+(RE+HA)**2-RE*RE);
  const S=[OX+SD*d[0],OY+SD*d[1]],E=[OX+L*d[0],OY+L*d[1]];
- const sunCol=mix(Tr),skyH=mix(Tr.map((t,i)=>t*B[i].s)),skyT=mix(Tr.map((t,i)=>Math.pow(t,0.5)*B[i].s));
+ const rd=Math.max(0,Math.min(1,(12-e)/11)),bl=(a,b)=>a.map((v,i)=>v+(b[i]-v)*rd);const sunCol=bl(mix(Tr),[1,.2,.08]),skyH=bl(mix(Tr.map((t,i)=>t*B[i].s)),[1,.5,.22]),skyT=bl(mix(Tr.map((t,i)=>Math.pow(t,0.5)*B[i].s)),[.5,.3,.48]);
  const day=Math.min(1,0.6+e/25);
  ctx.fillStyle='#0b1630';ctx.fillRect(0,0,W,H);
  // left panel clip
@@ -216,8 +216,9 @@ function drawSunset(dt){
  ctx.beginPath();ctx.arc(OX,OY+RE,RE+HA,0,7);ctx.fillStyle=rgb(skyH,day,.45);ctx.fill();
  ctx.beginPath();ctx.arc(OX,OY+RE,RE+HA,0,7);ctx.strokeStyle='rgba(160,200,255,.5)';ctx.lineWidth=1.5;ctx.stroke();
  // photons
- spawnU+=dt*3;while(spawnU>1){spawnU--;const off=rnd(-6,6);sun.push({x:S[0]+off*-d[1],y:S[1]+off*d[0],vx:-d[0]*4,vy:-d[1]*4,s:0,b:B[Math.floor(Math.random()*6)],st:0,life:1})}
+ spawnU+=dt*3;while(spawnU>1){spawnU--;const off=rnd(-6,6);sun.push({x:S[0]+off*-d[1],y:S[1]+off*d[0],vx:-d[0]*4,vy:-d[1]*4,off,s:0,b:B[Math.floor(Math.random()*6)],st:0,life:1})}
  sun.forEach(p=>{
+  if(p.st===0){p.vx=-d[0]*4;p.vy=-d[1]*4;p.x=S[0]-p.off*d[1]-d[0]*p.s;p.y=S[1]+p.off*d[0]-d[1]*p.s}
   const v=Math.hypot(p.vx,p.vy),ds=v*dt;
   if(p.st===0){p.s+=ds;if(p.s>SD-L&&Math.random()<1-Math.exp(-p.b.tau*AM*ds/L)){p.st=1;const a=rnd(0,Math.PI*2);p.vx=2.6*Math.cos(a);p.vy=2.6*Math.sin(a)}
    if(p.s>=SD){p.life=0;arriveFlash=1}}
@@ -235,13 +236,13 @@ function drawSunset(dt){
  const gp=ctx.createLinearGradient(E[0],E[1],OX,OY);gp.addColorStop(0,'rgba(255,255,255,.35)');gp.addColorStop(1,rgb(sunCol,1,.55));
  ctx.strokeStyle=gp;ctx.lineWidth=14;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...E);ctx.lineTo(OX,OY);ctx.stroke();
  // sun (white in space)
- glowDot(S[0],S[1],70,'rgba(255,250,225,.55)');ctx.beginPath();ctx.arc(S[0],S[1],26,0,7);ctx.fillStyle='#fffbea';ctx.fill();
+ glowDot(S[0],S[1],70,rgb(sunCol,1,.55));ctx.beginPath();ctx.arc(S[0],S[1],26,0,7);ctx.fillStyle=e>25?'#fffbea':rgb(sunCol);ctx.fill();
  // observer
  arriveFlash=Math.max(0,arriveFlash-0.05*dt);glowDot(OX,OY-24,30,rgb(sunCol,1,.35+.3*arriveFlash));
  ctx.strokeStyle='#eef3ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(OX,OY-34,7,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(OX,OY-27);ctx.lineTo(OX,OY-10);ctx.moveTo(OX-9,OY-21);ctx.lineTo(OX+9,OY-21);ctx.moveTo(OX,OY-10);ctx.lineTo(OX-7,OY);ctx.moveTo(OX,OY-10);ctx.lineTo(OX+7,OY);ctx.stroke();
  ctx.restore();
  T('Step 3: At sunset, light travels through much more air',40,46,30,'#eef3ff','left',700);
- T('Sun (white light)',Math.min(S[0],780),S[1]-44,16,'#fff4cc','center',600);
+ if(e>25)T('Sun (white light)',Math.min(S[0],780),S[1]-44,16,'#fff4cc','center',600);else if(e>10.5)T('Sun looks yellow',Math.min(S[0],775),S[1]-44,17,'#fde047','center',600);else if(e>4)T('Sun looks orange',Math.min(S[0],775),S[1]-44,17,'#fb923c','center',600);else{T('Sun looks red',Math.min(S[0],785),S[1]-46,20,'#ff7a5c','center',700);T('(its light starts out white)',850,S[1]+50,15,'#eef3ff','right',400)}
  T('Observer',OX,OY+24,16,'#eef3ff','center',600);
  T('Atmosphere (thickness exaggerated)',40,OY-HA-110,15,'#a9c6ff');
  T('Earth',OX,660,18,'#bff0d0','center',600);
