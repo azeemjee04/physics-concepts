@@ -19,6 +19,7 @@ Physics lesson videos and the code that draws them.
 - `sunset-red-sun/`: the latest sunset lesson. `scene.html` draws every frame, `voice.wav` is the edited narration, `data.js` holds the caption times, `caps.txt` the captions.
 - `electromagnetic-induction/`: the cartoon and photo versions, and `Voice_Script.txt`.
 - `object-colours/index.html`: interactive simulation of why objects look red, blue, white or black. Open it in a browser.
+- `offline-simulations/`: single-file copies of four simulations (object colours, sunset, mirage, reflection). Download one and double-click it; no internet needed.
 
 To rebuild the sunset video you need Node.js with Playwright (Chromium) and ffmpeg:
 

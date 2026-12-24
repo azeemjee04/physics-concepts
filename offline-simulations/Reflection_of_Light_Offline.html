@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflection of Light: Interactive Simulation</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--muted:#5b6475;--line:#dfe3ea;--accent:#0f766e;--accent-ink:#fff;--inc:#b45309;--ref:#047857}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1420;--card:#161e2e;--ink:#e8edf6;--muted:#9aa6bb;--line:#26324a;--accent:#2dd4bf;--accent-ink:#06201d;--inc:#fbbf24;--ref:#34d399}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+canvas{display:block;width:100%;aspect-ratio:900/480;border-radius:10px;touch-action:none;background:#0b1220}
+.controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:12px}
+.controls label{display:flex;gap:10px;align-items:center;flex:1 1 280px}
+.controls input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.val{font-variant-numeric:tabular-nums;min-width:3.6em;font-weight:600}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.readout{margin-top:12px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:720px){.cols{grid-template-columns:1fr}}
+.cols h2{font-size:1.05rem;margin:0 0 6px}
+.cols ul{margin:0;padding-left:1.2em}
+.cols li{margin:4px 0}
+.ans{margin-top:8px;display:none;padding:8px 12px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:4px}
+.ans.show{display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:10px}
+.sw{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+</style>
+<div class="wrap">
+  <h1>Reflection of Light</h1>
+  <p class="sub">Move the sliders (or drag on the picture) and watch how light obeys the laws of reflection.</p>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" aria-selected="true" data-t="0">1. Laws of reflection</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="1">2. Image in a plane mirror</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="2">3. Rotating mirror</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="3">4. Smooth vs rough</button>
+  </div>
+
+  <div class="card">
+    <canvas id="cv" role="img" aria-label="Interactive ray diagram for reflection of light"></canvas>
+    <div class="legend">
+      <span><i class="sw" style="background:#fbbf24"></i>Incident ray</span>
+      <span><i class="sw" style="background:#34d399"></i>Reflected ray</span>
+      <span><i class="sw" style="background:#94a3b8"></i>Normal (dashed)</span>
+      <span><i class="sw" style="background:#a78bfa"></i>Virtual (dashed, behind mirror)</span>
+    </div>
+    <div class="controls" id="controls"></div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+  </div>
+
+  <div class="cols">
+    <div class="card"><h2>What to observe</h2><ul id="observe"></ul></div>
+    <div class="card"><h2>Think and answer</h2><div id="think"></div>
+      <button class="btn" id="reveal" style="margin-top:8px">Show answer</button>
+      <div class="ans" id="ans"></div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2 style="font-size:1.05rem;margin:0 0 6px">The two laws of reflection</h2>
+    <ul style="margin:0;padding-left:1.2em">
+      <li><b>First law:</b> the incident ray, the reflected ray and the normal at the point of incidence all lie in the same plane.</li>
+      <li><b>Second law:</b> the angle of incidence equals the angle of reflection (i = r). Both angles are measured from the normal, not from the mirror surface.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+var W=900,H=480,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var S={tab:0,i:40,d:150,th:10,anim:!reduce};
+var C={bg:'#0b1220',mirror:'#e2e8f0',hatch:'#64748b',normal:'#94a3b8',inc:'#fbbf24',ref:'#34d399',txt:'#e2e8f0',virt:'#a78bfa',dim:'#94a3b8'};
+var rad=Math.PI/180;
+
+function fit(){var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.width*H/W*dpr);ctx.setTransform(cv.width/W,0,0,cv.width/W,0,0);}
+window.addEventListener('resize',function(){fit();draw(0);});
+
+function line(x1,y1,x2,y2,col,w,dash,off){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=col;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.lineDashOffset=off||0;ctx.stroke();ctx.setLineDash([]);}
+function head(x,y,ang,col){var s=11;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-s*Math.cos(ang-0.4),y-s*Math.sin(ang-0.4));ctx.lineTo(x-s*Math.cos(ang+0.4),y-s*Math.sin(ang+0.4));ctx.closePath();ctx.fillStyle=col;ctx.fill();}
+function ray(x1,y1,x2,y2,col,w){line(x1,y1,x2,y2,col,w||3);var a=Math.atan2(y2-y1,x2-x1);head((x1+x2)/2+6*Math.cos(a),(y1+y2)/2+6*Math.sin(a),a,col);}
+function text(t,x,y,col,size,align){ctx.fillStyle=col||C.txt;ctx.font=(size||18)+'px system-ui,sans-serif';ctx.textAlign=align||'left';ctx.fillText(t,x,y);}
+function dot(x,y,r,col){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=col;ctx.fill();}
+function hatchH(x1,x2,y){line(x1,y,x2,y,C.mirror,4);for(var x=x1;x<x2;x+=14)line(x,y+3,x-10,y+15,C.hatch,2);}
+function hatchV(y1,y2,x){line(x,y1,x,y2,C.mirror,4);for(var y=y1;y<y2;y+=14)line(x+3,y,x+15,y+10,C.hatch,2);}
+function arc(cx,cy,r,a1,a2,col){ctx.beginPath();ctx.arc(cx,cy,r,a1,a2);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();}
+function photon(pts,t,col){var tot=0,seg=[],k;for(k=0;k<pts.length-1;k++){var l=Math.hypot(pts[k+1][0]-pts[k][0],pts[k+1][1]-pts[k][1]);seg.push(l);tot+=l;}
+  var d=(t%1)*tot;for(k=0;k<seg.length;k++){if(d<=seg[k]){var f=d/seg[k];var x=pts[k][0]+f*(pts[k+1][0]-pts[k][0]),y=pts[k][1]+f*(pts[k+1][1]-pts[k][1]);ctx.shadowColor=col;ctx.shadowBlur=14;dot(x,y,7,'#fff');ctx.shadowBlur=0;return;}d-=seg[k];}}
+
+/* ---------- Tab 1 ---------- */
+function t1(time){
+  var P={x:450,y:360},L=270,i=S.i*rad;
+  hatchH(120,780,P.y);
+  line(P.x,P.y,P.x,90,C.normal,2,[8,7]);
+  text('Normal',P.x+8,100,C.normal,17);
+  var Sx=P.x-L*Math.sin(i),Sy=P.y-L*Math.cos(i),Rx=P.x+L*Math.sin(i),Ry=P.y-L*Math.cos(i);
+  ray(Sx,Sy,P.x,P.y,C.inc,4);ray(P.x,P.y,Rx,Ry,C.ref,4);
+  dot(P.x,P.y,5,'#fff');text('Point of incidence',P.x+10,P.y+34,C.dim,16);
+  dot(Sx,Sy,9,C.inc);text('Source',Sx-16,Sy+5,C.inc,17,'right');
+  text('Incident ray',(Sx+P.x)/2-14,(Sy+P.y)/2-6,C.inc,17,'right');
+  text('Reflected ray',Rx+8,Ry-14,C.ref,17,'left');
+  arc(P.x,P.y,80,-Math.PI/2-i,-Math.PI/2,C.inc);arc(P.x,P.y,100,-Math.PI/2,-Math.PI/2+i,C.ref);
+  if(S.i>6){text('i',P.x-82*Math.sin(i/2)-22,P.y-82*Math.cos(i/2)+4,C.inc,20);text('r',P.x+104*Math.sin(i/2)+6,P.y-104*Math.cos(i/2)+4,C.ref,20);}
+  if(S.anim)photon([[Sx,Sy],[P.x,P.y],[Rx,Ry]],time/2600,C.txt);
+  text('Mirror',150,P.y-14,C.dim,17);
+  text('Drag on the picture to move the source',W/2,H-18,C.dim,16,'center');
+  document.getElementById('readout').textContent='Angle of incidence i = '+S.i+'°   |   Angle of reflection r = '+S.i+'°   →   i = r';
+}
+
+/* ---------- Tab 2 ---------- */
+function t2(time){
+  var mx=450,d=S.d,xo=mx-d,xi=mx+d,tipY=290,baseY=400,E={x:120,y:120};
+  hatchV(50,440,mx);text('Plane mirror',mx+16,70,C.dim,17);
+  // image
+  line(xi,baseY,xi,tipY,C.virt,6,[6,6]);head(xi,tipY-2,-Math.PI/2,C.virt);
+  line(xo,baseY,xo,tipY,'#e2e8f0',6);head(xo,tipY-2,-Math.PI/2,'#e2e8f0');
+  text('Object',xo,baseY+28,C.txt,17,'center');text('Virtual image',xi,baseY+28,C.virt,17,'center');
+  // rays for tip and base
+  var pts=[[tipY,C.inc],[baseY,C.ref]],hits=[];
+  for(var k=0;k<2;k++){var y=pts[k][0],col=pts[k][1];var t=(mx-E.x)/(xi-E.x);var hy=E.y+t*(y-E.y);hits.push(hy);
+    ray(xo,y,mx,hy,col,3);ray(mx,hy,E.x,E.y,col,3);line(mx,hy,xi,y,C.virt,2,[7,6],-time/60);}
+  // eye
+  ctx.beginPath();ctx.ellipse(E.x-8,E.y,26,15,0,0,7);ctx.fillStyle='#e2e8f0';ctx.fill();dot(E.x-14,E.y,8,'#0b1220');text('Eye',E.x-8,E.y-26,C.txt,17,'center');
+  // distance bar
+  line(xo,452,mx,452,C.inc,3);line(mx,452,xi,452,C.virt,3);
+  text('d = '+d,(xo+mx)/2,444,C.inc,17,'center');text('d′ = '+d,(mx+xi)/2,444,C.virt,17,'center');
+  // lateral inversion letter
+  text('R',xo-34,348,C.txt,34,'center');
+  ctx.save();ctx.translate(xi+34,348);ctx.scale(-1,1);ctx.fillStyle=C.virt;ctx.font='34px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('R',0,0);ctx.restore();
+  if(S.anim){photon([[xo,tipY],[mx,hits[0]],[E.x,E.y]],time/2600,C.txt);}
+  document.getElementById('readout').textContent='Object distance = '+d+'   |   Image distance = '+d+'   →   the virtual image is as far behind the mirror as the object is in front.';
+}
+
+/* ---------- Tab 3 ---------- */
+function t3(time){
+  var P={x:450,y:300},L=250,a=35*rad,th=S.th*rad;
+  var dx=Math.cos(a),dy=Math.sin(a);
+  var nx=Math.sin(th),ny=-Math.cos(th);
+  var dn=dx*nx+dy*ny,rx=dx-2*dn*nx,ry=dy-2*dn*ny;
+  var r0x=Math.cos(a),r0y=-Math.sin(a);
+  var mxv=Math.cos(th),myv=Math.sin(th);
+  line(P.x-170*mxv,P.y-170*myv,P.x+170*mxv,P.y+170*myv,C.mirror,6);
+  dot(P.x,P.y,6,'#fff');
+  line(P.x-150,P.y,P.x+150,P.y,C.hatch,1.5,[5,6]);text('start position',P.x+156,P.y+5,C.hatch,15);
+  line(P.x,P.y,P.x+nx*180,P.y+ny*180,C.normal,2,[8,7]);text('Normal',P.x+nx*180+6,P.y+ny*180-6,C.normal,16);
+  line(P.x,P.y,P.x+r0x*L,P.y+r0y*L,'#64748b',2,[6,6]);text('old reflected ray',P.x+r0x*L-6,P.y+r0y*L-12,'#94a3b8',15,'right');
+  ray(P.x-L*dx,P.y-L*dy,P.x,P.y,C.inc,4);ray(P.x,P.y,P.x+rx*L,P.y+ry*L,C.ref,4);
+  text('Fixed incident ray',P.x-L*dx+4,P.y-L*dy-12,C.inc,17);
+  var a0=Math.atan2(r0y,r0x),a1=Math.atan2(ry,rx);
+  ctx.beginPath();ctx.arc(P.x,P.y,150,Math.min(a0,a1),Math.max(a0,a1));ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  var turn=Math.abs((a1-a0)/rad);
+  document.getElementById('readout').textContent='Mirror turned by θ = '+S.th+'°   →   reflected ray turned by '+(turn<0.05?0:turn.toFixed(0))+'° (= 2θ = '+Math.abs(2*S.th)+'°)';
+}
+
+/* ---------- Tab 4 ---------- */
+var offs=[0,-14,10,-18,6,-12,16,-8,12,-16,4,-10,14,0];
+function roughY(x){var u=(x-470)/30,k=Math.max(0,Math.min(12,Math.floor(u))),f=u-k;return 330+offs[k]+f*(offs[k+1]-offs[k]);}
+function roughSlope(x){var u=(x-470)/30,k=Math.max(0,Math.min(12,Math.floor(u)));return Math.atan2(offs[k+1]-offs[k],30);}
+function t4(time){
+  var i=35*rad,L=150,dx=Math.sin(i),dy=Math.cos(i),off=-time/50;
+  hatchH(40,430,330);text('Smooth surface',235,60,C.txt,20,'center');text('Regular reflection',235,86,C.dim,17,'center');
+  [90,150,210,270,330].forEach(function(x){var sx=x-L*dx,sy=330-L*dy;line(sx,sy,x,330,C.inc,3,[10,6],off);var nx=0,ny=-1,dn=dx*nx+dy*ny;line(x,330,x+(dx-2*dn*nx)*L,330+(dy-2*dn*ny)*L,C.ref,3,[10,6],off);});
+  ctx.beginPath();ctx.moveTo(470,330+offs[0]);for(var k=1;k<14;k++)ctx.lineTo(470+30*k,330+offs[k]);ctx.strokeStyle=C.mirror;ctx.lineWidth=4;ctx.stroke();
+  ctx.lineTo(860,360);ctx.lineTo(470,360);ctx.closePath();ctx.fillStyle='rgba(100,116,139,.35)';ctx.fill();
+  text('Rough surface',665,60,C.txt,20,'center');text('Diffuse reflection',665,86,C.dim,17,'center');
+  [530,590,650,710,770].forEach(function(x){var y=roughY(x),ph=roughSlope(x),nx=Math.sin(ph),ny=-Math.cos(ph),dn=dx*nx+dy*ny,rx=dx-2*dn*nx,ry=dy-2*dn*ny;
+    line(x-L*dx,y-L*dy,x,y,C.inc,3,[10,6],off);line(x,y,x+rx*L,y+ry*L,C.ref,3,[10,6],off);line(x,y,x+nx*40,y+ny*40,C.normal,2);dot(x,y,4,'#fff');});
+  line(450,110,450,420,'#334155',1.5,[4,6]);
+  text('Parallel rays stay parallel',235,440,C.ref,17,'center');text('Rays scatter in many directions',665,440,C.ref,17,'center');
+  document.getElementById('readout').textContent='Both surfaces obey i = r at every point. On the rough surface the normals point in different directions, so the reflected rays scatter.';
+}
+
+var draws=[t1,t2,t3,t4];
+function draw(time){ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);draws[S.tab](time);}
+var raf=null;
+function loop(t){draw(t);raf=requestAnimationFrame(loop);}
+function start(){if(raf)cancelAnimationFrame(raf);raf=null;if(S.anim)raf=requestAnimationFrame(loop);else draw(0);}
+
+/* ---------- UI ---------- */
+var info=[
+ {obs:['The reflected ray always leaves at the same angle as the incident ray, measured from the normal.','The normal is the line at 90° to the mirror at the point of incidence.','Set i = 0°: the ray hits the mirror straight on and retraces its own path.','Incident ray, reflected ray and normal stay in one flat plane (the screen).'],
+  q:'What is the angle of reflection when light strikes a mirror along the normal?',a:'0°. The angle of incidence is 0°, so r = 0° and the ray returns along the same path.'},
+ {obs:['Light from the object reflects, enters the eye, and the brain traces the rays backwards in straight lines.','Those backward lines (dashed) meet behind the mirror, so we see a virtual image there.','The image is the same size as the object and as far behind the mirror as the object is in front.','The letter R is flipped left to right: lateral inversion.'],
+  q:'A student stands 2 m in front of a plane mirror. How far is the student from their image?',a:'4 m. The image is 2 m behind the mirror, so the distance between student and image is 2 + 2 = 4 m.'},
+ {obs:['The incident ray stays fixed. Only the mirror turns.','Turn the mirror by θ and the reflected ray turns by 2θ.','This is why a small mirror rotation makes a spot of light move far across a screen.','Used in the mirror galvanometer, optical levers and laser scanners.'],
+  q:'A mirror is rotated by 15° while the incident ray stays fixed. Through what angle does the reflected ray turn?',a:'30°. The reflected ray turns through twice the angle of the mirror.'},
+ {obs:['A smooth mirror gives regular reflection: parallel rays stay parallel, so we see clear images.','A rough surface gives diffuse reflection: rays scatter in all directions, so no clear image forms.','Diffuse reflection is why we can see a wall, paper or a tree from any direction.','Each tiny ray still follows i = r; it is the surface that is uneven.'],
+  q:'Why can we see a wall from every direction, yet we cannot see our face in it?',a:'The rough wall scatters light in all directions (diffuse reflection), so it is visible from anywhere, but it does not send parallel rays to the eye, so no image forms.'}
+];
+
+function setControls(){
+  var c=document.getElementById('controls'),h='';
+  if(S.tab===0)h='<label>Angle of incidence <input type="range" id="s" min="0" max="85" step="1" value="'+S.i+'"><span class="val" id="v">'+S.i+'°</span></label>';
+  if(S.tab===1)h='<label>Object distance <input type="range" id="s" min="60" max="300" step="10" value="'+S.d+'"><span class="val" id="v">'+S.d+'</span></label>';
+  if(S.tab===2)h='<label>Mirror rotation θ <input type="range" id="s" min="-25" max="25" step="1" value="'+S.th+'"><span class="val" id="v">'+S.th+'°</span></label>';
+  h+='<button class="btn" id="pp">'+(S.anim?'Pause animation':'Play animation')+'</button>';
+  c.innerHTML=h;
+  var s=document.getElementById('s');
+  if(s)s.addEventListener('input',function(){var v=+s.value;if(S.tab===0)S.i=v;if(S.tab===1)S.d=v;if(S.tab===2)S.th=v;document.getElementById('v').textContent=v+(S.tab===1?'':'°');draw(performance.now());});
+  document.getElementById('pp').addEventListener('click',function(){S.anim=!S.anim;this.textContent=S.anim?'Pause animation':'Play animation';start();});
+}
+function setInfo(){
+  var n=info[S.tab],o=document.getElementById('observe');o.innerHTML='';
+  n.obs.forEach(function(t){var li=document.createElement('li');li.textContent=t;o.appendChild(li);});
+  document.getElementById('think').textContent=n.q;
+  var a=document.getElementById('ans');a.textContent=n.a;a.classList.remove('show');
+  document.getElementById('reveal').textContent='Show answer';
+}
+function selectTab(k){S.tab=k;[].forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.t===k));});setControls();setInfo();start();draw(performance.now());}
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)selectTab(+b.dataset.t);});
+document.getElementById('reveal').addEventListener('click',function(){var a=document.getElementById('ans');var on=a.classList.toggle('show');this.textContent=on?'Hide answer':'Show answer';});
+
+function pointerAngle(e){if(S.tab!==0)return;var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+  var ang=Math.atan2(450-x,360-y)/rad;ang=Math.max(0,Math.min(85,Math.round(ang)));S.i=ang;var s=document.getElementById('s'),v=document.getElementById('v');if(s){s.value=ang;v.textContent=ang+'°';}draw(performance.now());}
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pointerAngle(e);});
+cv.addEventListener('pointermove',function(e){if(e.buttons)pointerAngle(e);});
+
+fit();selectTab(0);
+})();
+</script>
+</body>
+</html>
