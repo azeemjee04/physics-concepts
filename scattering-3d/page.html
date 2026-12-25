@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scattering of Light in 3D | Physics Concepts by Azeem</title>
+<style>
+@font-face{font-family:L;font-weight:400;src:url(FONT4)}@font-face{font-family:L;font-weight:700;src:url(FONT7)}@font-face{font-family:N;src:url(FONTN)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#02050d;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;color:#fff;font:400 18px L,sans-serif;overflow:hidden;background:#081226}
+#gl,#hit{position:absolute;left:0;top:0;width:1280px;height:720px;display:block}#hit{cursor:grab;touch-action:none}#hit:active{cursor:grabbing}
+header{position:absolute;left:0;right:0;top:0;height:76px;padding:0 28px 12px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#020817d9,#02081700);pointer-events:none}
+h1{font:700 28px L;margin:0;text-shadow:0 2px 8px #000a}header a{color:#ffc08a;text-decoration:none;font-size:17px;pointer-events:auto;text-shadow:0 1px 6px #000c}
+#cap{position:absolute;left:0;right:0;top:598px;height:62px;background:#000814d9;display:flex;align-items:center;justify-content:center;font:26px/2 L,N;direction:rtl;white-space:nowrap}
+nav{position:absolute;left:0;right:0;top:660px;height:60px;background:#0c1735;display:flex;align-items:center;gap:8px;padding:0 20px}
+button{font:700 16px L;color:#fff;background:#24345f;border:2px solid transparent;border-radius:10px;height:42px;padding:0 14px;cursor:pointer}button:hover{background:#33498a}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
+#next{background:#ff8a3d;color:#1b0d02;min-width:112px}#next:disabled,#back:disabled{opacity:.35;cursor:default}#tabs{display:flex;gap:6px;flex:1;justify-content:center}#tabs button{width:44px;padding:0}#tabs button.on{background:#fff;color:#0f1a38}#tabs i{width:2px;background:#46598c;margin:4px 6px}
+#panel{position:absolute;right:20px;top:78px;width:326px;background:#071230d1;border:1px solid #3d5da8;border-radius:16px;padding:14px 16px}
+label{display:block;font-weight:700;font-size:17px;margin-bottom:4px}input[type=range]{width:100%;height:30px;accent-color:#ff8a3d;margin:0;cursor:pointer}.ends{display:flex;justify-content:space-between;color:#b8c6e6;font-size:14px}.row{display:flex;gap:6px;margin:8px 0}.row button{flex:1 1 auto;font-size:13.5px;white-space:nowrap;padding:0 2px;height:38px}.row button.on{border-color:#ffe14a;background:#33498a}
+#cmp{font-weight:700;font-size:15.5px;color:#ffe14a;margin:2px 0 8px;white-space:nowrap}#wv{width:292px;height:92px;display:block;background:#030a1e;border-radius:10px;margin:4px 0 6px}#bt{font-weight:700;font-size:16px;margin:8px 0 6px}
+.bar{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:6px;height:25px;font-weight:700;font-size:15px}.bar div{height:17px;border-radius:9px;background:#22305a;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}.bar span:last-child{min-width:0}
+#b0{background:linear-gradient(90deg,#2f7bff,#7cc0ff)}#b1{background:linear-gradient(90deg,#22c55e,#8df5a8)}#b2{background:linear-gradient(90deg,#ff3b2f,#ff9a78)}
+#sw{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px;line-height:1.25;text-align:center}#sw i{display:block;height:34px;border-radius:9px;margin-bottom:4px;border:1px solid #ffffff55}#am{color:#ffe14a;font-weight:700;font-size:18px;margin-top:8px}
+#inset{position:absolute;left:24px;top:400px;width:300px;height:188px;background:none;border:3px solid #ffe14a;border-radius:0;padding:0;text-align:left}#inset:hover{background:#ffffff14}#it{position:absolute;left:0;bottom:0;right:0;background:#071230e6;padding:5px 9px;font-size:15px}#it::after{content:" (tap to enlarge)";font-weight:400;color:#c9d6f2;font-size:13px}
+#labels{position:absolute;inset:0;pointer-events:none}#labels span{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:19px;white-space:nowrap;text-shadow:0 0 6px #000,0 1px 3px #000}
+#bigq{position:absolute;left:60px;right:60px;top:476px;text-align:center;font:700 50px/1.15 L;text-shadow:0 3px 18px #000d,0 1px 3px #000}
+#cards{position:absolute;left:28px;right:28px;top:86px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#0f1d42;border:2px solid #34508f;border-radius:16px;overflow:hidden;padding-bottom:14px}.card canvas{width:100%;height:262px;object-fit:cover;display:block}.card b{display:block;font-size:21px;line-height:1.3;padding:12px 14px 0}.card em{display:none}
+#cards.ans{grid-template-columns:1fr 1fr;gap:16px}.ans .card{display:grid;grid-template-columns:230px 1fr;height:242px;padding:0;align-content:start}.ans .card canvas{height:240px;grid-row:1/3;width:230px}.ans .card b{font-size:22px;padding:30px 18px 0}.ans .card em{display:block;font-style:normal;font-weight:700;font-size:24px;line-height:1.3;color:#ffe14a;padding:12px 18px}.ans .hid em{visibility:hidden}.ans .cur{border-color:#ffe14a}
+#key,#def{position:absolute;left:0;right:0;text-align:center;font:700 30px L;color:#ffe14a;text-shadow:0 2px 8px #000}#key{top:524px;font-size:36px}#def{top:548px;font-size:26px}
+#nogl,#load{position:absolute;inset:0;background:#081226;display:none;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.5;padding:80px}#load{display:flex}#nogl a{color:#ffc08a}
+</style></head><body><div id="stage"><canvas id="gl"></canvas><div id="hit"></div><div id="labels"></div>
+<div id="bigq"></div><div id="cards"></div><div id="key">One idea answers all four: SCATTERING</div><div id="def">Scattering = light sent in many directions by small particles</div>
+<header><h1 id="title"></h1><a href="https://azeemjee04.github.io/physics-concepts/">Physics Concepts by Azeem</a></header>
+<div id="panel"><div id="c3"><label for="size">Particle size: <span id="sizeV"></span></label><input id="size" type="range" min="0" max="1000" value="0"><div class="row"><button data-z="0">Air molecule</button><button data-z="668">Fine smoke</button><button data-z="1000">Cloud drop</button></div></div>
+<div id="cmp"></div><canvas id="wv" width="584" height="184"></canvas>
+<div id="c4" class="row"><button id="air0">No air</button><button id="air1">Air</button></div>
+<div id="c5"><label for="sun">Time of day: <span id="sunV"></span></label><input id="sun" type="range" min="0" max="180" value="90"><div class="ends"><span>Sunrise</span><span>Noon</span><span>Sunset</span></div><div id="am"></div></div>
+<div id="c6"><label for="thick">Cloud thickness</label><input id="thick" type="range" min="0" max="100" value="5"><div class="ends"><span>Thin</span><span>Very thick</span></div></div>
+<div id="bt"></div><div class="bar"><span style="color:#7db4ff">Blue</span><div><i id="b0"></i></div><span id="n0"></span></div><div class="bar"><span style="color:#6cf09a">Green</span><div><i id="b1"></i></div><span id="n1"></span></div><div class="bar"><span style="color:#ff8a78">Red</span><div><i id="b2"></i></div><span id="n2"></span></div>
+<div id="sw"><div><i id="s1"></i>Colour of scattered light</div><div><i id="s2"></i>Colour that goes straight</div></div></div>
+<button id="inset"><span id="it"></span></button><div id="cap"></div>
+<nav><button id="back">Back</button><div id="tabs"></div><button id="capB">Captions</button><button id="full">Full screen</button><button id="next">Next</button></nav>
+<div id="load">Loading the 3D lesson…</div><div id="nogl"><div>This device cannot show 3D graphics.<br><a href="https://azeemjee04.github.io/physics-concepts/offline-simulations/Scattering_of_Light_Simple_Offline.html">Open the simple version</a></div></div></div>
+<script>APPJS</script></body></html>
