@@ -1,0 +1,2 @@
+set -e; (grep "^import" film.js; cat app_wavy.js; grep -v "^import" film.js) > fapp5.js; npx esbuild fapp5.js --bundle --minify --format=iife --loader:.jpg=dataurl --outfile=fapp5.out.js --log-level=error
+sed 's/app\.out\.js/fapp5.out.js/;s/Scattering_of_Light_Offline.html/film5.html/' <(sed -n "/^python3/,/^P$/p" build.sh) > fb5.sh; sed -i "s#open(.fapp.out.js.)#open(\"fapp5.out.js\")#" fb5.sh; bash fb5.sh
