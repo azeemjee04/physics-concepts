@@ -154,5 +154,5 @@ const ro=new ResizeObserver(size);ro.observe($('stage'));document.addEventListen
 size();sync();requestAnimationFrame(loop);document.fonts?.ready.then(draw);
 }
 </script>
-</body>
+<script>if('serviceWorker'in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('../sw.js').then(()=>caches.open('physics-concepts-pages')).then(c=>c.add(location.origin+location.pathname)).catch(()=>{})</script></body>
 </html>

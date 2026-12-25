@@ -356,5 +356,5 @@ build('road');build('sea');buildLayers();setTab('road');playBtn.textContent=paus
 requestAnimationFrame(frame);
 }
 </script>
-</body>
+<script>if('serviceWorker'in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('../sw.js').then(()=>caches.open('physics-concepts-pages')).then(c=>c.add(location.origin+location.pathname)).catch(()=>{})</script></body>
 </html>

@@ -110,4 +110,4 @@ function frame(ms){now=ms/1000;const dt=Math.min(.05,now-last);last=now;size=to(
  if(sc==3){$('size').value=size;$('sizeV').textContent=fmt(dia(size));document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',+b.dataset.z==sizeT))}if(sc==4){$('air0').classList.toggle('on',!airT);$('air1').classList.toggle('on',!!airT)}if(sc==5){$('sun').value=sun;$('sunV').textContent=sun<12?'sunrise':sun<75?'morning':sun<=105?'noon':sun<=168?'afternoon':'sunset'}if(sc==6){$('thick').value=thick;walk(dt)}
  x.setTransform(2,0,0,2,0,0);x.globalAlpha=1;x.clearRect(0,0,1280,720);D[sc]();realView();requestAnimationFrame(frame)}
 go(0,0);document.fonts.load('27px N','آسمان');requestAnimationFrame(frame);
-</script></body></html>
+</script><script>if('serviceWorker'in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('../sw.js').then(()=>caches.open('physics-concepts-pages')).then(c=>c.add(location.origin+location.pathname)).catch(()=>{})</script></body></html>
