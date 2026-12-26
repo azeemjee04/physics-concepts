@@ -1,0 +1,3 @@
+const S=require('./steps.cjs');const GI={red:'red',ans0:'ans',ans1:'ans',ans2:'ans',ans3:'ans',noon:'earth',down:'earth',set:'earth',thick:'cloud'};const G=[];for(const q of S){const id=GI[q.sc]||q.sc;if(!G.length||G.at(-1).id!=id)G.push({id,D:0});G.at(-1).D+=q.d}
+const J=[];G.forEach((g,i)=>{const n=Math.round((g.D+(i<G.length-1?.4:0))*24),ld=/^(q\d|redsun|dark)$/.test(g.id),c=ld?60:240;for(let a=0,k=0;a<n;a+=c,k++)J.push([ld?0:1,`seg/${String(i).padStart(2,0)}_${String(k).padStart(2,0)}.mp4 ${i} ${a} ${Math.min(n,a+c)} .8`])});
+require('fs').writeFileSync('groups.json',JSON.stringify(G));J.sort((a,b)=>b[0]-a[0]);console.log(J.map(j=>j[1]).join('\n'))

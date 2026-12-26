@@ -28,3 +28,5 @@ cd sunset-red-sun && bash build.sh
 ```
 
 `prep.py` made `voice.wav` and `data.js` from the original recordings, which are not in this repository, so it will not run as it is.
+
+- `scattering-waves-3d/`: source of the 3D lesson "Scattering with waves" (film, simulation, captions and speaking guide). Build with `npm install` and `bash build.sh`.
