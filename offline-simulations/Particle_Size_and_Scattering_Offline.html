@@ -35,7 +35,7 @@ canvas{display:block;width:100%;border-radius:10px;background:#050b18}
 <button role="tab" data-t="3">1. One wave, step by step</button><button role="tab" data-t="0">2. Two electrons</button><button role="tab" data-t="1">3. The whole particle</button><button role="tab" data-t="2">4. Compare the colours</button>
 </div>
 <canvas id="c" aria-label="Animated picture of light scattering from a particle"></canvas>
-<div class="row" id="story" style="margin-top:14px"><button id="sb">Back</button><button id="sn" class="go">Next</button><button id="sr">Play this step again</button><button id="lang">اردو</button></div>
+<div class="row" id="story" style="margin-top:14px"><button id="sb">Back</button><button id="sn" class="go">Next</button><button id="sr">Play this step again</button><button id="lang">Roman Urdu</button></div>
 <div class="ctl">
 <div id="sizeBox"><b>Particle size</b><input type="range" id="size" aria-label="Particle size"><span id="sizeVal"></span></div>
 <div id="colBox"><b>Light</b><button data-c="0">Blue</button><button data-c="1">Green</button><button data-c="2">Red</button></div>
@@ -63,19 +63,19 @@ window.SIM=S;
 function fit(){var w=cv.clientWidth;nar=w<640;W=nar?440:960;H=S.t==3?(nar?300:400):nar?(S.t==2?640:600):520;var r=Math.min(2,window.devicePixelRatio||1);cv.style.aspectRatio=W+'/'+H;cv.width=Math.round(w*r);cv.height=Math.round(w*r*H/W);g.setTransform(cv.width/W,0,0,cv.width/W,0,0);fld=null}
 function tx(s,x,y,sz,c,al,b){g.font=(b?'700 ':'')+sz+'px system-ui,sans-serif';g.fillStyle=c||INK;g.textAlign=al||'left';g.fillText(s,x,y)}
 function arrow(x,y,x2,y2,c,w){var a=Math.atan2(y2-y,x2-x);g.strokeStyle=g.fillStyle=c;g.lineWidth=w||3;g.beginPath();g.moveTo(x,y);g.lineTo(x2-8*Math.cos(a),y2-8*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-13*Math.cos(a-.42),y2-13*Math.sin(a-.42));g.lineTo(x2-13*Math.cos(a+.42),y2-13*Math.sin(a+.42));g.fill()}
-function step(p){return p>85?'in step':p<15?'out of step':'partly in step'}
+function step(p){return p>85?'in phase':p<15?'out of phase':'partly in phase'}
 function sz(d){return d<1?'0.3 nm':Math.round(d).toLocaleString('en-US')+' nm'}
 function dv(){return S.d[S.t]}
 
 /* ---------- story: one crest of light, electrons A and B ---------- */
 var XA=400,XB=560,STOP=[60,300,400,545,600,740,740],SAY=[
-['Two electrons, A and B, are inside <b>one</b> particle. Light will come from the left. A is on the side facing the light. B is on the far side. Press <b>Next</b>.','ایک ہی ذرے کے اندر دو electrons ہیں: A اور B۔ روشنی بائیں طرف سے آئے گی۔ A روشنی کے قریب والی طرف ہے، اور B دوسری طرف۔ <b>Next</b> دبائیں۔'],
-['One wave of light is coming (blue line). It has not touched any electron yet.','روشنی کی ایک لہر آ رہی ہے (نیلی لکیر)۔ ابھی اس نے کسی electron کو نہیں چھوا۔'],
-['The light reaches <b>A first</b>. Its electric field shakes A.','روشنی <b>پہلے A</b> تک پہنچتی ہے۔ اس کی electric field، A کو ہلا دیتی ہے۔'],
-['A makes its own <b>new wave</b>: the yellow circle. It spreads in all directions. The light itself does not stop at A. It moves on towards B.','A اپنی <b>نئی لہر</b> بناتا ہے: پیلا دائرہ۔ یہ ہر طرف پھیلتا ہے۔ اصل روشنی A پر رکتی نہیں، وہ B کی طرف آگے بڑھتی رہتی ہے۔'],
-['Now the light reaches <b>B</b> and shakes it. B makes its own new wave: the pink circle. See that the yellow circle has reached B at the <b>same moment</b>, because it travels as fast as the light.','اب روشنی <b>B</b> تک پہنچ کر اسے ہلاتی ہے۔ B بھی اپنی نئی لہر بناتا ہے: گلابی دائرہ۔ دیکھیں، پیلا دائرہ بھی <b>اسی لمحے</b> B تک پہنچا، کیونکہ وہ روشنی کی رفتار سے ہی چلتا ہے۔'],
-['<b>Right side (forward):</b> yellow and pink move together, so they add up. <b>Left side (backward):</b> yellow is far ahead and pink is behind, so they are not together.','<b>دائیں طرف (آگے):</b> پیلا اور گلابی دائرہ ساتھ ساتھ چل رہے ہیں، اس لیے جمع ہو جاتے ہیں۔ <b>بائیں طرف (پیچھے):</b> پیلا بہت آگے ہے اور گلابی پیچھے رہ گیا، اس لیے وہ ساتھ نہیں ہیں۔'],
-['Why is pink late on the left? Its light first went from A to B, and then the pink wave came back from B to A. So the gap is <b>2 × the distance AB</b>. Forward there is no gap. This is why more light goes forward.','بائیں طرف گلابی دیر سے کیوں ہے؟ روشنی پہلے A سے B تک گئی، پھر گلابی لہر B سے واپس A تک آئی۔ اس لیے فاصلہ <b>A اور B کے فاصلے کا دوگنا</b> ہے۔ آگے کی طرف کوئی فاصلہ نہیں، اسی لیے روشنی زیادہ آگے جاتی ہے۔']];
+['Two electrons, A and B, are inside <b>one</b> particle. Light will come from the left. A is on the side facing the light. B is on the far side. Press <b>Next</b>.','Ek hi particle ke andar do electrons hain: A aur B. Light left side se aaye gi. A light ke qareeb wali side par hai, aur B doosri side par. <b>Next</b> dabayein.'],
+['One wave of light is coming (blue line). It has not touched any electron yet.','Light ki ek wave aa rahi hai (blue line). Abhi is ne kisi electron ko nahin chhua.'],
+['The light reaches <b>A first</b>. Its electric field makes A vibrate.','Light <b>pehle A</b> tak pohanchti hai. Is ki electric field A ko vibrate karati hai.'],
+['A makes its own <b>new wave</b>: the yellow circle. It spreads in all directions. The light itself does not stop at A. It moves on towards B.','A apni <b>nayi ripple</b> produce karta hai: yellow circle. Ye har direction mein phailti hai. Asal light A par rukti nahin, wo B ki taraf aage barhti rehti hai.'],
+['Now the light reaches <b>B</b> and makes it vibrate. B makes its own new wave: the pink circle. See that the yellow circle has reached B at the <b>same moment</b>, because it travels as fast as the light.','Ab light <b>B</b> tak pohanch kar usay vibrate karati hai. B bhi apni nayi ripple produce karta hai: pink circle. Dekhein, yellow circle bhi <b>usi waqt</b> B tak pohancha, kyunke wo light ki speed se hi chalta hai.'],
+['<b>Right side (forward):</b> yellow and pink move together, in phase, so they add up. <b>Left side (backward):</b> yellow is far ahead and pink is behind, so there is a phase shift.','<b>Right side (forward):</b> yellow aur pink circle saath saath chal rahe hain, yani in phase, is liye add up ho jate hain. <b>Left side (backward):</b> yellow bohat aage hai aur pink peeche reh gaya, yani phase shift aa gaya.'],
+['Why is pink late on the left? Its light first went from A to B, and then the pink wave came back from B to A. So the gap is <b>2 × the distance AB</b>. Forward there is no gap. This is why more light goes forward.','Left side par pink der se kyun hai? Light pehle A se B tak gayi, phir pink ripple B se wapas A tak aayi. Is liye gap <b>2 × AB</b> hai. Forward direction mein koi gap nahin, isi liye zyada light forward jati hai.']];
 function draw0(){
  var z=nar?.5:1,off=nar?-20:0,cy=nar?150:200,X=function(x){return off+x*z},x=S.x,f=nar?16:18,n=S.n;
  g.fillStyle='rgba(200,215,245,.12)';g.strokeStyle='rgba(200,215,245,.7)';g.lineWidth=2;g.beginPath();g.arc(X(480),cy,118*z,0,TAU);g.fill();g.stroke();
@@ -165,36 +165,36 @@ function bar(x,y,w,p,c){g.fillStyle='#1d2d52';g.fillRect(x,y,w,20);g.fillStyle=c
 /* ---------- words ---------- */
 function say(){
  var d=dv(),L=LAM[S.c],n=2*d/L,p=100*Math.pow(Math.cos(TAU*d/L),2),t,N;
- $('say').dir='ltr';$('say').lang='en';if(S.t==3){$('say').innerHTML='<b dir=ltr>'+(S.n+1)+' / 7</b>&ensp;'+SAY[S.n][S.ur?1:0];if(S.ur){$('say').dir='rtl';$('say').lang='ur'}$('note').textContent=S.n==6?(S.ur?'':'Go to step 2 to see the same thing with continuous light.'):'';return}
+ $('say').dir='ltr';$('say').lang='en';if(S.t==3){$('say').innerHTML='<b dir=ltr>'+(S.n+1)+' / 7</b>&ensp;'+SAY[S.n][S.ur?1:0];if(S.ur){$('say').lang='ur-Latn'}$('note').textContent=S.n==6?(S.ur?'':'Go to step 2 to see the same thing with continuous light.'):'';return}
  if(S.t==0){
   t='<b>Forward:</b> the wave from A reaches B just when B is making its own wave. So the two waves travel together and add up.<br><b>Backward:</b> ';
   if(d<20)t+='A and B are almost at the same place, so their waves are together here too. A very small particle scatters forward and back equally.';
-  else{t+='the wave from B is late by 2 × AB = 2 × '+sz(d)+' = '+Math.round(2*d)+' nm = '+n.toFixed(2)+' wavelengths. ';t+=p<15?'One is up when the other is down, so they cancel.':p>85&&d>L*.4?'At this one size two electrons are in step again. A real particle has electrons at every place in between, so go to step 3.':p>85?'The waves are still nearly in step.':'The waves are only partly in step, so they are weaker.'}
+  else{t+='the wave from B is late by 2 × AB = 2 × '+sz(d)+' = '+Math.round(2*d)+' nm = '+n.toFixed(2)+' wavelengths. ';t+=p<15?'One is up when the other is down, so they cancel.':p>85&&d>L*.4?'At this one size two electrons are in phase again. A real particle has electrons at every place in between, so go to step 3.':p>85?'The waves are still nearly in phase.':'The waves are only partly in phase, so they are weaker.'}
   N='Same story as step 1, but now light comes continuously, wave after wave. Yellow circles come from electron A and pink circles from electron B.'}
  else if(S.t==1){var w=['forward','side','back'][S.look];if(!fld)build();
   if(d<20)t='The particle is far smaller than one wave. All its electrons are up together and down together, so their waves add up in <b>every direction</b>.';
   else if(S.look==0)t='<b>Forward:</b> all the waves arrive up together and down together. They add up fully, for every particle size.';
-  else t='<b>'+(S.look==1?'Side':'Back')+':</b> '+(fld.p[S.look]>60?'most electrons send waves that arrive nearly in step, so this side is still strong.':'some waves arrive up (yellow) while others arrive down (purple). They cancel each other, and '+(fld.p[S.look]<1?'less than 1':'only '+Math.round(fld.p[S.look]))+'% is left compared with forward.');
+  else t='<b>'+(S.look==1?'Side':'Back')+':</b> '+(fld.p[S.look]>60?'most electrons send waves that arrive nearly in phase, so this side is still strong.':'some waves arrive up (yellow) while others arrive down (purple). They cancel each other, and '+(fld.p[S.look]<1?'less than 1':'only '+Math.round(fld.p[S.look]))+'% is left compared with forward.');
   N='The brightness of the picture is adjusted for each size, so that you can compare directions. The electric field of the light points out of the screen here.'}
  else{var r=Math.round(100*calcQ()),fw=mie3[0].f;
   if(d<60)t='<b>Very small particle:</b> wavelength matters most. For 100 parts of blue, only '+r+' parts of red are scattered. Forward and back are equal.';
   else if(d<250)t='<b>Still smaller than the wavelength:</b> blue leads clearly (blue 100, red '+r+'), but forward is becoming stronger than back.';
   else if(d<900)t='<b>Comparable with the wavelength:</b> red is catching up (blue 100, red '+r+'), and nearly all the light goes forward.';
   else if(d<3000)t='<b>A little bigger than the wavelength:</b> red has caught up (blue 100, red '+r+'). At some sizes red is even scattered a little more than blue.';
-  else t='<b>Much bigger than the wavelength:</b> all colours scatter almost equally (blue 100, red '+r+'), so a cloud looks white. Here we call it reflection, refraction and diffraction.';
+  else t='<b>Much bigger than the wavelength:</b> all colours scatter almost equally (blue 100, red '+r+'), so a cloud looks white. In one drop most of the light still goes forward. A cloud has countless drops, so light is scattered again and again and leaves in every direction.';
   N='Exact calculation for water drops, averaged over sizes from 30% smaller to 30% bigger. The shape shows the direction of the scattered light. Its scale is compressed, so that weak directions can also be seen. Each shape is drawn at full size; use the bars to compare amounts.'}
  $('say').innerHTML=t;$('note').textContent=N}
 function calcQ(){if(!mie3||mie3.d!=dv()){mie3=calc(dv());mie3.d=dv()}return mie3[2].Q/mie3[0].Q}
 
 /* ---------- controls ---------- */
-var PRE=[[['Air molecule',.3],['100 nm',100],['Fine smoke',350]],[['Air molecule',.3],['100 nm',100],['Fine smoke',500],['1,000 nm',1000]],[['Air molecule',.3],['100 nm',100],['Fine smoke',500],['Cloud drop',10000]]];
+var PRE=[[['Very small',.3],['100 nm',100],['About λ',350]],[['Very small',.3],['100 nm',100],['About λ',500],['1,000 nm',1000]],[['Very small',.3],['100 nm',100],['About λ',500],['Very large',10000]]];
 function toS(d){return S.t<2?(d<1?0:d):d<1?0:100+900*Math.log(d/10)/Math.log(1000)}
 function fromS(v){v=+v;if(S.t<2)return v<10?.3:v;return v<50?.3:v<100?10:Math.round(10*Math.pow(1000,(v-100)/900))}
 function ui(){
  document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-selected',+b.dataset.t==S.t)});
  document.querySelectorAll('[data-c]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.c==S.c)});
  document.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.l==S.look)});
- $('story').hidden=S.t!=3;$('sizeBox').hidden=$('playBox').hidden=$('pre').hidden=S.t==3;$('sb').disabled=S.n==0;$('sn').disabled=S.n==6;$('sr').disabled=S.n==0;$('lang').textContent=S.ur?'English':'اردو';$('colBox').hidden=S.t>1;$('lookBox').hidden=S.t!=1;
+ $('story').hidden=S.t!=3;$('sizeBox').hidden=$('playBox').hidden=$('pre').hidden=S.t==3;$('sb').disabled=S.n==0;$('sn').disabled=S.n==6;$('sr').disabled=S.n==0;$('lang').textContent=S.ur?'English':'Roman Urdu';$('colBox').hidden=S.t>1;$('lookBox').hidden=S.t!=1;
  var s=$('size');s.min=0;s.max=[700,1000,1000,700][S.t];s.step=S.t<2?10:1;s.value=toS(dv());$('sizeVal').textContent=sz(dv());
  $('pre').innerHTML='';(PRE[S.t]||[]).forEach(function(p){var b=document.createElement('button');b.textContent=p[0];b.setAttribute('aria-pressed',p[1]==dv());b.onclick=function(){setD(p[1])};$('pre').appendChild(b)});
  $('play').textContent=S.run?'Pause':'Play';$('slow').setAttribute('aria-pressed',S.slow);say();draw()}
