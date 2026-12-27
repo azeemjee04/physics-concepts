@@ -4,6 +4,9 @@ What Is Scattering of Light? | Particle Size and Wavelength | Physics in Urdu
 DESCRIPTION
 Scattering kya hai? Is video mein 3D animation ke saath dekhein ke light jab molecule, smoke particle aur water drop par girti hai to kya hota hai, aur blue light zyada scatter kyun hoti hai.
 
+Next video, chaaron sawalon ke jawab:
+[VIDEO 2 LINK]
+
 Interactive worksheet (15 MCQs with reasons), click karein:
 https://azeemjee04.github.io/physics-concepts/worksheets/What_Is_Scattering_Worksheet.html
 
@@ -20,7 +23,8 @@ Scattering of light (24 MCQs): https://azeemjee04.github.io/physics-concepts/wor
 4:48 How a molecule scatters light
 7:19 Very small particle: blue the most
 11:19 Bigger particles: smoke and water drops
-15:57 Simulations and worksheets
+15:56 Next video
+16:21 Simulations and worksheets
 
 Tamam simulations aur worksheets: https://azeemjee04.github.io/physics-concepts/
 

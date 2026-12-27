@@ -4,6 +4,9 @@ Why Is the Sky Blue, Clouds White and the Sun Red? | Scattering of Light | Physi
 DESCRIPTION
 Sky blue kyun hai? Clouds white aur kabhi dark kyun hote hain? Sunset par Sun reddish kyun nazar aata hai? Chaaron sawalon ke jawab scattering of light se, 3D animation ke saath.
 
+Pehle ye video dekhein: What Is Scattering of Light?
+[VIDEO 1 LINK]
+
 Interactive worksheet (15 MCQs with reasons), click karein:
 https://azeemjee04.github.io/physics-concepts/worksheets/Sky_Clouds_and_Red_Sun_Worksheet.html
 
@@ -13,11 +16,11 @@ https://azeemjee04.github.io/physics-concepts/offline-simulations/Scattering_wit
 Aur worksheet:
 Why the Sun looks red at sunset (15 MCQs): https://azeemjee04.github.io/physics-concepts/worksheets/Red_Sun_at_Sunset_Worksheet.html
 
-0:00 Four questions
-1:04 Why the sky is blue
-4:09 Why the Sun looks red at sunset
-5:51 Why clouds are white or dark
-7:38 Summary
+0:00 Last video and four questions
+0:30 Why the sky is blue
+3:15 Why the Sun looks red at sunset
+4:58 Why clouds are white or dark
+6:45 Summary
 
 Tamam simulations aur worksheets: https://azeemjee04.github.io/physics-concepts/
 
