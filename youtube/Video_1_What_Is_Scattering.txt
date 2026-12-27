@@ -10,6 +10,12 @@ https://youtu.be/5Yggrst0bsU
 Interactive worksheet (15 MCQs with reasons), click karein:
 https://azeemjee04.github.io/physics-concepts/worksheets/What_Is_Scattering_Worksheet.html
 
+Scattering Lab: light, wavelength aur particle size khud badal kar dekhein:
+https://azeemjee04.github.io/physics-concepts/offline-simulations/Scattering_Lab_Offline.html
+
+Scattering Lab ki worksheet (15 MCQs with reasons):
+https://azeemjee04.github.io/physics-concepts/worksheets/Scattering_Lab_Worksheet.html
+
 3D simulation khud chalayein:
 https://azeemjee04.github.io/physics-concepts/offline-simulations/Scattering_with_Waves_3D_Offline.html
 
