@@ -5,7 +5,7 @@ DESCRIPTION
 Part 1. Scattering kya hai? Is video mein 3D animation ke saath dekhein ke light jab molecule, smoke particle aur water drop par girti hai to kya hota hai, aur blue light zyada scatter kyun hoti hai.
 
 Part 2, chaaron sawalon ke jawab:
-[PART 2 LINK]
+https://youtu.be/5Yggrst0bsU
 
 Interactive worksheet (15 MCQs with reasons), click karein:
 https://azeemjee04.github.io/physics-concepts/worksheets/What_Is_Scattering_Worksheet.html

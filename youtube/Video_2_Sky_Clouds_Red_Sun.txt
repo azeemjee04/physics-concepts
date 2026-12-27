@@ -5,7 +5,7 @@ DESCRIPTION
 Part 2. Sky blue kyun hai? Clouds white aur kabhi dark kyun hote hain? Sunset par Sun reddish kyun nazar aata hai? Chaaron sawalon ke jawab scattering of light se, 3D animation ke saath.
 
 Pehle Part 1 dekhein: What Is Scattering of Light?
-[PART 1 LINK]
+https://youtu.be/zd1vDETA0fQ
 
 Interactive worksheet (15 MCQs with reasons), click karein:
 https://azeemjee04.github.io/physics-concepts/worksheets/Sky_Clouds_and_Red_Sun_Worksheet.html
