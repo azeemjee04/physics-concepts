@@ -7,13 +7,13 @@ Sab se pehli baat: light ek wave hai. Ye wave Sun se nikalti hai aur chalti hui 
 Sun ki light white nazar aati hai, magar prism mein se guzarein to us mein se saare colours nikal aate hain: red se le kar violet tak.|
 Har colour ki apni wave hai. Ek crest se agle crest tak ka distance wavelength kehlata hai, jise hum lambda likhte hain.|λ ka nishan dikhayein
 Dekhein, red ki wavelength zyada hai, green ki us se kam, aur blue ki sab se kam. Ye farq yaad rakhein, saara raaz isi mein hai.|
-To white light ka matlab hai ke red, green aur blue waves ek saath chal rahi hain.|In teen colours mein baqi colours bhi shamil samjhein
+Sun se saat colours ki waves nikalti hain: red, orange, yellow, green, blue, indigo aur violet. Ye sab mil jayein to light white nazar aati hai. Ab asani ke liye hum sirf teen colours ko dekhein ge: red, green aur blue. Red lambi wavelength wale colours ka numainda hai, green darmiyan walon ka, aur blue chhoti wavelength walon ka.|Violet ka sawal step 30 par aaye ga
 Agar raaste mein koi particle na ho to ye waves apni direction mein chalti rehti hain, daayen baayen nahin jatin.|
 Ab raaste mein air ka ek molecule rakhte hain. Us ke darmiyan mein heavy nuclei hain, aur un ke gird bohat kam mass wale electrons hain.|Peele electrons ki taraf ishara karein
 Jab light wave us molecule tak pohanchti hai to wo electrons ko vibrate karane lagti hai. Electrons ka mass bohat kam hai, is liye wo vibrate karte hain. Nuclei bohat heavy hain, wo taqreeban vibrate nahin karte.|
 Ab asal baat: vibrate karte hue electrons khud light ki nayi waves bhejte hain, aur ye waves different directions mein jati hain. In ki wavelength wohi rehti hai, yani colour nahin badalta.|Ye film ka sab se aham scene hai, aahista bolein
 Isi ko scattering kehte hain: particle aane wali light ka kuch hissa leta hai aur use different directions mein bhej deta hai.|Definition do baar bolein
-Ab red aur blue ka comparison karte hain. Dono waves ka amplitude barabar hai, farq sirf wavelength ka hai.|
+Ab red aur blue ka comparison karte hain. Dono waves ka amplitude barabar hai, farq sirf wavelength ka hai.|Pehle ye yaad dila dein: hum sirf teen colours dekh rahe hain, Red, Green aur Blue; ye baqi sab colours ke numainde hain
 Dono ke raaste mein ek jaisa chhota molecule hai. Wave us ke electrons ko vibrate karati hai, aur electrons ki is vibration ki wajah se har direction mein ripples produce hote hain.|
 Red aur blue, dono waves electrons ko taqreeban barabar distance tak vibrate karati hain. Lekin blue ki frequency zyada hai, wo electrons ko zyada tezi se vibrate karati hai, is liye us ki ripples zyada strong hoti hain. Blue taqreeban chaar guna zyada scatter hoti hai.|Zyada oonchi blue aur kam oonchi red ripples ka farq dikhayein
 Ab air ke ek molecule par white light daalte hain. Pehle sirf red ki scattered waves dekhein: 3 waves. Ab green: 7 waves. Ab blue: 13 waves. Ek jaisi light aayi thi, magar blue, red se taqreeban chaar guna zyada scatter hui.|Waves ki ginti batati hai ke kitni light scatter hui
@@ -33,9 +33,9 @@ Jaise jaise Sun neeche aata hai, light ko air mein zyada distance tay karna part
 Sunset par ye path sab se lamba hota hai. Blue raaste hi mein scatter ho jati hai, aur hamari eye tak zyada tar red pohanchti hai.|
 Isi liye Sun reddish nazar aata hai. Subah sunrise par bhi path itna hi lamba hota hai, is liye tab bhi Sun reddish hota hai.|
 Agla sawal: clouds white kyun hain? Cloud chhote chhote water drops se bana hai. Humein ye chhote lagte hain, magar light ki wavelength se bohat bare hain. Yaad hai na, ye teesra case hai.|
-Ye bare drops red, green aur blue ko barabar scatter karte hain. Teeno colours mil kar hamari eye tak pohanchte hain, is liye cloud white nazar aata hai.|
+Ye bare drops red, green aur blue ko barabar scatter karte hain. Cloud thin ho to kaafi light observer ki eye tak pohanchti hai, aur sab colours barabar hote hain, is liye cloud white nazar aata hai.|
 Ab cloud ko thick karte hain. Light baar baar drops se scatter hoti hai, aur zyada tar light oopar hi se wapas chali jati hai.|
-Neeche bohat kam light pohanchti hai, is liye humein cloud neeche se dark nazar aata hai. Yani dark cloud ganda nahin hota, bas thick hota hai.|
+Ab observer ki eye tak bohat kam light pohanchti hai. Kam light ka matlab hai darkness, is liye cloud neeche se dark nazar aata hai. Yani dark cloud ganda nahin hota, bas thick hota hai.|
 Is liye thin cloud white nazar aata hai, aur thick cloud neeche se dark.|
 Ab saare jawab ek saath. Sky blue hai, kyunke air ke chhote molecules blue ko sab se zyada scatter karte hain.|Har sawal pehle bachon se poochein
 Clouds white hain, kyunke bare water drops sab colours barabar scatter karte hain.|
