@@ -1,0 +1,5 @@
+// pictures of the lab for the worksheet
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1330,height:760}});const O=process.argv[2]+'/';await p.goto('file://'+__dirname+'/../../offline-simulations/Scattering_Lab_Offline.html');await p.waitForTimeout(300);
+const Q={none:'S.tab=0;S.part=false;light(true)',mol:'S.part=true;S.d=.3',drop:'S.d=10000',smoke:'S.d=500;S.th=0',two0:'S.tab=1;S.sp=137.5;S.th2=0',two180:'S.th2=180',whole:'S.ne=44;S.sp=60;S.th2=-90',sun:'S.tab=2;S.h=1',noair:'S.h=60;S.air=false',cloud:'S.air=true;S.h=40;S.cl=90',noblue:'S.h=60;S.cl=0;S.sun=[0,1,1]'};
+await p.addStyleTag({content:'#tb{display:none!important}'});for(const k in Q){await p.evaluate(s=>{eval(s);t+=20;run=false;sync()},Q[k]);await p.locator('#stage').screenshot({path:O+k+'.png'})}
+await p.setViewportSize({width:1200,height:630});await p.evaluate(()=>{S={...D0,sun:[1,1,1],on:true,d:.3};t+=30;sync()});await p.screenshot({path:O+'share.png'});await b.close()})()

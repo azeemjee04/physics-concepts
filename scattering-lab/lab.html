@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scattering Lab: control the light and the particle | Physics Concepts by Azeem</title>
+<meta name="description" content="Interactive scattering lab. Switch on the light, change its colour and wavelength, change the particle size, move the detector and see what happens.">
+<meta property="og:title" content="Scattering Lab: control the light and the particle"><meta property="og:description" content="Light, wavelength, particle size aur detector aap ke control mein. Free, no login.">
+<meta property="og:image" content="https://azeemjee04.github.io/physics-concepts/offline-simulations/Scattering_Lab.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+/*FONT*/
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;font:16px/1.4 L,system-ui,sans-serif;color:#14213d;background:#dfe8f7;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+button{font:700 15px/1.2 L,system-ui,sans-serif;color:#14213d;background:#fff;border:2px solid #b9c8e4;border-radius:10px;min-height:42px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:#2f6fdb}button[aria-pressed=true]{background:#14213d;color:#fff;border-color:#14213d}:focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
+header{background:#14213d;color:#fff;display:flex;align-items:center;gap:10px 22px;padding:8px 16px;flex-wrap:wrap}header h1{font-size:21px;margin:0;line-height:1.1}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:#24365f;color:#fff;border-color:#24365f}nav button[aria-pressed=true]{background:#ffd23f;color:#14213d;border-color:#ffd23f}
+header a{color:#cfe0ff;margin-left:auto;font-size:14px}
+#app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px}
+#left{display:flex;flex-direction:column;min-height:0}
+#stage{position:relative;flex:1;min-height:0;background:#071634;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#tb{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#tb button{background:#ffffffee}
+#ch{background:#fff;border-top:4px solid #ffd23f;padding:10px 16px;display:flex;gap:14px;align-items:center}
+#ch div{flex:1}#ch b{color:#a84300}#ch p{margin:0;font-size:17px}#ch .ok{color:#0b6b3a;font-weight:700}#dots{display:flex;gap:5px;margin-top:6px}#dots button{min-height:26px;width:26px;padding:0;border-radius:50%;font-size:13px}#dots .d{background:#13834a;color:#fff;border-color:#13834a}#dots .c{border-color:#ff8a00;border-width:3px}
+#panel{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+fieldset{border:0;margin:0;background:#fff;border-radius:14px;padding:12px 14px}legend{float:left;width:100%;font-weight:700;font-size:17px;padding:0;margin-bottom:8px}legend+*{clear:both}
+.r{display:flex;flex-wrap:wrap;gap:6px}.r button{flex:1 1 auto}
+label{display:block;margin-top:10px;font-weight:700;font-size:15px}label output{float:right;font-weight:700;color:#1d4fa8}
+input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:#14213d;cursor:pointer}
+#wl,#wl2{-webkit-appearance:none;appearance:none;height:26px;border-radius:13px;margin-top:6px;border:0}
+#wl::-webkit-slider-thumb,#wl2::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:36px;border-radius:6px;background:#fff;border:3px solid #14213d}#wl2::-moz-range-thumb,#wl::-moz-range-thumb{width:12px;height:32px;border-radius:6px;background:#fff;border:3px solid #14213d}
+.big{width:100%;min-height:54px;font-size:18px}.big[aria-pressed=false]{background:#ffd23f;border-color:#ffd23f}
+.k{display:flex;gap:9px;align-items:center;font-weight:400;font-size:16px;margin-top:6px;min-height:32px;cursor:pointer}.k input{width:21px;height:21px;accent-color:#14213d}
+.sm{font-size:14.5px;margin:8px 0 0;color:#3a4a6b}.sw button{border-width:3px}
+#rb button,#col button,#col2 button{flex:1;padding:8px 5px}#tb.up{top:12px;bottom:auto}
+@media(max-width:820px){html,body{height:auto}#app{display:block}#stage{height:min(104vw,58vh);flex:none;position:sticky;top:0;z-index:2}#left{display:contents}header{padding:8px 12px}header h1{font-size:18px}header a{margin:0!important}header a+a{display:none}nav button{padding:7px 9px;font-size:14px;min-height:38px}#panel{overflow:visible}#ch{padding:10px 12px}#tb{right:6px;bottom:6px}#tb button{min-height:36px;padding:5px 9px;font-size:13px}}
+</style></head><body>
+<header><h1>Scattering Lab</h1><nav id="tabs"><button data-t="0">1. Light aur particle</button><button data-t="1">2. Waves ka phase</button><button data-t="2">3. Sky, Sun aur clouds</button></nav><a href="https://azeemjee04.github.io/physics-concepts/worksheets/Scattering_Lab_Worksheet.html">MCQ worksheet</a><a style="margin-left:0" href="https://azeemjee04.github.io/physics-concepts/">Physics Concepts by Azeem</a></header>
+<div id="app"><div id="left">
+<div id="stage"><canvas id="c" role="img" aria-label="Scattering simulation picture"></canvas><div id="tb"><button id="pp">Pause</button><button id="slow" aria-pressed="false">Slow</button><button id="step" hidden>Step</button><button id="rs">Reset</button></div></div>
+<div id="ch" aria-live="polite"><div><p id="ct"></p><span id="dots"></span></div><button id="nx">Next</button></div></div>
+<div id="panel">
+<section class="p" data-p="0"><fieldset><legend>Light</legend><button class="big" id="on" aria-pressed="false">Light on karein</button>
+<div class="r sw" id="col" style="margin-top:10px"></div>
+<label for="wl">Wavelength λ <output id="wlo"></output></label><input type="range" id="wl" min="400" max="700" step="5"></fieldset></section>
+<section class="p" data-p="0"><fieldset><legend>Particle</legend><div class="r" id="pre"></div>
+<label for="sz">Size d <output id="szo"></output></label><input type="range" id="sz" min="0" max="100" step="0.5"><p class="sm" id="cmp"></p></fieldset></section>
+<section class="p" data-p="0"><fieldset><legend>Kaun sa colour kitna scatter hota hai?</legend><canvas id="g" style="position:static;height:128px" role="img" aria-label="Graph of scattering against wavelength"></canvas></fieldset></section>
+<section class="p" data-p="0"><fieldset><legend>Dikhayein</legend><label class="k"><input type="checkbox" id="vd" checked>Detector (eye)</label><label class="k"><input type="checkbox" id="vp">Scattering ka pattern</label><label class="k"><input type="checkbox" id="vl" checked>Labels</label></fieldset></section>
+
+<section class="p" data-p="1"><fieldset><legend>Light</legend><div class="r sw" id="col2"></div><label for="wl2">Wavelength λ <output id="wl2o"></output></label><input type="range" id="wl2" min="400" max="700" step="5"></fieldset></section>
+<section class="p" data-p="1"><fieldset><legend>Particle ke electrons</legend><div class="r" id="ne"></div><label for="sp"><span id="spl"></span> <output id="spo"></output></label><input type="range" id="sp" min="20" max="1000" step="5"></fieldset></section>
+<section class="p" data-p="1"><fieldset><legend>Eye kis direction mein hai?</legend><div class="r" id="dir"></div><p class="sm">Eye ko picture mein pakar kar bhi ghuma sakte hain.</p></fieldset></section>
+<section class="p" data-p="1"><fieldset><legend>Dikhayein</legend><label class="k"><input type="checkbox" id="vm" checked>Phailti hui waves</label><label class="k"><input type="checkbox" id="vt" checked>Eye ki taraf jati waves</label></fieldset></section>
+
+<section class="p" data-p="2"><fieldset><legend>Sun</legend><label for="sh" style="margin-top:0">Sun ki height <output id="sho"></output></label><input type="range" id="sh" min="1" max="90"><div class="r" id="spre"></div></fieldset></section>
+<section class="p" data-p="2"><fieldset><legend>Sunlight ke colours</legend><div class="r sw" id="rb"></div><p class="sm">Har colour ko on ya off karein.</p></fieldset></section>
+<section class="p" data-p="2"><fieldset><legend>Atmosphere</legend><button class="big" id="air" aria-pressed="true">Air: on</button><label for="cl">Cloud ki thickness <output id="clo"></output></label><input type="range" id="cl" min="0" max="100"></fieldset></section>
+<section class="p" data-p="2"><fieldset><legend>Sun ki seedhi light jo eye tak pohanchi</legend><canvas id="g2" style="position:static;height:120px" role="img" aria-label="Bars of blue, green and red light left"></canvas></fieldset></section>
+</div></div>
+<script>
+const $=i=>document.getElementById(i),TAU=Math.PI*2,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const cv=$('c'),X=cv.getContext('2d'),B={w:470,c:'#4aa3ff',n:'Blue'},G={w:550,c:'#37d46b',n:'Green'},R={w:680,c:'#ff5247',n:'Red'},BGR=[B,G,R];
+const D0={tab:0,on:false,mono:null,d:500,part:true,th:-60,wl2:550,ne:2,sp:140,th2:0,h:60,air:true,cl:0,sun:[1,1,1]};
+let S={...D0},t=0,run=true,slow=false,tOn=-1e9,tOff=1e9,W=1000,H=620,k=1,touched=false;
+// ---------- colour of a wavelength ----------
+function wrgb(w){let r=0,g=0,b=0;if(w<440){r=(440-w)/60*.75;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=(510-w)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=(645-w)/65}else r=1;
+ const f=w<420?.7+.3*(w-400)/20:1;return[r,g,b].map(v=>Math.round(255*Math.pow(v*f*.92+.08,.8)))}
+const css=(a,o=1)=>`rgba(${a.map(Math.round)},${o})`;
+const near=w=>{const m=BGR.find(c=>c.w==w);return m?m.c:css(wrgb(w))};
+const cname=w=>w<435?'Violet':w<495?'Blue':w<570?'Green':w<590?'Yellow':w<625?'Orange':'Red';
+const lin=v=>Math.round(255*Math.pow(cl(v,0,1),1/2.2));
+// ---------- Mie theory for a small sphere, n = 1.33 ----------
+const NI=1.33,ANG=[...Array(181)].map((_,i)=>i*Math.PI/180),cache=new Map();
+function mie(x,ang){ // returns {Q, I[]}
+ if(x<.05){const a=(NI*NI-1)/(NI*NI+2),q=8/3*x**4*a*a;return{Q:q,I:ang?ANG.map(h=>a*a*x**6*(1+Math.cos(h)**2)/2):null}}
+ const y=NI*x,nm=Math.floor(x+4*Math.cbrt(x)+2),N=Math.floor(Math.max(nm,y)+16),Dn=new Float64Array(N+1);
+ for(let n=N;n>0;n--)Dn[n-1]=n/y-1/(Dn[n]+n/y);
+ let p0=Math.cos(x),p1=Math.sin(x),c0=-Math.sin(x),c1=Math.cos(x),Q=0;const m=ang?181:0,mu=ANG.map(Math.cos),pi0=new Float64Array(m),pi1=new Float64Array(m).fill(1),s1r=new Float64Array(m),s1i=new Float64Array(m),s2r=new Float64Array(m),s2i=new Float64Array(m);
+ for(let n=1;n<=nm;n++){const p=(2*n-1)*p1/x-p0,c=(2*n-1)*c1/x-c0;
+  const f=(u)=>{const num=u*p-p1,di=-(u*c-c1);const den=num*num+di*di;return[num*num/den,-num*di/den]}; // num/(num+i di)
+  const a=f(Dn[n]/NI+n/x),b=f(Dn[n]*NI+n/x);Q+=(2*n+1)*(a[0]*a[0]+a[1]*a[1]+b[0]*b[0]+b[1]*b[1]);const F=(2*n+1)/(n*(n+1));
+  for(let j=0;j<m;j++){const pi=pi1[j],ta=n*mu[j]*pi-(n+1)*pi0[j];s1r[j]+=F*(a[0]*pi+b[0]*ta);s1i[j]+=F*(a[1]*pi+b[1]*ta);s2r[j]+=F*(a[0]*ta+b[0]*pi);s2i[j]+=F*(a[1]*ta+b[1]*pi);const nx=((2*n+1)*mu[j]*pi-(n+1)*pi0[j])/n;pi0[j]=pi;pi1[j]=nx}
+  p0=p1;p1=p;c0=c1;c1=c}
+ return{Q:2/x/x*Q,I:ang?[...s1r].map((_,j)=>(s1r[j]**2+s1i[j]**2+s2r[j]**2+s2i[j]**2)/2):null}}
+function scat(d,w,ang){const key=d.toFixed(2)+'|'+w+'|'+!!ang;if(cache.has(key))return cache.get(key);let Q=0,I=ang?Array(181).fill(0):null,s=0;
+ for(let i=-4;i<=4;i++){const f=1+i*.06,g=Math.exp(-i*i/8),x=Math.PI*d*f/w,m=mie(x,ang);Q+=g*m.Q*f*f;s+=g;if(ang)for(let j=0;j<181;j++)I[j]+=g*m.I[j]*w*w}
+ const o={Q:Q/s,I};if(I){o.max=Math.max(...I)}if(cache.size>900)cache.clear();cache.set(key,o);return o}
+// light at an angle, averaged over a real eye-sized opening
+function soft(w,th){const A=scat(S.d,w,1).I,g=S.d>1500?16:5;let s=0,n=0;for(let j=-2*g;j<=2*g;j++){const h=Math.abs(th+j),q=h>180?360-h:h,e=Math.exp(-j*j/(2*g*g));s+=e*Math.log(A[q]);n+=e}return Math.exp(s/n)}
+// ---------- drawing helpers ----------
+const FS=()=>W<700?1.3:1;
+function txt(s,x,y,z=18,c='#fff',al='center',bg=0){z*=FS();X.font=`700 ${z}px L,system-ui,sans-serif`;X.textAlign=al;X.textBaseline='middle';const m=X.measureText(s).width,x0=al=='center'?x-m/2:al=='right'?x-m:x;const dx=x0<8?8-x0:x0+m>W-8?W-8-x0-m:0;x+=dx;
+ if(bg){X.fillStyle='#071634cc';X.beginPath();X.roundRect(x0+dx-8,y-z*.75,m+16,z*1.5,8);X.fill()}X.fillStyle=c;X.fillText(s,x,y)}
+function bg(){const g=X.createRadialGradient(W/2,H/2,40,W/2,H/2,W*.75);g.addColorStop(0,'#16377e');g.addColorStop(1,'#061230');X.fillStyle=g;X.fillRect(0,0,W,H)}
+// wave from (x,y) along angle a, visible path s0..s1, ph = phase at s=0
+function wave(x,y,a,s0,s1,lam,ph,amp,c,lw,al,fade){if(s1-s0<4||al<.03)return;const ca=Math.cos(a),sa=Math.sin(a);X.lineWidth=lw;X.lineCap='round';X.lineJoin='round';X.strokeStyle=c;const st=2.5,seg=fade?6:1;
+ for(let q=0;q<seg;q++){const a0=lerp(s0,s1,q/seg),a1=lerp(s0,s1,(q+1)/seg);X.globalAlpha=al*(fade?1-.8*q/(seg-1):1);X.beginPath();for(let s=a0;;s+=st){if(s>a1)s=a1;const e=Math.min(1,(s-s0)/14,(s1-s)/14+.15),v=amp*e*Math.sin(TAU*s/lam+ph);const px=x+ca*s-sa*v,py=y+sa*s+ca*v;s==a0?X.moveTo(px,py):X.lineTo(px,py);if(s>=a1)break}X.stroke()}X.globalAlpha=1}
+function eye(x,y,a,z=1){X.save();X.translate(x,y);X.rotate(a);X.scale(z,z);X.fillStyle='#ffd23f';X.beginPath();X.arc(0,0,31,0,TAU);X.fill();X.fillStyle='#fff';X.beginPath();X.ellipse(0,0,23,15,Math.PI/2,0,TAU);X.fill();X.fillStyle='#3b2412';X.beginPath();X.arc(-6,0,9,0,TAU);X.fill();X.fillStyle='#fff';X.beginPath();X.arc(-9,-3,3,0,TAU);X.fill();X.restore()}
+// ---------- screen 1 ----------
+const PX=.075,V=70;let cx=0,cy=0,RD=0,ex=0,ey=0;
+const lights=()=>S.mono?[{w:S.mono,c:near(S.mono)}]:BGR;
+function fmt(d){return d<10?d.toFixed(1)+' nm':d<1000?Math.round(d)+' nm':(d/1000).toFixed(1)+' µm'}
+function s1(){bg();const nar=W<700;cx=W*(nar?.5:.5);cy=H*(nar?.46:.48);const LS=lights(),rr=cl(S.d*PX/2,13,nar?70:105),tx=nar?64:96,src=tx+52*(nar?.7:1);RD=Math.min(W-cx-44,cy-42,H-cy-(nar?70:64));const head=V*(t-tOn),tail=S.on?0:V*(t-tOff);
+ const toP=cx-src;
+ // beam lanes
+ const gap=nar?21:28,lamp=nar?.72:1;LS.forEach((L,i)=>{const oy=(i-(LS.length-1)/2)*gap,lam=L.w*PX,ph=-TAU*V*t/lam;
+  const stop=S.part?toP-(S.d*PX/2>13?Math.sqrt(Math.max(0,rr*rr-oy*oy)):rr*(Math.abs(oy)<rr?1:0)):1e9;const full=W-src;
+  wave(src,cy+oy,0,cl(tail,0,full),cl(head,0,Math.min(full,stop)),lam,ph,9,L.c,4,1);
+  if(S.part){const st=toP+(stop<toP-1?rr:0);wave(src,cy+oy,0,cl(tail,st,full),cl(head,st,full),lam,ph,9,L.c,4,.42)}});
+ // scattered waves
+ if(S.part){const A=LS.map(L=>scat(S.d,L.w,1)),Qm=Math.max(...BGR.map(L=>scat(S.d,L.w).Q),...A.map(a=>a.Q)),sh=cl(head-toP,0,1e9),st=cl(tail-toP,0,1e9);
+  if($('vp').checked&&sh>0&&st<RD)LS.forEach((L,i)=>{X.beginPath();for(let q=0;q<=360;q+=2){const th=q>180?360-q:q,p=Math.pow(A[i].I[th]/A[i].max,.15)*Math.pow(A[i].Q/Qm,.25),r=rr+p*(RD-rr)*.93,a=q*Math.PI/180;q?X.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):X.moveTo(cx+r,cy)}X.closePath();X.globalAlpha=.16;X.fillStyle=L.c;X.fill();X.globalAlpha=.9;X.strokeStyle=L.c;X.lineWidth=2.5;X.stroke();X.globalAlpha=1});
+  const nd=12;for(let q=0;q<nd;q++){LS.forEach((L,i)=>{const deg=q*360/nd+(i-(LS.length-1)/2)*(rr>50?7:9),a=deg*Math.PI/180,th=Math.round(Math.abs(((deg+540)%360)-180)),rel=A[i].I[th]/A[i].max,p=Math.pow(rel,.15);if(p<.17)return;
+   const lam=L.w*PX,q4=A[i].Q/Qm,len=(RD-rr)*(.12+.8*p),ph=-TAU*(V*t-toP)/lam;wave(cx,cy,a,cl(st,0,1e9)+rr+(rr<20?20:6),Math.min(rr+6+sh,rr+6+len),lam,ph,7*(.55+.45*p),L.c,3.2,cl(.12+.88*Math.pow(q4,.8),0,1)*(.5+.5*p),1)})}}
+ // torch
+ X.save();X.translate(tx,cy);X.scale(lamp,lamp);X.fillStyle='#8fa3c8';X.beginPath();X.roundRect(-78,-24,92,48,9);X.fill();X.fillStyle='#c9d5ec';X.beginPath();X.moveTo(12,-24);X.lineTo(46,-44);X.lineTo(46,44);X.lineTo(12,24);X.fill();X.fillStyle=S.on?(S.mono?near(S.mono):'#fff'):'#33456e';X.beginPath();X.ellipse(47,0,8,43,0,0,TAU);X.fill();X.fillStyle=S.on?'#e5321f':'#13834a';X.beginPath();X.arc(-32,0,17,0,TAU);X.fill();X.strokeStyle='#fff';X.lineWidth=3;X.beginPath();X.arc(-32,0,8,-1,Math.PI+1);X.stroke();X.beginPath();X.moveTo(-32,-11);X.lineTo(-32,-2);X.stroke();X.restore();
+ if(!S.on)txt('Yahan click karein',tx+20,cy-66,17,'#ffd23f');
+ // particle
+ if(S.part){const lit=head>toP&&tail<toP,L=LS[Math.floor(LS.length/2)],osc=lit?Math.sin(TAU*(V*t-toP)/(L.w*PX)):0;
+  if(S.d<2){X.fillStyle='#6fb6ff55';X.beginPath();X.ellipse(cx,cy+osc*6,27,18,0,0,TAU);X.fill();X.strokeStyle='#bfe0ff';X.lineWidth=2;X.stroke();for(const o of[-8,8]){const g=X.createRadialGradient(cx+o-4,cy-4,1,cx+o,cy,12);g.addColorStop(0,'#fff3b0');g.addColorStop(1,'#ffb300');X.fillStyle=g;X.beginPath();X.arc(cx+o,cy,11,0,TAU);X.fill()}}
+  else{const w=S.d>=3000,g=X.createRadialGradient(cx-rr*.35,cy-rr*.4,rr*.08,cx,cy,rr);if(w){g.addColorStop(0,'#eafaff');g.addColorStop(.5,'#8fd4f7');g.addColorStop(1,'#2f86c9')}else{g.addColorStop(0,'#ffe0b8');g.addColorStop(.6,'#f39a4d');g.addColorStop(1,'#a9541c')}X.fillStyle=g;X.globalAlpha=w?.88:1;X.beginPath();X.arc(cx,cy,rr,0,TAU);X.fill();X.globalAlpha=1;
+   if(rr>15){X.fillStyle='#0b2a5c';const n=rr>60?26:rr>30?14:5;for(let i=0;i<n;i++){const r=rr*.84*Math.sqrt((i+.5)/n),a=i*2.4,x=r*Math.cos(a),o=lit?Math.sin(TAU*(V*t-toP-x)/(L.w*PX))*4:0;X.beginPath();X.arc(cx+x,cy+r*Math.sin(a)+o,3.2,0,TAU);X.fill()}}}
+ }
+ // detector
+ if($('vd').checked){const a=S.th*Math.PI/180,dr=RD+12;ex=cx+dr*Math.cos(a);ey=cy+dr*Math.sin(a);X.setLineDash([5,8]);X.strokeStyle='#ffffff66';X.lineWidth=2;X.beginPath();X.arc(cx,cy,dr,0,TAU);X.stroke();X.setLineDash([]);
+  const th=Math.round(Math.abs(S.th)),got=S.part&&head>toP+RD&&tail<toP+RD,dir=th<8&&head>W&&S.on;let c='#0a0f1e',m='Light nahin';
+  if(got||dir){let v=[0,0,0];LS.forEach(L=>{const i=dir?1:soft(L.w,th)*1e9;const col=S.mono?wrgb(S.mono).map(z=>Math.pow(z/255,2.2)):L==B?[0,0,1]:L==G?[0,1,0]:[1,0,0];v=v.map((z,j)=>z+col[j]*i)});const mx=Math.max(...v);c=`rgb(${v.map(z=>lin(z/mx))})`;const rel=LS.reduce((s,L)=>s+scat(S.d,L.w,1).I[th],0)/LS.reduce((s,L)=>s+scat(S.d,L.w,1).max,0)*100;m=dir?'Seedhi light':(rel>=1?Math.round(rel):rel>=.1?rel.toFixed(1):'< 0.1')+' %'}
+  eye(ex,ey,a,nar?.95:1);const bx=nar?112:W-118,by=nar?H-50:58;X.fillStyle='#ffffff';X.beginPath();X.roundRect(bx-(nar?102:104),by-40,nar?204:208,80,12);X.fill();X.fillStyle=c;X.strokeStyle='#14213d';X.lineWidth=2;X.beginPath();X.arc(bx-(nar?70:66),by,nar?22:26,0,TAU);X.fill();X.stroke();txt('Eye ko milti hai',bx+(nar?22:30),by-19,nar?11:14,'#3a4a6b');txt(m,bx+(nar?22:30),by+10,nar?15:19,'#14213d')
+ }
+ if($('vl').checked){if(S.part){txt(S.d<2?'Air molecule':S.d<80?'Bohat chhota particle':S.d<1500?'Smoke ka particle':S.d<3000?'Bara particle':'Water drop',cx,cy+rr+24,18,'#ffd9a8','center',1);if(S.on&&head>toP+RD*.8&&S.d>900)txt('Forward: sab se tez',cx+rr+(nar?70:110),cy-(nar?56:74),17,'#fff','center',1)}
+  if(S.on)txt(S.mono?'λ = '+S.mono+' nm':'White light',nar?80:src+70,cy-(S.mono?34:62)-(nar?20:0),17,'#fff','center',1);
+  if(S.part&&S.d*PX/2<13)txt('Particle asal mein is se bohat chhota hai',nar?W/2:20,nar?18:H-24,14,'#cfe0ff',nar?'center':'left');else if(S.part&&S.d*PX/2>(nar?70:105))txt('Particle asal mein is se bara hai',nar?W/2:20,nar?18:H-24,14,'#cfe0ff',nar?'center':'left')}}
+// graph
+function hidpi(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return null;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);return[g,r.width,r.height]}
+function graph(){const h=hidpi($('g'));if(!h)return;const[g,w,ht]=h,x0=8,x1=w-8,y0=ht-24,y1=22,P=[];for(let l=400;l<=700;l+=10)P.push([l,scat(S.d,l).Q]);const mx=Math.max(...P.map(p=>p[1]),...BGR.map(c=>scat(S.d,c.w).Q)),fx=l=>lerp(x0,x1,(l-400)/300),fy=q=>S.part?lerp(y0,y1,q/mx):y0;const gr=g.createLinearGradient(x0,0,x1,0);for(let l=400;l<=700;l+=20)gr.addColorStop((l-400)/300,css(wrgb(l)));
+ g.fillStyle=gr;g.beginPath();g.moveTo(x0,y0);P.forEach(p=>g.lineTo(fx(p[0]),fy(p[1])));g.lineTo(x1,y0);g.fill();g.strokeStyle='#14213d';g.lineWidth=2.5;g.beginPath();P.forEach((p,i)=>i?g.lineTo(fx(p[0]),fy(p[1])):g.moveTo(fx(p[0]),fy(p[1])));g.stroke();
+ g.font='700 13px L,sans-serif';g.textAlign='center';g.fillStyle='#14213d';const bq=Math.max(...BGR.map(c=>scat(S.d,c.w).Q));BGR.forEach(c=>{const q=scat(S.d,c.w).Q,x=fx(c.w),on=S.part?Math.round(q/bq*100):0;g.fillText(on+'%',x,fy(q)-7);g.fillStyle='#14213d';g.fillText(c.n,x,ht-7);g.beginPath();g.arc(x,fy(q),4,0,TAU);g.fill()});
+ if(S.mono){const x=fx(S.mono);g.setLineDash([4,3]);g.strokeStyle='#000';g.beginPath();g.moveTo(x,y1-14);g.lineTo(x,y0);g.stroke();g.setLineDash([])}}
+// ---------- screen 2 ----------
+const P2=.1,fld=document.createElement('canvas'),fx=fld.getContext('2d');let FK='',Fr,Fi,FW=0,FH=0,img,c2x=0,c2y=0,R2=0;
+function els(){const d=S.sp;if(S.ne==1)return[[0,0]];if(S.ne==2)return[[-d/2,0],[d/2,0]];const n=44;return[...Array(n)].map((_,i)=>{const r=d/2*Math.sqrt((i+.5)/n),a=i*2.39996;return[r*Math.cos(a),r*Math.sin(a)]})}
+function sum2(th,w=S.wl2){const E=els(),K=TAU/w,a=th*Math.PI/180;let r=0,i=0;for(const[x,y]of E){const p=K*(x-x*Math.cos(a)-y*Math.sin(a));r+=Math.cos(p);i+=Math.sin(p)}return Math.hypot(r,i)/E.length}
+function field(){const key=[S.ne,S.sp,S.wl2,W,H|0].join();if(key==FK)return;FK=key;const q=4;FW=Math.ceil(W/q);FH=Math.ceil(H/q);fld.width=FW;fld.height=FH;img=fx.createImageData(FW,FH);Fr=new Float32Array(FW*FH);Fi=new Float32Array(FW*FH);const E=els().map(e=>[e[0]*P2+c2x,e[1]*P2+c2y]),K=TAU/(S.wl2*P2);
+ for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){let r=0,m=0;const x=i*q+q/2,y=j*q+q/2;for(const e of E){const dx=x-e[0],dy=y-e[1],R=Math.sqrt(dx*dx+dy*dy),p=K*(e[0]-c2x+R),a=1/Math.sqrt(R+14);r+=a*Math.cos(p);m+=a*Math.sin(p)}Fr[j*FW+i]=r/E.length;Fi[j*FW+i]=m/E.length}}
+const EC=['#ffd23f','#ff7ad9','#7dffea','#ffb27a','#c7a6ff'];
+function s2(){const nar=W<700;bg();const gh=nar?138:150;c2x=W*.5;c2y=(H-gh)*.5+(nar?8:4);R2=Math.min(W/2-46,(H-gh)/2-40);const lam=S.wl2*P2,om=TAU*V*.8/lam,wt=om*t,nc=near(S.wl2),col=nc[0]=='#'?[1,3,5].map(i=>parseInt(nc.slice(i,i+2),16)):wrgb(S.wl2);
+ if($('vm').checked){field();const d=img.data,c=Math.cos(wt),s=Math.sin(wt);for(let n=0;n<FW*FH;n++){const v=(Fr[n]*c+Fi[n]*s)*9,a=Math.min(1,Math.abs(v));d[4*n]=v>0?col[0]:4;d[4*n+1]=v>0?col[1]:10;d[4*n+2]=v>0?col[2]:26;d[4*n+3]=a*(v>0?200:150)}fx.putImageData(img,0,0);X.imageSmoothingEnabled=true;X.drawImage(fld,0,0,W,H)}
+ const E=els(),a=S.th2*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+ // incoming
+ wave(10,c2y,0,0,c2x-10-(S.ne==1?20:S.sp*P2/2+18),lam,-wt+TAU*(0)/lam-TAU*(c2x-10)/lam+Math.PI/2,11,near(S.wl2),5,1);
+ txt('Incoming light',nar?90:96,c2y-32,16,'#fff','center',1);
+ if(S.ne>2){X.fillStyle='#ffb27a44';X.strokeStyle='#ffcf9e';X.lineWidth=2;X.beginPath();X.arc(c2x,c2y,S.sp*P2/2+7,0,TAU);X.fill();X.stroke()}
+ // trains to the eye
+ const tr=S.ne>2?[0,9,17,26,43].map(i=>E[i]):E;
+ if($('vt').checked)tr.forEach((e,i)=>{const ox=e[0]*P2,oy=e[1]*P2,side=S.ne==2?(i?1:-1)*(9*Math.abs(ca)):S.ne>2?(i-2)*9-(-ox*sa+oy*ca):0,x=c2x+ox-sa*side,y=c2y+oy+ca*side,al=ox*ca+oy*sa,len=R2-34-al;wave(x,y,a,10,len,lam,-wt+TAU*ox/lam+Math.PI/2,S.ne==1?10:7,EC[i%5],3.6,1)});
+ E.forEach((e,i)=>{const o=Math.cos(wt-TAU*e[0]*P2/lam)*5,x=c2x+e[0]*P2,y=c2y+e[1]*P2+o,r=S.ne>2?3:8.5;X.fillStyle=S.ne>2?'#fff':EC[i];X.beginPath();X.arc(x,y,r,0,TAU);X.fill();if(S.ne<3){X.strokeStyle='#071634';X.lineWidth=2.5;X.beginPath();X.moveTo(x-4,y);X.lineTo(x+4,y);X.stroke()}});
+ ex=c2x+R2*ca;ey=c2y+R2*sa;X.setLineDash([5,8]);X.strokeStyle='#ffffff55';X.lineWidth=2;X.beginPath();X.arc(c2x,c2y,R2,0,TAU);X.stroke();X.setLineDash([]);eye(ex,ey,a,.95);
+ const A=sum2(S.th2),AA=Math.abs(S.th2),nm=AA<=20?'Forward':AA>=160?'Backward':'Side';
+ // graph at the eye
+ const gy=H-gh;X.fillStyle='#050f26f2';X.fillRect(0,gy,W,gh);const x0=nar?12:20,x1=W-(nar?178:300),m1=gy+gh*.3,m2=gy+gh*.72;X.strokeStyle='#ffffff33';X.lineWidth=1;[m1,m2].forEach(y=>{X.beginPath();X.moveTo(x0,y);X.lineTo(x1,y);X.stroke()});
+ const sh=e=>TAU/S.wl2*(e[0]-e[0]*ca-e[1]*sa),per=nar?80:120,cur=(f,y,h,c,lw)=>{X.strokeStyle=c;X.lineWidth=lw;X.beginPath();for(let x=x0;x<=x1;x+=3){const v=f(TAU*(x-x0)/per-wt)*h;x==x0?X.moveTo(x,y-v):X.lineTo(x,y-v)}X.stroke()};
+ tr.forEach((e,i)=>cur(p=>Math.cos(p+sh(e)),m1,gh*.14,EC[i%5],S.ne==2&&!i?7:2.6));cur(p=>{let s=0;for(const e of E)s+=Math.cos(p+sh(e));return s/E.length},m2,gh*.2,near(S.wl2),6);
+ const rx=x1+(nar?10:20);txt(S.ne==1?'Aik wave':'Alag alag waves',rx,m1,nar?12:17,'#fff','left');txt('Total: '+Math.round(A*100)+' %',rx,m2-(nar?12:14),nar?15:22,'#ffd23f','left');txt(S.ne==1?nm:A>.9?'In phase: add':A<.15?'Out of phase: cancel':'Kuch had tak add',rx,m2+(nar?14:16),nar?11:16,A>.9?'#7dffb0':A<.15?'#ff9d94':'#cfe0ff','left');
+ nar?txt(nm,20,26,20,'#fff','left',1):txt(nm,W/2,20,20,'#fff','center',1);
+ if(S.ne==2){const pd=S.sp*(1-ca)/S.wl2;txt('Path difference = '+pd.toFixed(2)+' λ',20,nar?66:22,nar?14:17,'#ffd23f','left',1)}}
+// ---------- screen 3 ----------
+const TB=[.186,.094,.041];// blue, green, red optical depth of clean air
+const mass=h=>1/(Math.sin(h*Math.PI/180)+.50572*Math.pow(h+6.07995,-1.6364)),tran=()=>TB.map((q,i)=>S.sun[i]*(S.air?Math.exp(-q*mass(S.h)):1)),cloudT=()=>1/(1+.081*S.cl);
+function skyc(f,E=4.6){// f: 0 top .. 1 horizon -> linear rgb
+ if(!S.air)return[0,0,0];const ms=mass(S.h),mv=1+11*Math.pow(f,3),me=Math.min(ms,lerp(4.5,26,Math.pow(f,1.6)));return[2,1,0].map(i=>{const q=TB[i],df=mv-me,v=Math.abs(df)<.02?q*mv*Math.exp(-q*mv):mv/df*(Math.exp(-q*me)-Math.exp(-q*mv)),dim=lerp(.55,1,cl(S.h/14,0,1));return 1-Math.exp(-E*v*S.sun[i]*dim)}).map((v,_,a)=>{const m=Math.max(...a,1e-6);return m*Math.pow(v/m,1.75)})}
+const hills=(y,a,s,c)=>{X.fillStyle=c;X.beginPath();X.moveTo(0,H);for(let x=0;x<=W+8;x+=8)X.lineTo(x,y-a*(Math.sin(x/W*7+s)*.5+Math.sin(x/W*13+s*2)*.25+.5));X.lineTo(W+8,H);X.fill()};
+function s3(){const nar=W<700,hz=H*.8,a=S.h*Math.PI/180,T=tran(),ct=cloudT(),cov=cl(S.cl/12,0,1);const g=X.createLinearGradient(0,0,0,hz);for(let i=0;i<=8;i++)g.addColorStop(i/8,`rgb(${skyc(i/8).map(lin)})`);X.fillStyle=g;X.fillRect(0,0,W,H);
+ if(!S.air){X.fillStyle='#fff';for(let i=0;i<90;i++){X.globalAlpha=.3+.7*((i*37%10)/10);X.fillRect((i*197.3)%W,(i*91.7)%hz,2,2)}X.globalAlpha=1}
+ const sx=W*(nar?.5:.46)+W*(nar?.33:.36)*Math.cos(a),sy=hz-26-(hz-(nar?150:110))*Math.sin(a),any=S.sun.some(v=>v);const mxT=Math.max(...T,1e-6),sc=[2,1,0].map(i=>lin(Math.pow(T[i]/mxT,lerp(1.7,.8,cl(S.h/12,0,1))))),br=cl(Math.pow(mxT,.35),.35,1);
+ if(any){if(S.air){const gl=X.createRadialGradient(sx,sy,10,sx,sy,W*.24);gl.addColorStop(0,`rgba(${sc},.75)`);gl.addColorStop(.25,`rgba(${sc},.25)`);gl.addColorStop(1,`rgba(${sc},0)`);X.fillStyle=gl;X.fillRect(0,0,W,hz)}X.globalAlpha=br;X.fillStyle=`rgb(${sc})`;X.beginPath();X.arc(sx,sy,30,0,TAU);X.fill();X.globalAlpha=1}
+ // cloud
+ if(S.cl>0){const x0=W*(nar?.68:.58),y0=H*(nar?.36:.33),z=nar?.72:1.05,m=Math.max(...T),L=[2,1,0].map(i=>Math.sqrt(T[i]));const top=L.map(v=>lin(v*.97)),bot=L.map(v=>lin(v*Math.pow(ct,1.35)*.98));const gg=X.createLinearGradient(0,y0-90*z,0,y0+62*z);gg.addColorStop(0,`rgb(${top})`);gg.addColorStop(lerp(.75,.3,cl(S.cl/100,0,1)),`rgb(${L.map(v=>lin(v*Math.pow(ct,.8)))})`);gg.addColorStop(1,`rgb(${bot})`);X.globalAlpha=lerp(.55,1,cov);X.fillStyle=gg;const gr=lerp(.8,1.12,S.cl/100);X.beginPath();for(const[u,v,r]of[[-150,18,46],[-95,-14,60],[-30,-38,72],[45,-24,66],[108,4,56],[158,24,40],[0,16,62],[-60,26,50],[70,28,48]]){X.moveTo(x0+u*z*gr+r*z*gr,y0+v*z*gr);X.arc(x0+u*z*gr,y0+v*z*gr,r*z*gr,0,TAU)}X.fill();X.globalAlpha=1;
+  txt('Cloud mein se '+Math.round(ct*100)+' % light guzri',x0,y0+118*z,16,'#fff','center',1)}
+ const lum=cl(Math.max(...T)*(S.cl>0?lerp(1,.55+.45*ct,1):1),.3,1),gl=c=>`rgb(${c.map((v,i)=>v*lum*(.35+.65*Math.pow(T[2-i],.5)))})`;hills(hz+6,30,1,gl([88,132,120]));hills(hz+22,40,3,gl([92,168,86]));X.fillStyle=gl([70,146,66]);X.fillRect(0,hz+34,W,H);
+ // student
+ const px=W*(nar?.14:.12),py=hz+40;X.save();X.translate(px,py);X.scale(nar?.9:1.15,nar?.9:1.15);X.fillStyle='#24365f';X.fillRect(-11,-30,9,32);X.fillRect(2,-30,9,32);X.fillStyle='#e5533d';X.beginPath();X.roundRect(-15,-74,30,48,9);X.fill();X.fillStyle='#e8b48c';X.beginPath();X.arc(0,-90,14,0,TAU);X.fill();X.fillStyle='#2a1a10';X.beginPath();X.arc(0,-94,14,Math.PI*.95,TAU+.1);X.fill();X.restore();
+ // side view inset
+ const iw=nar?250:300,ih=nar?150:178,ix=12,iy=12;X.save();X.beginPath();X.roundRect(ix,iy,iw,ih,12);X.fillStyle='#050f26';X.fill();X.strokeStyle='#ffffff88';X.lineWidth=2;X.stroke();X.clip();const ox=ix+iw*.16,oy=iy+ih*.78,Re=nar?330:430,at=nar?44:62;X.fillStyle=S.air?'#2b66c955':'#ffffff08';X.beginPath();X.arc(ox,oy+Re,Re+at,0,TAU);X.fill();X.fillStyle='#4c9a57';X.beginPath();X.arc(ox,oy+Re,Re,0,TAU);X.fill();
+ const ux=Math.cos(a),uy=-Math.sin(a),b=-Re*uy,path=-b+Math.sqrt(b*b+2*Re*at+at*at),far=path+130;BGR.forEach((c,i)=>{if(!S.sun[i])return;const o=(i-1)*7,n=9;for(let q=0;q<n;q++){const s0=path*(1-q/n),s1=path*(1-(q+1)/n),f=S.air?Math.pow(T[i],q/n):1;X.globalAlpha=cl(f,.02,1);X.strokeStyle=c.c;X.lineWidth=3.5;X.beginPath();X.moveTo(ox+ux*s0-uy*o,oy-6+uy*s0+ux*o);X.lineTo(ox+ux*s1-uy*o,oy-6+uy*s1+ux*o);X.stroke()}X.globalAlpha=1;X.beginPath();X.moveTo(ox+ux*far-uy*o,oy-6+uy*far+ux*o);X.lineTo(ox+ux*path-uy*o,oy-6+uy*path+ux*o);X.stroke()});X.fillStyle='#ffd23f';X.beginPath();X.arc(ox,oy-6,7,0,TAU);X.fill();X.restore();
+ txt('Air mein rasta: '+(S.air?(mass(S.h)<10?mass(S.h).toFixed(1):Math.round(mass(S.h)))+' ×':'air nahin'),ix+iw/2,iy+ih-(nar?13:16),nar?12:15,'#fff','center',1)}
+function bars(){const h=hidpi($('g2'));if(!h)return;const[g,w,ht]=h,T=tran();g.font='700 14px L,sans-serif';BGR.forEach((c,i)=>{const y=8+i*38;g.fillStyle='#14213d';g.textAlign='left';g.fillText(c.n,0,y+19);g.fillStyle='#e6ecf7';g.beginPath();g.roundRect(52,y,w-104,28,7);g.fill();g.fillStyle=c.c;g.beginPath();g.roundRect(52,y,Math.max(2,(w-104)*T[i]),28,7);g.fill();g.fillStyle='#14213d';g.textAlign='right';g.fillText(T[i]>0&&T[i]<.01?'< 1%':Math.round(T[i]*100)+'%',w,y+19)})}
+// ---------- challenges ----------
+const q=w=>scat(S.d,w).Q,lit=()=>S.on&&S.part;
+const CH=[[
+["Light on karein aur dekhein ke particle par kya hota hai.",()=>lit(),"Particle ne light ko mukhtalif directions mein bhej diya. Yehi scattering hai."],
+["White light mein aisa size dhoondein ke blue, red se 4 guna zyada scatter ho.",()=>lit()&&!S.mono&&q(470)/q(680)>4,"Particle wavelength se bohat chhota ho to blue sab se zyada scatter hoti hai."],
+["Aisa size dhoondein jahan blue, green aur red barabar scatter hon.",()=>lit()&&S.d>2500&&Math.min(q(470),q(550),q(680))/Math.max(q(470),q(550),q(680))>.93,"Particle wavelength se bohat bara ho to teeno colours barabar scatter hote hain. Is liye clouds white hain."],
+["Bare particle ke gird eye ghumayein. Sab se tez light kis direction mein hai?",()=>lit()&&S.d>900&&Math.abs(S.th)<=14&&$('vd').checked,"Forward direction mein. Bara particle zyada light aage ki taraf scatter karta hai."],
+["Molecule rakhein aur wo wavelength dhoondein jo sab se zyada scatter ho.",()=>lit()&&S.d<50&&S.mono&&S.mono<=410,"Wavelength jitni chhoti, scattering utni zyada. Yahan 400 nm sab se zyada hai."]],[
+["2 electrons rakhein. Eye ko backward le jayein, phir wapas forward. Total dekhein.",()=>S.ne==2&&fl.back&&Math.abs(S.th2)<=6,"Forward mein path difference zero hai, is liye waves hamesha in phase aati hain aur add hoti hain."],
+["Eye ko backward rakhein aur electrons ka distance badal kar Total zero karein.",()=>S.ne==2&&Math.abs(S.th2)>=172&&sum2(S.th2)<.1,"Path difference aadhi wavelength ho gaya. Crest par trough aaya, is liye waves cancel ho gayin."],
+["Ab distance na chherein. Sirf colour badal kar backward light wapas layein.",()=>S.ne==2&&fl.can&&fl.can==S.sp&&Math.abs(S.th2)>=172&&sum2(S.th2)>.2,"Wavelength badli to phase bhi badal gaya. Cancel hona size aur wavelength dono par depend karta hai."],
+["Poora particle lein. Size itna rakhein ke har direction mein Total 90 % se zyada ho.",()=>S.ne>2&&sum2(180)>.9,"Particle wavelength se bohat chhota hai, is liye sab electrons taqreeban in phase hain. Light har taraf jati hai."],
+["Ab size barhayein. Forward 100 % rahe aur backward 15 % se kam ho.",()=>S.ne>2&&S.sp>300&&Math.abs(S.th2)>=165&&sum2(S.th2)<.15,"Forward mein sab waves add hoti hain, backward mein cancel. Is liye bara particle light ko forward bhejta hai."]],[
+["Sun ko itna neeche layein ke wo red nazar aaye.",()=>S.air&&S.h<=3&&S.sun.every(v=>v),"Rasta bohat lamba ho gaya. Blue raste mein scatter ho gayi, red sab se zyada bachi."],
+["Din mein sky ko black kar dein.",()=>!S.air&&S.h>20,"Air nahin to scattering nahin. Eye tak sky se koi light nahin aati, jaise Moon par."],
+["Cloud ko itna thick karein ke neeche se dark nazar aaye.",()=>S.cl>0&&cloudT()<.2,"Thick cloud mein se kam light neeche aati hai. Zyada light upar wapas chali jati hai."],
+["Din mein blue light off karein. Sky ka colour dekhein.",()=>S.air&&!S.sun[0]&&S.sun[1]&&S.h>30,"Sky ka blue colour Sunlight ki blue light se aata hai. Wo na ho to sky blue nahin rehta."]]];
+const fl={back:0,can:0},KEY='scattering-lab-1';let done=[[],[],[]],ci=[0,0,0];try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.length==3)done=s}catch{}
+function chd(){const n=S.tab,i=ci[n],c=CH[n][i],d=done[n][i];$('ct').innerHTML=`<b>Challenge ${i+1}:</b> ${c[0]}`+(d?`<br><span class="ok">Shabash! ${c[2]}</span>`:'');$('dots').innerHTML=CH[n].map((_,j)=>`<button data-j="${j}" aria-label="Challenge ${j+1}" class="${done[n][j]?'d':''} ${j==i?'c':''}">${done[n][j]?'✓':j+1}</button>`).join('');$('nx').textContent=n<2&&i==CH[n].length-1?'Next screen':'Next';$('nx').disabled=n==2&&i==CH[n].length-1}
+$('dots').onclick=e=>{const j=e.target.dataset.j;if(j!=null){ci[S.tab]=+j;chd()}};$('nx').onclick=()=>{const n=S.tab;if(ci[n]<CH[n].length-1){ci[n]++;chd();check()}else if(n<2){S.tab++;sync()}};
+function check(){const n=S.tab,i=ci[n];if(n==1){if(S.ne==2&&Math.abs(S.th2)>=160)fl.back=1;if(S.ne==2&&Math.abs(S.th2)>=172&&sum2(S.th2)<.1)fl.can=S.sp}if(touched&&!done[n][i]&&CH[n][i][1]()){done[n][i]=1;try{localStorage.setItem(KEY,JSON.stringify(done))}catch{}chd()}}
+// ---------- controls ----------
+const btns=(id,arr,f)=>{arr.forEach(([n,v,c])=>{const b=document.createElement('button');b.textContent=n;if(c)b.style.borderColor=c;b.onclick=()=>{touched=true;f(v);sync()};b.v=v;$(id).append(b)})};
+const d2s=d=>Math.log(d/.3)/Math.log(20000/.3)*100,s2d=s=>.3*Math.pow(20000/.3,s/100);
+function light(v){if(v==S.on)return;S.on=v;if(v){tOn=t;tOff=1e9}else tOff=t}
+$('on').onclick=()=>{touched=true;light(!S.on);sync()};
+btns('col',[['White',null,'#999'],['Red',680,R.c],['Green',550,G.c],['Blue',470,B.c]],v=>S.mono=v);
+btns('pre',[['No particle',0],['Molecule',.3],['Smoke',500],['Water drop',10000]],v=>{S.part=!!v;if(v)S.d=v});
+btns('col2',[['Red',680,R.c],['Green',550,G.c],['Blue',470,B.c]],v=>S.wl2=v);
+btns('ne',[['1 electron',1],['2 electrons',2],['Poora particle',44]],v=>S.ne=v);
+btns('dir',[['Forward',0],['Side',-90],['Backward',180]],v=>S.th2=v);
+btns('spre',[['Sunset',1],['Evening',12],['Noon',90]],v=>S.h=v);
+btns('rb',BGR.map((c,i)=>[c.n,i,c.c]),i=>S.sun[i]=1-S.sun[i]);
+const inp=(id,f)=>$(id).oninput=e=>{touched=true;f(+e.target.value);sync()};
+inp('wl',v=>S.mono=v);inp('sz',v=>{S.d=s2d(v);S.part=true});inp('wl2',v=>S.wl2=v);inp('sp',v=>S.sp=v);inp('sh',v=>S.h=v);inp('cl',v=>S.cl=v);
+$('air').onclick=()=>{touched=true;S.air=!S.air;sync()};['vd','vp','vl','vm','vt'].forEach(i=>$(i).onchange=()=>draw());
+$('tabs').onclick=e=>{if(e.target.dataset.t){S.tab=+e.target.dataset.t;sync()}};
+$('pp').onclick=()=>{run=!run;$('pp').textContent=run?'Pause':'Play';$('step').hidden=run};$('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow)};$('step').onclick=()=>{t+=.08;draw()};
+$('rs').onclick=()=>{const n=S.tab;S={...D0,sun:[1,1,1],tab:n};tOn=-1e9;tOff=-1e9;fl.back=fl.can=0;touched=false;sync()};
+const spec=`linear-gradient(90deg,${[...Array(16)].map((_,i)=>css(wrgb(400+i*20))).join()})`;$('wl').style.background=$('wl2').style.background=spec;
+function sync(){const pr=(id,f)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',f(b.v)));document.querySelectorAll('.p').forEach(p=>p.hidden=p.dataset.p!=S.tab);[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==S.tab));
+ $('tb').className=S.tab==1?'up':'';$('on').setAttribute('aria-pressed',S.on);$('on').textContent=S.on?'Light off karein':'Light on karein';pr('col',v=>v==S.mono);pr('pre',v=>v?S.part&&Math.abs(S.d/v-1)<.03:!S.part);pr('col2',v=>v==S.wl2);pr('ne',v=>v==S.ne);pr('dir',v=>Math.abs(v)==Math.abs(Math.round(S.th2)));pr('spre',v=>v==S.h);pr('rb',v=>!!S.sun[v]);
+ $('wl').value=S.mono||550;$('wlo').textContent=S.mono?S.mono+' nm, '+cname(S.mono):'White: sab';$('sz').value=d2s(S.d);$('sz').setAttribute('aria-valuetext',fmt(S.d));$('szo').textContent=S.part?fmt(S.d):'';const w=S.mono||550,r=S.d/w;$('cmp').textContent=!S.part?'Raste mein koi particle nahin. Light seedhi jati hai.':r<.1?'d, λ se bohat chhota hai: taqreeban '+Math.round(1/r)+' guna.':r<.5?'d, λ se chhota hai.':r<=2?'d taqreeban λ ke barabar hai.':'d, λ se '+(r<10?r.toFixed(1):Math.round(r))+' guna bara hai.';
+ $('wl2').value=S.wl2;$('wl2o').textContent=S.wl2+' nm, '+cname(S.wl2);$('sp').value=S.sp;$('sp').disabled=S.ne==1;$('spl').textContent=S.ne>2?'Particle ka size d':'Electrons ka distance';$('spo').textContent=S.ne==1?'':S.sp+' nm = '+(S.sp/S.wl2).toFixed(2)+' λ';
+ $('sh').value=S.h;$('sho').textContent=S.h+'°';$('air').setAttribute('aria-pressed',S.air);$('air').textContent='Air: '+(S.air?'on':'off');$('cl').value=S.cl;$('clo').textContent=S.cl==0?'Cloud nahin':S.cl<25?'Thin':S.cl<60?'Medium':'Thick';
+ S.tab==0?graph():S.tab==2&&bars();check();chd();draw()}
+// ---------- pointer ----------
+let drag=null;const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]};
+const ang=(x,y,a,b)=>{let d=Math.round(Math.atan2(y-b,x-a)*180/Math.PI);return Math.abs(d)<4?0:Math.abs(d)>176?180:d};
+cv.onpointerdown=e=>{const[x,y]=pos(e);touched=true;drag=null;const he=Math.hypot(x-ex,y-ey)<48;if(S.tab==0){if(he&&$('vd').checked)drag='e';else if(x<(W<700?120:160)&&Math.abs(y-cy)<60){light(!S.on);sync()}}else if(S.tab==1){if(he)drag='e'}else if(y<H*.8)drag='s';if(drag){cv.setPointerCapture(e.pointerId);move(x,y)}};
+function move(x,y){if(drag=='e'){if(S.tab==0)S.th=ang(x,y,cx,cy);else S.th2=ang(x,y,c2x,c2y)}else if(drag=='s'){const nar=W<700,hz=H*.8;S.h=cl(Math.round(Math.asin(cl((hz-26-y)/(hz-(nar?150:110)),0,1))*180/Math.PI),1,90)}sync()}
+cv.onpointermove=e=>{const[x,y]=pos(e);if(drag)move(x,y);else cv.style.cursor=(S.tab<2&&Math.hypot(x-ex,y-ey)<48)||(S.tab==2&&y<H*.8)?'grab':S.tab==0&&x<160&&Math.abs(y-cy)<60?'pointer':'default'};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.addEventListener('touchstart',e=>{if(drag)e.preventDefault()},{passive:false});
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width<620?600:Math.max(900,Math.min(1100,r.width));k=r.width/W;H=r.height/k;cv.width=r.width*d;cv.height=r.height*d;X.setTransform(d*k,0,0,d*k,0,0);sync()}
+function draw(){[s1,s2,s3][S.tab]()}
+const hs=()=>{const n=+location.hash.slice(1);if(n>=1&&n<=3){S.tab=n-1;sync()}};hs();addEventListener('hashchange',hs);
+let last=0;function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(run){t+=dt*(slow?.3:1);draw()}requestAnimationFrame(loop)}
+new ResizeObserver(size).observe($('stage'));if(document.fonts)document.fonts.ready.then(size);size();requestAnimationFrame(loop);
+/*SW*/
+</script></body></html>
