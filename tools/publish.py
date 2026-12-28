@@ -8,7 +8,7 @@ import re,sys,glob,hashlib,base64,os,json
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));CHECK='--check' in sys.argv;stale=[]
 H='https://azeemjee04.github.io';COUNT='https://abacus.jasoncameron.dev'
 labs=['Scattering_Lab','Reflection_of_Light','Mirage','Why_Objects_Have_Colour']
-PAGES=['index.html','offline.html','404.html','lectures/index.html','entry-test/index.html','entry-test/20-questions/index.html','entry-test/trial/index.html','physics-lab/index.html','admissions/index.html']+sorted(glob.glob('offline-simulations/*.html')+glob.glob('worksheets/*.html'))
+PAGES=['index.html','offline.html','404.html','lectures/index.html','entry-test/index.html','entry-test/20-questions/index.html','entry-test/trial/index.html','physics-lab/index.html','admissions/index.html','admissions/criteria/index.html']+sorted(glob.glob('offline-simulations/*.html')+glob.glob('worksheets/*.html'))
 def write(f,s):
     if open(f,encoding='utf-8',newline='').read()!=s:
         stale.append(f)
@@ -26,7 +26,7 @@ for f in PAGES:
     write(f,s)
 h=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:32]
 key=lambda f:re.sub(r'index\.html$','',f)
-core=['index.html','offline.html','lectures/index.html','entry-test/index.html','entry-test/trial/index.html','physics-lab/index.html','admissions/index.html','manifest.webmanifest']+[f'offline-simulations/{x}_Offline.html' for x in labs]+sorted(x for x in glob.glob('site/*') if x.endswith(('.jpg','.png','.webp','.woff2')) and not x.endswith(('share.jpg','icon-512.png','icon-maskable.png')))
+core=['index.html','offline.html','lectures/index.html','entry-test/index.html','entry-test/trial/index.html','physics-lab/index.html','admissions/index.html','admissions/criteria/index.html','manifest.webmanifest']+[f'offline-simulations/{x}_Offline.html' for x in labs]+sorted(x for x in glob.glob('site/*') if x.endswith(('.jpg','.png','.webp','.woff2')) and not x.endswith(('share.jpg','icon-512.png','icon-maskable.png')))
 more=sorted(glob.glob('worksheets/*.html'))
 s=open('sw.js').read()
 for n,l in(('CORE',core),('MORE',more)):s=re.sub(r'const '+n+r' = \{.*?\};',lambda _:'const '+n+' = '+json.dumps({key(f):h(f) for f in l},indent=1)+';',s,flags=re.S)

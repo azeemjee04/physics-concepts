@@ -1,0 +1,308 @@
+{
+"items": [
+[
+"Medical",
+"MBBS and BDS",
+"All medical and dental colleges",
+[
+[
+"MDCAT",
+50,
+"t"
+],
+[
+"HSSC",
+40,
+"h"
+],
+[
+"SSC",
+10,
+"s"
+]
+],
+[
+"HSSC at least 60%, with Biology and Chemistry, and Physics or Mathematics",
+"Punjab: MDCAT pass marks 55% for MBBS, 50% for BDS",
+"MDCAT result is valid for three years"
+],
+"",
+"PM&DC Regulations 2026 and Punjab policy 2026-27",
+"https://www.uhs.edu.pk/downloads/admissionpolicymbbsbdssession2026-27.pdf"
+],
+[
+"Engineering",
+"NUST",
+"Engineering and Computing",
+[
+[
+"NET",
+75,
+"t"
+],
+[
+"HSSC",
+15,
+"h"
+],
+[
+"SSC",
+10,
+"s"
+]
+],
+[
+"At least 60% in SSC and 60% in HSSC",
+"Pre-Engineering, ICS and Pre-Medical can apply"
+],
+"HSSC Part 1 marks count if the final result is awaited.",
+"NUST website",
+"https://nust.edu.pk/admissions/undergraduates/merit-criteria-for-admission-on-net-basis/"
+],
+[
+"Engineering",
+"GIKI",
+"Engineering and Computing",
+[
+[
+"GIKI test",
+85,
+"t"
+],
+[
+"SSC",
+15,
+"s"
+]
+],
+[
+"HSSC at least 60% each in Mathematics, Physics and overall",
+"Pre-Engineering or ICS. Pre-Medical needs additional Mathematics"
+],
+"",
+"GIKI website",
+"https://giki.edu.pk/admissions/admissions-undergraduates/eligibility-criteria/"
+],
+[
+"Engineering",
+"PIEAS",
+"Engineering, Computing, Physics",
+[
+[
+"PIEAS test",
+60,
+"t"
+],
+[
+"HSSC Part 1",
+25,
+"h"
+],
+[
+"SSC",
+15,
+"s"
+]
+],
+[
+"At least 60% in SSC and 60% in HSSC",
+"Pre-Engineering or ICS for engineering"
+],
+"The test counts as a percentile score.",
+"PIEAS leaflet 2026",
+"https://admissions.pieas.edu.pk/Admissions/BS.html"
+],
+[
+"Engineering",
+"UET Lahore",
+"Engineering and Computing",
+[],
+[
+"At least 60% in HSSC for engineering",
+"ECAT is compulsory for engineering and computing",
+"Aggregate of at least 50%",
+"Open merit seats are for Punjab domicile, except in some programmes"
+],
+"UET shows its merit formula inside the admission portal.",
+"UET FAQs 2026",
+"https://admission.uet.edu.pk/faqs"
+],
+[
+"Engineering",
+"Punjab University",
+"BSc Chemical Engineering",
+[
+[
+"HSSC",
+67,
+"h"
+],
+[
+"Entry test",
+33,
+"t"
+]
+],
+[
+"HSSC at least 60%, Pre-Engineering, Pre-Medical or ICS",
+"Test: ECAT, PU admission test or NUST NET",
+"Punjab domicile, age up to 24 years"
+],
+"Hafiz-e-Quran: 20 extra marks.",
+"PU Admission Regulations 2026-27",
+"https://pu.edu.pk/downloads/Admission-Regulations-Book.pdf"
+],
+[
+"Engineering",
+"NED Karachi",
+"Engineering and BS",
+[
+[
+"NED test",
+60,
+"t"
+],
+[
+"HSC Part 1",
+40,
+"h"
+]
+],
+[
+"HSC at least 60%. Most BS programmes: 50%",
+"At least 50% in the NED test",
+"Sindh domicile, except for reserved seats"
+],
+"",
+"NED Prospectus 2026",
+"https://www.neduet.edu.pk/admission"
+],
+[
+"Engineering",
+"FAST-NUCES",
+"Engineering",
+[
+[
+"HSSC",
+50,
+"h"
+],
+[
+"Test",
+33,
+"t"
+],
+[
+"SSC",
+17,
+"s"
+]
+],
+[
+"At least 60% in SSC and 60% in HSSC",
+"Pre-Engineering or ICS",
+"Test: FAST, SAT or NTS NAT-IE"
+],
+"",
+"FAST website",
+"https://nu.edu.pk/Admissions/EligibilityCriteria"
+],
+[
+"Computing and science",
+"FAST-NUCES",
+"BS Computer Science, AI, Data Science, Software Engineering, Cyber Security",
+[
+[
+"Test",
+50,
+"t"
+],
+[
+"HSSC",
+40,
+"h"
+],
+[
+"SSC",
+10,
+"s"
+]
+],
+[
+"At least 60% in SSC and 50% in HSSC, with Mathematics",
+"Pre-Medical needs additional Mathematics",
+"Test: FAST, SAT, NTS NAT-IE or NAT-ICS"
+],
+"",
+"FAST website",
+"https://nu.edu.pk/Admissions/EligibilityCriteria"
+],
+[
+"Computing and science",
+"Punjab University",
+"BS Computer Science",
+[
+[
+"Academic record",
+75,
+"x"
+],
+[
+"Entry test",
+25,
+"t"
+]
+],
+[
+"HSSC at least 50%",
+"Without Mathematics in Intermediate, deficiency courses in the first year",
+"PU admission test"
+],
+"Hafiz-e-Quran: 20 extra marks. Academic record: one fourth of the Matric marks plus the Intermediate marks.",
+"PU Admission Regulations 2026-27",
+"https://pu.edu.pk/downloads/Admission-Regulations-Book.pdf"
+],
+[
+"Computing and science",
+"COMSATS",
+"BS Computing and Engineering",
+[
+[
+"NTS test",
+50,
+"t"
+],
+[
+"HSSC",
+40,
+"h"
+],
+[
+"SSC",
+10,
+"s"
+]
+],
+[
+"Computing: HSSC at least 50%",
+"Engineering: HSSC at least 60% and test at least 33%"
+],
+"",
+"COMSATS Prospectus 2024-25",
+"https://ww2.comsats.edu.pk/ro/Prospectus/UG_Prospectus/UG-Prospectus-24-25.pdf"
+],
+[
+"Computing and science",
+"LUMS",
+"BS Computer Science, Electrical and Chemical Engineering",
+[],
+[
+"SAT, ACT or the LUMS test (LCAT)",
+"Academic record and the whole application are considered"
+],
+"LUMS does not give a fixed percentage formula.",
+"LUMS website",
+"https://admission.lums.edu.pk/undergraduate-programmes"
+]
+]
+}
