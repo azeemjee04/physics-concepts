@@ -33,7 +33,7 @@ cd sunset-red-sun && bash build.sh
 
 - `lectures/`: the Video Lectures part of the app (its own look), with a banner for every lecture that opens on YouTube.
 
-- `entry-test/`: the Entry Test part of the app (its own look). One sample question for now: answer, then Reason or a live board Explanation. The question bank is not kept in this public repository.
+- `entry-test/`: the Entry Test part of the app (its own look). A trial test of 20 MCQs on Force and Motion (answer, then Reason or a live board Explanation) and a contents list of 28 units with topics, sub-topics and curriculum marks. The question bank is not kept in this public repository.
 
 - `manifest.webmanifest`, `sw.js`, `offline.html`, `404.html`: make the website an app that installs on a phone and opens without internet.
 
