@@ -25,7 +25,7 @@ function d1(){const{z,x0,gy}=g1(),hot=(S.T-30)/40,g=X.createLinearGradient(0,0,0
  disc(ex,ey,9,'#fff','#14213d',3);disc(ex+3,ey,3.5,'#14213d');
  const w=insW(),h=insH(),v=once('v1',[S.T,S.eye,w],()=>view(w,h,-.42,.26,S.eye,G1,XT,TREE,TH,TW,x=>x>900?'#77767c':'#57565c'));inset(12,H-h-(nar()?44:36),w,h,'Eye ko kya nazar aata hai',(x,y)=>X.drawImage(v,x,y));
  txt('Tree',tx,gy-TH*z-16,15,'#14213d');if(hot>.15)txt('Hot air: refractive index kam',W*.5,gy-(nar()?14:12),14,'#fff','center',1);txt('Cool air: refractive index zyada',W-14,nar()?92:82,14,'#fff','right',1);txt(`Road: ${S.T} °C`,W-14,gy+(nar()?56:52),16,'#ffd9b8','right',1);
- if(!touched)txt('Height aur bending bohat barha kar dikhayi hai',W-14,H-18,12,'#e9eefc','right')}
+ if(!touched)txt('Height aur bending bohat barha kar dikhayi hai',W-14,H-(nar()?66:18),12,'#e9eefc','right')}
 const LN=()=>S.ly==2?[S.n1,S.n2]:[0,1,2,3,4,5].map(i=>lerp(S.n1,S.n2,i/5));
 function snell(){const n=LN(),a=[S.th];let tir=-1;for(let i=1;i<n.length;i++){const s=n[0]*Math.sin(S.th*RAD)/n[i];if(s>1){tir=i;break}a.push(Math.asin(Math.min(1,s))/RAD)}return{n,a,tir}}
 const crit=()=>S.n2<S.n1?Math.asin(S.n2/S.n1)/RAD:null;

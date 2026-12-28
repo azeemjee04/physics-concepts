@@ -1,2 +1,2 @@
-// "Kaise chalayein?" opens by itself on the first visit only, never inside a worksheet
-{const d=document.getElementById('help'),K='help-'+d.dataset.k;document.getElementById('hb').onclick=()=>d.showModal();d.onclick=e=>{if(e.target==d)d.close()};try{if(self==top&&!localStorage.getItem(K)){localStorage.setItem(K,'1');d.showModal()}}catch{}}
+// the description under the simulation follows the open screen
+{const h=document.getElementById('help'),T=document.getElementById('tabs'),f=()=>{const n=[...T.children].findIndex(b=>b.getAttribute('aria-pressed')=='true');h.querySelectorAll('article').forEach((a,i)=>a.hidden=i!=n)};new MutationObserver(f).observe(T,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});f();document.getElementById('hb').onclick=()=>{h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.focus({preventScroll:true})}}

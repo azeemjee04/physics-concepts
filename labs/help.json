@@ -1,17 +1,348 @@
 {
-"scattering":{"title":"Scattering Lab: sky blue aur Sun red kyun?","what":"Is Lab mein aap light ko aik particle par girate hain aur dekhte hain ke light kis taraf jati hai. Phir isi se samajhte hain ke sky blue, clouds white aur sunset par Sun red kyun nazar aata hai.",
- "how":["<b>Screen 1:</b> \"Light on karein\" dabayein. Light ka colour aur particle ka size badlein.","Yellow eye ko pakar kar particle ke gird ghumayein aur dekhein ke usay kaun si light milti hai.","<b>Screen 2:</b> electrons ka distance badlein aur neeche Total wave dekhein.","<b>Screen 3:</b> Sun ko upar neeche karein, air ko off karein, cloud ko thick karein.","Neeche likhe <b>Challenge</b> poore karein. Sahi hone par us ki wajah nazar aaye gi."],
- "learn":["Scattering kya hai aur particle ke size se kaise badalti hai.","Blue light air mein red se zyada kyun scatter hoti hai.","Bara particle light ko forward kyun bhejta hai.","Blue sky, white cloud, dark cloud aur red Sun ki wajah."]},
-"reflection":{"file":"Reflection_of_Light","name":"Reflection Lab","ws":"Reflection_of_Light","title":"Reflection Lab: mirror light ko kaise wapas bhejta hai?","desc":"Lamp, mirror aur eye aap ke control mein. Law of reflection, plane mirror ki image, rotating mirror, smooth aur rough surface. Free, no login.",
- "what":"Is Lab mein aap light ko mirror par girate hain, angle badalte hain, mirror ko ghumate hain aur dekhte hain ke image kahan banti hai.",
- "how":["<b>Screen 1:</b> \"Light on karein\" dabayein. Lamp ko pakar kar hilayein aur angles i aur r dekhein.","<b>Screen 2:</b> insan aur eye ko pakar kar hilayein. Mirror ki height aur card ka letter bhi badal kar dekhein.","<b>Screen 3:</b> mirror ka yellow kinara pakar kar ghumayein.","<b>Screen 4:</b> surface ko smooth se rough karein aur eye ko mukhtalif jagah le jayein.","Neeche likhe <b>Challenge</b> poore karein. Sahi hone par us ki wajah nazar aaye gi."],
- "learn":["Angle of incidence hamesha angle of reflection ke barabar hota hai.","Plane mirror ki image virtual, seedhi, barabar size ki aur utni hi door hoti hai.","Mirror θ ghoome to reflected light 2θ ghoomti hai.","Wall har taraf se nazar aati hai, lekin us mein chehra kyun nahin dikhta."]},
-"mirage":{"file":"Mirage","name":"Mirage Lab","ws":"Mirage","title":"Mirage Lab: garam road par pani kyun nazar aata hai?","desc":"Road ko garam karein, sea ko thanda karein aur light ko murta dekhein. Refraction, critical angle, total internal reflection. Free, no login.",
- "what":"Garmi mein door road par pani nazar aata hai, lekin wahan pani nahin hota. Is Lab mein aap road ko khud garam karte hain aur dekhte hain ke light air mein kaise murti hai.",
- "how":["<b>Screen 1:</b> road ka temperature barhayein. Upar wala box dikhata hai ke eye ko kya nazar aa raha hai.","\"Tree\" ya \"Sky\" chunein aur dekhein ke us ki light kis raste se eye tak aati hai.","<b>Screen 2:</b> light ka angle aur n₁, n₂ badlein. Dekhein ke light kab wapas mur jati hai.","<b>Screen 3:</b> sea ke paas ki air ko thanda karein aur chhupe hue ship ko dhoondein.","Neeche likhe <b>Challenge</b> poore karein. Sahi hone par us ki wajah nazar aaye gi."],
- "learn":["Hot air ka refractive index cool air se kam hota hai.","Light denser se rarer medium mein jaye to normal se door murti hai.","Critical angle aur total internal reflection kya hain.","Road par \"pani\" aur hawa mein tairta ship kyun nazar aate hain."]},
-"colours":{"file":"Why_Objects_Have_Colour","name":"Colour Lab","ws":"Object_Colours","title":"Colour Lab: apple red kyun nazar aata hai?","desc":"Lamp ka colour aur object khud chunein. Dekhein kaun sa colour reflect hota hai aur kaun sa absorb. Free, no login.",
- "what":"Is Lab mein aap mukhtalif colours ki light mukhtalif objects par girate hain aur dekhte hain ke eye tak kaun si light pohanchti hai.",
- "how":["<b>Screen 1:</b> \"Light on karein\" dabayein. Phir object aur light ka colour badlein.","Upar wala box dikhata hai ke eye ko object kis colour ka nazar aata hai.","<b>Screen 2:</b> red, green aur blue light ko mila kar naye colours banayein.","<b>Screen 3:</b> do cloths ko dhoop mein rakhein aur un ka temperature dekhein.","Neeche likhe <b>Challenge</b> poore karein. Sahi hone par us ki wajah nazar aaye gi."],
- "learn":["Object us colour ka nazar aata hai jo wo reflect karta hai.","White object sab colours reflect karta hai, black taqreeban sab absorb karta hai.","Blue book red light mein black kyun nazar aati hai.","Dhoop mein black cloth zyada garam kyun hota hai."]}
+ "scattering": {
+  "title": "Scattering Lab: sky blue aur Sun red kyun?",
+  "what": "Is Lab mein aap light ko aik particle par girate hain aur dekhte hain ke light kis taraf jati hai. Phir isi se samajhte hain ke sky blue, clouds white aur sunset par Sun red kyun nazar aata hai.",
+  "learn": [
+   "Scattering kya hai aur particle ke size se kaise badalti hai.",
+   "Blue light air mein red se zyada kyun scatter hoti hai.",
+   "Bara particle light ko forward kyun bhejta hai.",
+   "Blue sky, white cloud, dark cloud aur red Sun ki wajah."
+  ],
+  "screens": [
+   {
+    "name": "Light aur particle",
+    "do": [
+     [
+      "Light on karein",
+      "lamp on ya off hota hai. Lamp par click karne se bhi hota hai."
+     ],
+     [
+      "White, Red, Green, Blue",
+      "light ka colour chunein. Wavelength slider se koi bhi colour bana sakte hain."
+     ],
+     [
+      "Particle aur Size d",
+      "air molecule, smoke ya water drop chunein, ya slider se size khud badlein."
+     ],
+     [
+      "Yellow eye",
+      "pakar kar particle ke gird ghumayein. Upar box dikhata hai ke eye ko kitni aur kis colour ki light mili."
+     ],
+     [
+      "Graph",
+      "kaun sa colour kitna scatter ho raha hai."
+     ]
+    ],
+    "see": "Chhote particle par blue light sab se zyada scatter hoti hai. Bare particle par saare colours taqreeban barabar scatter hote hain aur zyada light forward jati hai."
+   },
+   {
+    "name": "Waves ka phase",
+    "do": [
+     [
+      "1 electron, 2 electrons, Poora particle",
+      "kitne electrons light ko scatter karein."
+     ],
+     [
+      "Distance ya Size slider",
+      "electrons ko qareeb ya door karein, ya particle ka size badlein."
+     ],
+     [
+      "Forward, Side, Backward",
+      "eye ko us direction mein le jayein, ya eye ko khud pakar kar ghumayein."
+     ],
+     [
+      "Neeche wali waves",
+      "upar har electron ki wave, neeche un sab ka Total."
+     ]
+    ],
+    "see": "Crest par crest aaye to waves add hoti hain. Crest par trough aaye to cancel hoti hain. Forward mein waves hamesha in phase hoti hain."
+   },
+   {
+    "name": "Sky, Sun aur clouds",
+    "do": [
+     [
+      "Sun ki height",
+      "Sun ko upar ya neeche karein. Sun ko pakar kar bhi hila sakte hain."
+     ],
+     [
+      "Blue, Green, Red",
+      "sunlight mein se koi colour off kar ke dekhein."
+     ],
+     [
+      "Air: on",
+      "air ko khatam karein aur sky ka colour dekhein."
+     ],
+     [
+      "Cloud ki thickness",
+      "cloud ko thin se thick karein."
+     ],
+     [
+      "Bars",
+      "Sun ki seedhi light mein se har colour kitna bacha."
+     ]
+    ],
+    "see": "Sunset par light air mein bohat lamba rasta tay karti hai. Blue raste mein scatter ho jati hai, is liye Sun red nazar aata hai."
+   }
+  ]
+ },
+ "reflection": {
+  "file": "Reflection_of_Light",
+  "name": "Reflection Lab",
+  "ws": "Reflection_of_Light",
+  "title": "Reflection Lab: mirror light ko kaise wapas bhejta hai?",
+  "desc": "Lamp, mirror aur eye aap ke control mein. Law of reflection, plane mirror ki image, rotating mirror, smooth aur rough surface. Free, no login.",
+  "what": "Is Lab mein aap light ko mirror par girate hain, angle badalte hain, mirror ko ghumate hain aur dekhte hain ke image kahan banti hai.",
+  "learn": [
+   "Angle of incidence hamesha angle of reflection ke barabar hota hai.",
+   "Plane mirror ki image virtual, seedhi, barabar size ki aur utni hi door hoti hai.",
+   "Mirror θ ghoome to reflected light 2θ ghoomti hai.",
+   "Wall har taraf se nazar aati hai, lekin us mein chehra kyun nahin dikhta."
+  ],
+  "screens": [
+   {
+    "name": "Law of reflection",
+    "do": [
+     [
+      "Light on karein",
+      "lamp on ya off hota hai. Lamp par click karne se bhi hota hai."
+     ],
+     [
+      "Angle of incidence i",
+      "slider hilayein, ya lamp ko pakar kar ghumayein."
+     ],
+     [
+      "Yellow wave aur i",
+      "light jo mirror par aa rahi hai aur us ka angle."
+     ],
+     [
+      "Green wave aur r",
+      "light jo mirror se wapas ja rahi hai aur us ka angle."
+     ],
+     [
+      "Protractor aur Normal",
+      "angle naapne ke liye. Angle hamesha normal se naapte hain, mirror se nahin."
+     ]
+    ],
+    "see": "Aap angle jitna bhi rakhein, r hamesha i ke barabar rehta hai."
+   },
+   {
+    "name": "Plane mirror ki image",
+    "do": [
+     [
+      "Mirror se distance",
+      "insan ko mirror ke qareeb ya door karein. Usay pakar kar bhi hila sakte hain."
+     ],
+     [
+      "Mirror ki taraf chalein",
+      "insan 1 m/s se chalta hai. Dekhein image kya karti hai."
+     ],
+     [
+      "Mirror ki height",
+      "mirror ko chhota ya bara karein."
+     ],
+     [
+      "Yellow eye",
+      "pakar kar kisi bhi jagah le jayein."
+     ],
+     [
+      "Card par kya likha ho?",
+      "letter chunein aur dekhein ke mirror mein kaisa nazar aata hai."
+     ]
+    ],
+    "see": "Image mirror ke utna hi peeche hai jitna insan aage hai. Dashed lines asli light nahin, eye ko sirf lagta hai ke light wahan se aa rahi hai."
+   },
+   {
+    "name": "Mirror ko ghumayein",
+    "do": [
+     [
+      "Mirror ka rotation θ",
+      "slider hilayein, ya mirror ka yellow kinara pakar kar ghumayein."
+     ],
+     [
+      "Green dashed line",
+      "mirror ghoomne se pehle reflected light kahan thi."
+     ],
+     [
+      "Orange angles",
+      "mirror kitna ghooma aur light kitni ghoomi."
+     ]
+    ],
+    "see": "Mirror 10° ghoome to reflected light 20° ghoomti hai, yani dugna."
+   },
+   {
+    "name": "Smooth aur rough",
+    "do": [
+     [
+      "Mirror, Paper, Wall",
+      "surface chunein. Roughness slider se khud bhi badal sakte hain."
+     ],
+     [
+      "Eye ki jagah",
+      "eye ko pakar kar gol line par ghumayein."
+     ],
+     [
+      "Har hisse ka normal",
+      "on karein aur dekhein ke har chhote hisse ka normal kis taraf hai."
+     ]
+    ],
+    "see": "Mirror ki light sirf aik jagah se nazar aati hai. Rough surface ki light har jagah se thori thori nazar aati hai."
+   }
+  ]
+ },
+ "mirage": {
+  "file": "Mirage",
+  "name": "Mirage Lab",
+  "ws": "Mirage",
+  "title": "Mirage Lab: garam road par pani kyun nazar aata hai?",
+  "desc": "Road ko garam karein, sea ko thanda karein aur light ko murta dekhein. Refraction, critical angle, total internal reflection. Free, no login.",
+  "what": "Garmi mein door road par pani nazar aata hai, lekin wahan pani nahin hota. Is Lab mein aap road ko khud garam karte hain aur dekhte hain ke light air mein kaise murti hai.",
+  "learn": [
+   "Hot air ka refractive index cool air se kam hota hai.",
+   "Light denser se rarer medium mein jaye to normal se door murti hai.",
+   "Critical angle aur total internal reflection kya hain.",
+   "Road par \"pani\" aur hawa mein tairta ship kyun nazar aate hain."
+  ],
+  "screens": [
+   {
+    "name": "Garam road",
+    "do": [
+     [
+      "Road ka temperature",
+      "slider se road ko garam karein."
+     ],
+     [
+      "Tree ya Sky",
+      "chunein ke kis ki light ka rasta dekhna hai."
+     ],
+     [
+      "Tree ka point",
+      "tree ke kis hisse ki light dekhni hai. Tree par white point ko pakar kar bhi hila sakte hain."
+     ],
+     [
+      "Eye ki height",
+      "eye ko upar ya neeche karein."
+     ],
+     [
+      "Eye ko kya nazar aata hai",
+      "ye box dikhata hai ke us insan ko kya nazar aa raha hai."
+     ]
+    ],
+    "see": "Yellow light tree se seedhi aati hai. Orange light hot air mein upar mur kar aati hai. Eye usay seedhi line mein samajhti hai, is liye ulta tree road ke neeche nazar aata hai."
+   },
+   {
+    "name": "Air ki layers",
+    "do": [
+     [
+      "Angle of incidence",
+      "light ko zyada tircha karein."
+     ],
+     [
+      "6 layers ya 2 layers",
+      "6 layers garam road ki air jaisi hain. 2 layers se critical angle samajhna asan hai."
+     ],
+     [
+      "n₁ aur n₂",
+      "upar aur neeche ka refractive index badlein."
+     ],
+     [
+      "θ",
+      "har layer mein light ka angle normal ke saath."
+     ]
+    ],
+    "see": "Har layer mein θ barhta jata hai. Critical angle se zyada ho to light aage nahin jati, poori wapas mur jati hai: total internal reflection."
+   },
+   {
+    "name": "Thanda sea",
+    "do": [
+     [
+      "Sea ke paas air ka temperature",
+      "air ko thanda karein. Upar ki air 20 °C hi rehti hai."
+     ],
+     [
+      "Ship ki distance",
+      "ship ko qareeb ya door karein. Ship ko pakar kar bhi hila sakte hain."
+     ],
+     [
+      "Eye ko kya nazar aata hai",
+      "ye box dikhata hai ke us insan ko ship nazar aa raha hai ya nahin."
+     ]
+    ],
+    "see": "Ship Earth ke curve ke peeche chhupa hota hai. Cold air mein light neeche ki taraf mur kar eye tak aati hai, is liye ship hawa mein ulta nazar aata hai."
+   }
+  ]
+ },
+ "colours": {
+  "file": "Why_Objects_Have_Colour",
+  "name": "Colour Lab",
+  "ws": "Object_Colours",
+  "title": "Colour Lab: apple red kyun nazar aata hai?",
+  "desc": "Lamp ka colour aur object khud chunein. Dekhein kaun sa colour reflect hota hai aur kaun sa absorb. Free, no login.",
+  "what": "Is Lab mein aap mukhtalif colours ki light mukhtalif objects par girate hain aur dekhte hain ke eye tak kaun si light pohanchti hai.",
+  "learn": [
+   "Object us colour ka nazar aata hai jo wo reflect karta hai.",
+   "White object sab colours reflect karta hai, black taqreeban sab absorb karta hai.",
+   "Blue book red light mein black kyun nazar aati hai.",
+   "Dhoop mein black cloth zyada garam kyun hota hai."
+  ],
+  "screens": [
+   {
+    "name": "Object aur light",
+    "do": [
+     [
+      "Light on karein",
+      "lamp on ya off hota hai. Lamp par click karne se bhi hota hai."
+     ],
+     [
+      "White aur baqi colours",
+      "lamp ki light mein kaun se colours hon. Aik ya zyada chun sakte hain."
+     ],
+     [
+      "Object",
+      "apple, banana, leaf, book, paper ya cloth chunein."
+     ],
+     [
+      "Upar wala box",
+      "eye ko object kis colour ka nazar aata hai."
+     ],
+     [
+      "Har colour ka kya hua?",
+      "kaun sa colour reflect hua aur kaun sa absorb."
+     ]
+    ],
+    "see": "Lamp se jo colours aate hain, object un mein se kuch reflect karta hai aur baqi absorb karta hai. Eye ko sirf reflect hone wale colours milte hain."
+   },
+   {
+    "name": "Lights ko milayein",
+    "do": [
+     [
+      "Red, Green, Blue light",
+      "har lamp ki light kam ya zyada karein."
+     ],
+     [
+      "Beech ka colour",
+      "jahan teeno lights milti hain wahan kaun sa colour banta hai."
+     ]
+    ],
+    "see": "Red aur green light mil kar yellow banati hain. Teeno barabar milein to white. Mobile ki screen bhi aise hi colours banati hai."
+   },
+   {
+    "name": "Dhoop mein cloth",
+    "do": [
+     [
+      "Dhoop on karein",
+      "Sun ki light cloths par girna shuru hoti hai."
+     ],
+     [
+      "Cloth A aur Cloth B",
+      "dono cloths ke colours chunein."
+     ],
+     [
+      "Thermometer",
+      "har cloth ka temperature. Kuch seconds intezar karein."
+     ]
+    ],
+    "see": "Jo cloth zyada light absorb karta hai, wo zyada garam hota hai. Black sab se zyada, white sab se kam."
+   }
+  ]
+ }
 }
