@@ -38,3 +38,9 @@ cd sunset-red-sun && bash build.sh
 - `labs/`: source of the Reflection, Mirage and Colour Labs. `core.js` is shared, `help.json` holds the "How to use" description of every Lab (buttons and labels are in English, descriptions in Roman Urdu with English terms). `python3 build.py` writes them to `offline-simulations/` on the addresses that were already shared.
 
 - `index.html` + `site/`: the home page and its pictures and fonts.
+
+- `entry-test/`: the Entry Test part of the app (its own look). One sample question for now: answer, then Reason or a live board Explanation. The question bank is not kept in this public repository.
+
+- `manifest.webmanifest`, `sw.js`, `offline.html`, `404.html`: make the website an app that installs on a phone and opens without internet.
+
+- `tools/publish.py`: **run it after any change of a published page.** It writes the security policy (only the page's own scripts may run) into every page and the file list into `sw.js`. `python3 tools/publish.py --check` tells whether everything is up to date.

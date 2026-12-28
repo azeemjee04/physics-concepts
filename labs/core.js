@@ -31,7 +31,8 @@ const TB=()=>LAB.tabs[S.tab];
 function sync(){upd.forEach(f=>f());document.querySelectorAll('.p').forEach(p=>p.hidden=p.dataset.p!=S.tab);[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==S.tab));$('tb').className=TB().up?'up':'';check();chd();draw()}
 function chd(){const n=S.tab,i=ci[n],C=TB().ch,c=C[i],d=done[n][i],last=n==LAB.tabs.length-1&&i==C.length-1;$('ct').innerHTML=`<b>Challenge ${i+1}:</b> ${c[0]}`+(d?`<br><span class="ok">Shabash! ${c[2]}</span>`:'');$('dots').innerHTML=C.map((_,j)=>`<button data-j="${j}" aria-label="Challenge ${j+1}" class="${done[n][j]?'d':''} ${j==i?'c':''}">${done[n][j]?'✓':j+1}</button>`).join('');$('nx').textContent=i==C.length-1&&!last?'Next screen':'Next';$('nx').disabled=last}
 function check(){const n=S.tab,i=ci[n];if(touched&&!done[n][i]&&TB().ch[i][1]()){done[n][i]=1;try{localStorage.setItem(LAB.key,JSON.stringify(done))}catch{}chd()}}
-function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width<620?600:Math.max(900,Math.min(1100,r.width));k=r.width/W;H=r.height/k;cv.width=r.width*d;cv.height=r.height*d;X.setTransform(d*k,0,0,d*k,0,0);sync()}
+let sharp=Math.min(2,devicePixelRatio||1),tq=0,nq=0;const pace=d=>{if(d>.2||document.hidden){tq=nq=0;return}tq+=d;if(++nq<40)return;if(tq/nq>.026&&sharp>1.2){sharp=Math.max(1.2,sharp-.4);size()}tq=nq=0};
+function size(){const r=cv.getBoundingClientRect(),d=sharp;if(!r.width)return;W=r.width<620?600:Math.max(900,Math.min(1100,r.width));k=r.width/W;H=r.height/k;cv.width=r.width*d;cv.height=r.height*d;X.setTransform(d*k,0,0,d*k,0,0);sync()}
 function draw(){X.save();TB().draw();X.restore()}
 function reset(n){S={...LAB.D0,tab:n};tOn=-1e9;touched=false}
 function hs(){const[n,...q]=location.hash.slice(1).split('&');if(!(n>=1&&n<=LAB.tabs.length&&n%1==0))return;reset(n-1);for(const x of q){const[a,v]=x.split('=');if(a!='tab'&&typeof LAB.D0[a]=='number'&&v!==''&&Number.isFinite(+v))S[a]=LAB.lim&&LAB.lim[a]?cl(+v,...LAB.lim[a]):+v}sync()}
@@ -43,5 +44,5 @@ function start(){done=LAB.tabs.map(()=>[]);ci=LAB.tabs.map(()=>0);try{const s=JS
  cv.onpointerdown=e=>{const p=pos(e);g=TB().hit&&TB().hit(...p);if(g){p0=p;cv.setPointerCapture(e.pointerId)}};
  cv.onpointermove=e=>{const p=pos(e);if(g){if(g.move&&(p0==null||Math.hypot(p[0]-p0[0],p[1]-p0[1])>5)){p0=null;g.move(...p);fire()}}else{const h=TB().hit&&TB().hit(...p);cv.style.cursor=h?(h.move?'grab':'pointer'):'default'}};
  cv.onpointerup=()=>{if(g&&g.click&&p0){g.click();fire()}g=null};cv.onpointercancel=()=>g=null;cv.addEventListener('touchstart',e=>{if(g)e.preventDefault()},{passive:false});
- reset(0);hs();addEventListener('hashchange',hs);let last=0;(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(run){const d=dt*(slow?.3:1);t+=d;if(TB().tick&&TB().tick(d))sync();else draw()}requestAnimationFrame(loop)})(0);
+ reset(0);hs();addEventListener('hashchange',hs);let last=0;(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);if(run&&last)pace((n-last)/1000);last=n;if(run){const d=dt*(slow?.3:1);t+=d;if(TB().tick&&TB().tick(d))sync();else draw()}})(0);
  new ResizeObserver(size).observe($('stage'));if(document.fonts)document.fonts.ready.then(size);size()}

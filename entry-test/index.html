@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rRA33F77V3QciGKx9UXFP9lujjpWp+KMcnPXZqxn5Ak='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; frame-src 'self' https://azeemjee04.github.io; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entry Test Physics | Azeem</title>
+<meta name="description" content="Physics MCQs for MDCAT and ECAT with a short reason and a live explanation, written on the board as it is spoken.">
+<meta name="theme-color" content="#0a4f50"><link rel="icon" href="../site/icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../site/icon-apple.png">
+<style>
+@font-face{font-family:L;src:url(../site/lexend-latin-400-normal.woff2);font-weight:400;font-display:swap}@font-face{font-family:L;src:url(../site/lexend-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:K;src:url(../site/kalam-latin-400-normal.woff2);font-weight:400;font-display:swap}@font-face{font-family:K;src:url(../site/kalam-latin-700-normal.woff2);font-weight:700;font-display:swap}
+:root{--ink:#122424;--mut:#4d6463;--teal:#0f6e6e;--deep:#0a4f50;--soft:#e4f1ef;--line:#b9d3d0;--red:#b23a36;--redbg:#fbe7e5}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 L,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}.w{max-width:980px;margin:auto;padding-inline:18px}:focus-visible{outline:3px solid #e2725b;outline-offset:2px}
+header{background:var(--deep);color:#fff}header .w{display:flex;align-items:center;gap:16px;min-height:62px}header b{font-size:19px;margin-right:auto}header img{border-radius:50%}header span{color:#cfe6e3}header b{margin-right:0!important}.parts{background:#063637}.parts .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0 0}.parts a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 10px;border-radius:14px 14px 0 0;text-decoration:none;font-weight:700;font-size:18px;line-height:1.2;color:#fff;background:#ffffff1f}.parts a:hover{background:#ffffff33}.parts small{display:block;font-weight:400;font-size:14px;margin-top:2px}.parts svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:620px){.parts a{font-size:15px;gap:8px}.parts small{display:none}.parts a{min-height:52px}.parts svg{width:22px;height:22px}}.parts [aria-current]{background:var(--teal)}.parts .in{padding:8px 18px 0}.units{columns:2;gap:36px;padding:0;margin:12px 0 0;list-style:none}.units li{break-inside:avoid;display:flex;gap:12px;border-bottom:1px solid var(--line);padding:11px 0}.units span{flex:none;width:28px;color:var(--teal);font-weight:700}main h2.u{font-size:26px;margin-top:44px}@media(max-width:620px){.units{columns:1}}
+.hero{background:var(--teal);color:#fff;padding:30px 0}.hero h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15}.hero p{margin-top:10px;color:#dcefed;max-width:44em}
+main{padding-block:28px 64px}.meta{color:var(--mut);font-size:15px}.q{font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:8px 0 18px}
+.ops{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}button{font:inherit;color:inherit;cursor:pointer;min-height:46px;border-radius:9px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;padding:10px 15px;min-height:56px}.op b{color:var(--teal)}.op em{margin-left:auto;font-style:normal;font-size:14px;font-weight:700}.op:not(:disabled):hover{background:var(--soft)}.op:disabled{cursor:default}.op.r{background:var(--soft);border-color:var(--teal)}.op.r em{color:var(--teal)}.op.x{background:var(--redbg);border-color:var(--red)}.op.x em{color:var(--red)}
+.res{margin-top:20px}.res h2{font-size:24px}.res.no h2{color:var(--red)}.res.ok h2{color:var(--teal)}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{border:2px solid var(--teal);background:var(--teal);color:#fff;padding:9px 20px;font-weight:700}.btn.o{background:none;color:var(--teal);border-color:var(--line)}.btn.o:hover:not(:disabled){border-color:var(--teal)}.btn[aria-pressed=true],.btn[aria-expanded=true]{background:var(--soft);border-color:var(--teal);color:var(--teal)}.btn:disabled{opacity:.4;cursor:default}
+.box{margin-top:18px;background:var(--soft);border-radius:10px;padding:18px 20px}.box h3{font-size:18px;margin-bottom:4px}.box p+h3{margin-top:14px}
+#live{margin-top:20px;scroll-margin-top:8px}.board{position:relative;background:#103a34;color:#f3f1e4;border-radius:10px;border:10px solid #7a5232;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 18px;padding:12px;overflow:hidden}.board svg{width:100%;height:auto;display:block}.board path{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke:#f3f1e4}.board text{font:700 21px K,cursive;fill:#f3f1e4}
+.board path.y{stroke:#ffd96b}.board text.y,.notes .y{fill:#ffd96b;color:#ffd96b}.board path.b{stroke:#8fd0ff}.board text.b{fill:#8fd0ff}.board path.r{stroke:#ff9d8f}.board text.r{fill:#ff9d8f}.board path.g{stroke:#a6eba0}.board text.g{fill:#a6eba0}
+.notes{font:400 clamp(20px,2.6vw,25px)/1.45 K,cursive;padding:8px 0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}.notes .box{margin:0;background:none;border:3px solid #a6eba0;color:#a6eba0;border-radius:8px;padding:0 12px;font-weight:700}.notes .no{color:#ff9d8f;text-decoration:line-through;margin-top:8px}
+.pen{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff38;opacity:0;pointer-events:none}
+.say{margin:12px 0 0;font-size:18px;min-height:3.1em}.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ctl .btn{padding-inline:15px}.spd{display:inline-flex;align-items:center;gap:4px}.spd span{margin:0 4px}.spd button{border:2px solid var(--line);background:none;padding:6px 9px;font-weight:700;color:var(--teal)}.spd button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dots{display:flex;gap:4px;margin-top:10px}.dots button{flex:1;min-height:34px;border:0;background:none;padding:0}.dots button::before{content:"";display:block;height:8px;border-radius:4px;background:var(--line)}.dots .dn::before{background:var(--teal)}.dots .c::before{background:#e2725b}.lnote,.next{color:var(--mut);font-size:15px;margin-top:8px}.next{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px}
+@media(max-width:620px){.board{grid-template-columns:minmax(0,1fr);border-width:7px;padding:8px 10px}.notes{min-height:300px;font-size:21px}.op{padding-inline:12px}.op em{font-size:13px}.ctl .btn{padding-inline:12px;font-size:16px}}
+</style></head><body>
+<header id="top"><div class="w"><img src="../site/azeem-small.jpg" alt="" width="42" height="42"><b>Entry Test Physics</b><span>by Azeem</span></div></header>
+<nav class="parts" aria-label="Two parts of the app"><div class="in w"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q2.5-7 5 0t5 0 5 0 5 0"/></svg><span>Physics Concepts<small>Simulations and lectures</small></span></a><a href="#top" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12.5l1.5 1.5L8 11.5M4 19l1.5 1.5L8 18M12 6h8M12 13h8M12 19.5h8"/></svg><span>Entry Test<small>MDCAT and ECAT</small></span></a></div></nav>
+<div class="hero"><div class="w"><h1>MCQs for MDCAT and ECAT, explained on the board</h1><p>Answer first. Then choose: a short reason, or a full explanation that is drawn and written while it is spoken.</p></div></div>
+<main class="w"><p class="meta">Sample question. Force and Motion, brain teaser</p><p class="q">A boat that moves at 5 m s⁻¹ in still water crosses a river 400 m wide flowing at 3 m s⁻¹, along the shortest path. The time taken is</p>
+<div class="ops" id="ops"></div>
+<section class="res" id="res" tabindex="-1" hidden><h2 id="v" role="status"></h2><div class="row"><button class="btn o" id="bR" aria-expanded="false">Reason</button><button class="btn" id="bE">Explanation</button><button class="btn o" id="again">Try again</button></div><div class="box" id="why" hidden></div></section>
+<section id="live" aria-label="Live explanation" hidden></section>
+<h2 class="u">Units being prepared</h2><p class="next" style="margin-top:6px;border:0;padding:0">MCQs, explanations, timed tests and lectures will open here unit by unit.</p><ol class="units"><li><span>1</span>Physical Quantities and Measurement</li><li><span>2</span>Vectors and Equilibrium</li><li><span>3</span>Force and Motion</li><li><span>4</span>Work, Energy and Power</li><li><span>5</span>Rotational and Circular Motion</li><li><span>6</span>Fluid Dynamics</li><li><span>7</span>Oscillations</li><li><span>8</span>Waves</li><li><span>9</span>Light (Physical Optics)</li><li><span>10</span>Optical Instruments</li><li><span>11</span>Heat and Thermodynamics</li><li><span>12</span>Electrostatics</li><li><span>13</span>Current Electricity</li><li><span>14</span>Electromagnetism</li><li><span>15</span>Electromagnetic Induction</li><li><span>16</span>Alternating Current</li><li><span>17</span>Physics of Solids</li><li><span>18</span>Electronics</li><li><span>19</span>Dawn of Modern Physics</li><li><span>20</span>Atomic Spectra</li><li><span>21</span>Nuclear Physics</li></ol></main>
+<script>
+{// Live board explanations. Each beat has words to say and things to draw; "at" is the word in the
+// speech on which that drawing starts, so the board follows the voice.
+const LIVE_323={q:323,beats:[
+{say:'Look at this river. It is four hundred metres wide, and the water flows to the right at three metres per second.',do:[
+ {at:'river',d:'M10 50H390'},{at:'river',d:'M10 290H390'},{at:'four hundred',d:'M372 56V284M366 66L372 56L378 66M366 274L372 284L378 274',c:'wh'},{at:'four hundred',x:364,y:176,s:'400 m',a:'end'},
+ {at:'flows',d:'M28 92H84M74 86L84 92L74 98',c:'b'},{at:'right',d:'M28 250H84M74 244L84 250L74 256',c:'b'},{at:'three',x:28,y:80,s:'3 m/s',c:'b'}]},
+{say:'Here is our boat. In still water it can do five metres per second.',do:[
+ {at:'boat',d:'M186 296H214L208 308H192Z',c:'y'},{at:'five',n:'Boat: 5 m/s in still water'}]},
+{say:'First, try the obvious thing. Point the boat straight across. What happens? The water pushes it sideways, and it lands over here. That path is slanting, so it is longer.',do:[
+ {at:'straight across',d:'M200 288V200M194 211L200 200L206 211',c:'y',id:'w1'},{at:'pushes',d:'M200 288L344 52',c:'r',id:'w2',dash:1},{at:'lands',d:'M336 42L352 58M352 42L336 58',c:'r',id:'w3'},{at:'longer',x:286,y:196,s:'longer',c:'r',id:'w4',a:'start'}]},
+{say:'The shortest path is this one, straight to the other side. So how do we stay on it?',do:[
+ {at:'shortest',off:['w1','w2','w3','w4']},{at:'this one',d:'M200 288V52',c:'g',dash:1},{at:'stay',n:'Shortest path = straight across'}]},
+{say:'We turn the boat a little upstream, to the left. Now a part of its five fights the current, and cancels that three.',do:[
+ {at:'upstream',d:'M200 288L92 146M94 160L92 146L105 152',c:'y'},{at:'five',x:128,y:234,s:'5',c:'y',a:'end'},{at:'current',d:'M92 146H198M187 140L198 146L187 152',c:'b'},{at:'three',x:142,y:136,s:'3',c:'b'}]},
+{say:'So what is left over? Only this side, pointing straight across. That is the real speed of the boat over the ground.',do:[
+ {at:'this side',d:'M200 288V148M193 160L200 148L207 160',c:'g'},{at:'real speed',x:212,y:224,s:'v = ?',c:'g',a:'start'}]},
+{say:'And look at the shape. It is a right triangle, and the five is its longest side. So we subtract the squares, we do not add them.',do:[
+ {at:'right triangle',d:'M188 146V158H200',c:'wh'},{at:'subtract',n:'v² = 5² − 3²'}]},
+{say:'Twenty five take away nine is sixteen. So the boat crosses at four metres per second.',do:[
+ {at:'Twenty five',n:'v² = 25 − 9 = 16'},{at:'four',n:'v = 4 m/s'}]},
+{say:'Now the time is easy. Four hundred metres, at four metres every second. That is one hundred seconds.',do:[
+ {at:'Four hundred',n:'t = 400 ÷ 4'},{at:'one hundred',n:'t = 100 s',c:'box'}]},
+{say:'Did you get eighty? Then you divided by five. That is the quickest crossing, but the boat drifts downstream. The question asks for the shortest path, not the shortest time.',do:[
+ {at:'eighty',n:'400 ÷ 5 = 80 s',c:'no'},{at:'shortest path',n:'Shortest path is not shortest time',c:'y'}]}]};
+
+function liveBoard(root,L,qHtml){
+const NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,syn=window.speechSynthesis;
+root.innerHTML=`<div class="board"><svg viewBox="0 0 400 330" role="img" aria-label="River with boat and velocity arrows, drawn step by step"></svg><div class="notes" aria-live="polite"></div><i class="pen"></i></div><p class="say" hidden></p><div class="ctl"><button class="btn" data-k="play">Play</button><button class="btn o" data-k="rep">Replay</button><button class="btn o" data-k="back" aria-label="Previous step">Back</button><button class="btn o" data-k="fwd" aria-label="Next step">Next</button><button class="btn o" data-k="snd" aria-pressed="true">Sound</button><button class="btn o" data-k="cap" aria-pressed="false">Show words</button><span class="spd" role="group" aria-label="Speed"><span>Speed</span>${[.5,.75,1,1.25].map(v=>`<button data-r="${v}" aria-pressed="${v===1}">${v}×</button>`).join('')}</span></div><div class="dots">${L.beats.map((b,i)=>`<button data-b="${i}" aria-label="Step ${i+1}"></button>`).join('')}</div><p class="lnote">This sample uses the voice of your own device. The teacher\'s recorded voice will take its place.</p>`;
+const $=s=>root.querySelector(s),svg=$('svg'),notes=$('.notes'),pen=$('.pen'),board=$('.board');
+let k=0,run=0,on=false,snd=!!syn,rate=1,anim=[];
+const ids={};
+L.beats.forEach(b=>b.do.forEach(o=>{let e;if(o.d){e=document.createElementNS(NS,'path');e.setAttribute('d',o.d);svg.append(e)}else if(o.s){e=document.createElementNS(NS,'text');e.setAttribute('x',o.x);e.setAttribute('y',o.y);e.setAttribute('text-anchor',o.a||'start');e.textContent=o.s;svg.append(e)}else if(o.n){e=document.createElement('div');e.textContent=o.n;notes.append(e)}
+if(e){e.setAttribute('class',(o.c||'wh')+(o.dash?' dash':''));o.e=e;if(o.id)ids[o.id]=o;if(o.d)o.len=e.getTotalLength()}
+const p=b.say.toLowerCase().indexOf((o.at||'').toLowerCase());if(p<0)console.error('cue not found',o.at);o.p=p}));
+const put=(o,f)=>{if(o.off){o.off.forEach(i=>ids[i].e.style.opacity=f>0?0:1);return}
+const e=o.e;e.style.visibility=f>0?'visible':'hidden';if(o.d){if(o.dash){e.style.strokeDasharray=f<1?`${dashes(o.len*f)} 0 ${o.len}`:'8 7'}else{e.style.strokeDasharray=o.len;e.style.strokeDashoffset=o.len*(1-f)}}else e.style.clipPath=f<1?`inset(-20% ${100-f*100}% -20% 0)`:'none'};
+const dashes=n=>{let s=[];for(let x=0;x<n;x+=15)s.push(Math.min(8,n-x),x+8<n?7:0);return s.length?s.join(' '):'0 7'};
+const movePen=(o,f)=>{const B=board.getBoundingClientRect();let x,y;if(o.d){const p=o.e.getPointAtLength(o.len*f),m=svg.getScreenCTM();x=p.x*m.a+m.e;y=p.y*m.d+m.f}else{const r=o.e.getBoundingClientRect();x=r.left+r.width*f;y=r.top+r.height*.6}pen.style.cssText=`opacity:1;transform:translate(${x-B.left}px,${y-B.top}px)`};
+const draw=o=>{if(o.done)return;o.done=true;if(o.off||calm){put(o,1);return}anim.push(o);if(anim.length===1)pump()};
+// one hand: drawings queued by the voice are done one after another
+const pump=()=>{const o=anim[0];if(!o){pen.style.opacity=0;return}const T=(o.d?Math.min(900,250+o.len*2.2):(o.s||o.n).length*48+120)/rate/(anim.length>1?1.6:1),t0=performance.now(),r=run;
+const f=t=>{if(r!==run)return;const p=Math.min(1,Math.max(0,(t-t0)/T));put(o,Math.max(.001,p));movePen(o,p);if(p<1)requestAnimationFrame(f);else{anim.shift();pump()}};requestAnimationFrame(f)};
+const state=n=>{anim=[];pen.style.opacity=0;Object.values(ids).forEach(o=>o.e.style.opacity=1);L.beats.forEach((b,i)=>b.do.forEach(o=>{o.done=i<n;if(!o.off)put(o,i<n?1:0)}));L.beats.forEach((b,i)=>i<n&&b.do.forEach(o=>o.off&&put(o,1)))};
+const ui=()=>{$('[data-k=play]').textContent=on?'Pause':k>=L.beats.length?'Play again':k?'Continue':'Play';root.querySelectorAll('.dots button').forEach((b,i)=>b.className=i<k?'dn':i===k?'c':'');$('.say').textContent=L.beats[Math.min(k,L.beats.length-1)].say;$('[data-k=back]').disabled=k<=0;$('[data-k=fwd]').disabled=k>=L.beats.length};
+const stop=()=>{run++;on=false;syn&&syn.cancel()};
+const beat=()=>{if(k>=L.beats.length){on=false;ui();return}const r=++run,b=L.beats[k];ui();state(k);let ended=false,fell=false,heard=false;
+const upto=c=>b.do.forEach(o=>{if(o.p<=c)draw(o)}),end=()=>{if(ended||r!==run)return;ended=true;upto(1e9);const w=()=>{if(r!==run)return;if(anim.length)return setTimeout(w,80);setTimeout(()=>{if(r===run){k++;beat()}},500/rate)};w()};
+const clock=(from,fin)=>{const t0=performance.now(),cps=14.5*rate,f=()=>{if(r!==run||ended||heard&&!fin)return;const c=from+(performance.now()-t0)/1000*cps;upto(c);if(fin&&c>=b.say.length+6)end();else setTimeout(f,60)};f()};
+if(!snd){clock(0,true);return}
+const u=new SpeechSynthesisUtterance(b.say);u.lang='en-GB';u.rate=.92*rate;const v=syn.getVoices(),pick=v.find(x=>/en[-_](PK|IN)/i.test(x.lang))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));if(pick){u.voice=pick;u.lang=pick.lang}
+let started=false;u.onstart=()=>{if(fell||r!==run)return;started=true;clock(0,false)};u.onboundary=e=>{if(r!==run||fell)return;if(e.charIndex>0)heard=true;upto(e.charIndex)};u.onend=()=>{if(started)end()};u.onerror=e=>{if(r===run&&!started&&!fell)mute()};
+const mute=()=>{fell=true;snd=false;syn.cancel();$('[data-k=snd]').setAttribute('aria-pressed',false);cap(true);clock(0,true)};
+root._u=u;syn.cancel();syn.speak(u);setTimeout(()=>{if(r===run&&!started&&!fell)mute()},2500)};
+const cap=v=>{$('.say').hidden=!v;$('[data-k=cap]').setAttribute('aria-pressed',v)};
+const go=(n,p)=>{stop();k=Math.max(0,Math.min(L.beats.length,n));state(k);on=p;p?beat():ui()};
+root.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.k;if(b.dataset.b!=null)return go(+b.dataset.b,true);if(b.dataset.r){rate=+b.dataset.r;root.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(on)go(k,true);return}if(a==='rep')return go(0,true);
+if(a==='play'){if(on){stop();ui()}else go(k>=L.beats.length?0:k,true)}else if(a==='back')go(k-1,on);else if(a==='fwd')go(k+1,on);
+else if(a==='cap')cap($('.say').hidden);else if(a==='snd'){snd=!snd&&!!syn;b.setAttribute('aria-pressed',snd);if(!snd)cap(true);if(on)go(k,true)}};
+if(syn)syn.getVoices();state(0);ui();return{stop:()=>{stop();ui()},play:()=>go(0,true)}}
+
+const $=i=>document.getElementById(i),O=['100 s','80 s','133 s','50 s'],A=0,W=['','80 s is 400 ÷ 5, the shortest time. In that case the boat drifts downstream, so the path is not the shortest.','133 s is 400 ÷ 3. The speed of the river does not carry the boat across.','50 s is 400 ÷ 8. The velocities 5 and 3 are not along the same line, so they cannot be added.'],R='On the shortest path the boat goes straight across, so it must point upstream. Its speed across the river is √(5² − 3²) = 4 m s⁻¹, and t = 400 ÷ 4 = 100 s.';
+let B=null;
+const draw=p=>{$('ops').innerHTML=O.map((o,i)=>`<button class="op ${p==null?'':i===A&&p===A?'r':i===p?'x':''}" data-i="${i}" ${p==null?'':'disabled'}><b>${'ABCD'[i]}</b><span>${o}</span>${i===p?`<em>${p===A?'Correct':'Not correct'}</em>`:''}</button>`).join('');
+$('res').hidden=p==null;$('why').hidden=true;$('bR').setAttribute('aria-expanded',false);if(B)B.stop();$('live').hidden=true;if(p==null)return;
+$('v').textContent=p===A?'Correct':'Not correct';$('res').className='res '+(p===A?'ok':'no');$('why').innerHTML=(p===A?'':`<h3>Why ${'ABCD'[p]} is wrong</h3><p>${W[p]}</p>`)+`<h3>Why ${'ABCD'[A]} is right</h3><p>${R}</p>`};
+$('ops').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){draw(+b.dataset.i);$('res').focus({preventScroll:true})}};
+$('again').onclick=()=>draw(null);$('bR').onclick=()=>{const h=$('why').hidden=!$('why').hidden;$('bR').setAttribute('aria-expanded',!h)};
+$('bE').onclick=()=>{$('live').hidden=false;B??=liveBoard($('live'),LIVE_323);$('live').scrollIntoView({behavior:'smooth',block:'start'});B.play()};
+addEventListener('pagehide',()=>B&&B.stop());document.addEventListener('visibilitychange',()=>document.hidden&&B&&B.stop());draw(null);
+if('serviceWorker'in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('../sw.js').catch(()=>{})}
+</script></body></html>

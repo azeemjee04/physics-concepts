@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sv7rINKNGxq88k4vKz+Jgp6DWXSdizCbdbDqxgSu1wU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; frame-src 'self' https://azeemjee04.github.io; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scattering of Light with Waves | Scattering Lab | Physics Concepts by Azeem</title>
 <meta name="description" content="Interactive scattering lab. Switch on the light, change its colour and wavelength, change the particle size, move the detector and see what happens.">
 <meta property="og:title" content="Scattering of Light with Waves | Scattering Lab"><meta property="og:description" content="Light, wavelength, particle size aur detector aap ke control mein. Free, no login.">
@@ -31,14 +31,14 @@ input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:#14213d;cur
 .k{display:flex;gap:9px;align-items:center;font-weight:400;font-size:16px;margin-top:6px;min-height:32px;cursor:pointer}.k input{width:21px;height:21px;accent-color:#14213d}
 .sm{font-size:14.5px;margin:8px 0 0;color:#3a4a6b}.sw button{border-width:3px}
 #rb button,#col button,#col2 button{flex:1;padding:8px 5px}#tb.up{top:12px;bottom:auto}
-@media(max-width:820px){html,body{height:auto}#app{display:block}#stage{height:min(104vw,58vh);flex:none;position:sticky;top:0;z-index:2}#left{display:contents}header{padding:8px 12px}header h1{font-size:18px}header a{margin:0!important}header a+a{display:none}nav button{padding:7px 9px;font-size:14px;min-height:38px}#panel{overflow:visible}#ch{padding:10px 12px}#tb{right:6px;bottom:6px}#tb button{min-height:36px;padding:5px 9px;font-size:13px}}
+@media(max-width:820px){html,body{height:auto}#app{display:block}#stage{height:min(104vw,58vh);flex:none;position:sticky;top:0;z-index:2}#left{display:contents}header{padding:8px 12px}header h1{font-size:18px}header a{margin:0!important}nav button{padding:7px 9px;font-size:14px;min-height:38px}#panel{overflow:visible}#ch{padding:10px 12px}#tb{right:6px;bottom:6px}#tb button{min-height:36px;padding:5px 9px;font-size:13px}}
 #hb{background:#fff;min-height:38px;padding:7px 12px}
 html,body{height:auto}body{display:block}
 #help{background:#fff;outline:0;border-top:4px solid #14213d;padding:18px 24px 40px;font-size:17px;line-height:1.5}#help article,#help section{max-width:1180px;margin:0 auto}#help section{border-top:1px solid #cfdaf0;margin-top:22px;padding-top:18px}
 #help h2{margin:0 0 10px;font-size:24px;line-height:1.2}#help h3{margin:0 0 4px;font-size:18px;color:#a84300}#help p{margin:0 0 14px}#help ul{margin:0 0 14px;padding-left:20px}#help li{margin:5px 0}.two{display:grid;grid-template-columns:3fr 2fr;gap:8px 44px}
 .big+.r,.r+.r{margin-top:8px}
 @media(min-width:821px){#app{height:calc(100vh - 124px);min-height:470px}}
-@media(max-width:820px){header h1{order:1;margin-right:auto}#hb{order:2;font-size:13px;min-height:34px;padding:5px 9px}header a{order:3}nav{order:4;width:100%}#help{padding:18px 16px 40px}.two{display:block}}
+@media(max-width:820px){header h1{order:1;margin-right:auto}#hb{order:2;font-size:13px;min-height:34px;padding:5px 9px}header a{order:3;padding:4px 0}nav{order:4;width:100%}#help{padding:18px 16px 40px}.two{display:block}}
 </style></head><body>
 <header><h1>Scattering Lab</h1><nav id="tabs"><button data-t="0">1. Light and particle</button><button data-t="1">2. Phase of waves</button><button data-t="2">3. Sky, Sun and clouds</button></nav><button id="hb">How to use</button><a href="https://azeemjee04.github.io/physics-concepts/worksheets/What_Is_Scattering_Worksheet.html">MCQ worksheet</a><a style="margin-left:0" href="https://azeemjee04.github.io/physics-concepts/">Physics Concepts by Azeem</a></header>
 <div id="app"><div id="left">
@@ -107,7 +107,7 @@ function eye(x,y,a,z=1){X.save();X.translate(x,y);X.rotate(a);X.scale(z,z);X.fil
 const PX=.075,V=70;let cx=0,cy=0,RD=0,ex=0,ey=0;
 const lights=()=>S.mono?[{w:S.mono,c:near(S.mono)}]:BGR;
 function fmt(d){return d<10?d.toFixed(1)+' nm':d<1000?Math.round(d)+' nm':(d/1000).toFixed(1)+' µm'}
-function s1(){bg();const nar=W<700;cx=W*(nar?.5:.5);cy=H*(nar?.46:.48);const LS=lights(),rr=cl(S.d*PX/2,13,nar?70:105),tx=nar?64:96,src=tx+52*(nar?.7:1);RD=Math.min(W-cx-44,cy-42,H-cy-(nar?70:64));const head=V*(t-tOn),tail=S.on?0:V*(t-tOff);
+function s1(){bg();const nar=W<700;cx=W*(nar?.5:.5);cy=H*(nar?.46:.48);const LS=lights(),rr=cl(S.d*PX/2,13,nar?70:105),tx=nar?64:96,src=tx+52*(nar?.7:1);RD=Math.max(60,Math.min(W-cx-44,cy-42,H-cy-(nar?70:64)));const head=V*(t-tOn),tail=S.on?0:V*(t-tOff);
  const toP=cx-src;
  // beam lanes
  const gap=nar?21:28,lamp=nar?.72:1;LS.forEach((L,i)=>{const oy=(i-(LS.length-1)/2)*gap,lam=L.w*PX,ph=-TAU*V*t/lam;
@@ -150,7 +150,7 @@ function sum2(th,w=S.wl2){const E=els(),K=TAU/w,a=th*Math.PI/180;let r=0,i=0;for
 function field(){const key=[S.ne,S.sp,S.wl2,W,H|0].join();if(key==FK)return;FK=key;const q=4;FW=Math.ceil(W/q);FH=Math.ceil(H/q);fld.width=FW;fld.height=FH;img=fx.createImageData(FW,FH);Fr=new Float32Array(FW*FH);Fi=new Float32Array(FW*FH);const E=els().map(e=>[e[0]*P2+c2x,e[1]*P2+c2y]),K=TAU/(S.wl2*P2);
  for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){let r=0,m=0;const x=i*q+q/2,y=j*q+q/2;for(const e of E){const dx=x-e[0],dy=y-e[1],R=Math.sqrt(dx*dx+dy*dy),p=K*(e[0]-c2x+R),a=1/Math.sqrt(R+14);r+=a*Math.cos(p);m+=a*Math.sin(p)}Fr[j*FW+i]=r/E.length;Fi[j*FW+i]=m/E.length}}
 const EC=['#ffd23f','#ff7ad9','#7dffea','#ffb27a','#c7a6ff'];
-function s2(){const nar=W<700;bg();const gh=nar?138:150;c2x=W*.5;c2y=(H-gh)*.5+(nar?8:4);R2=Math.min(W/2-46,(H-gh)/2-40);const lam=S.wl2*P2,om=TAU*V*.8/lam,wt=om*t,nc=near(S.wl2),col=nc[0]=='#'?[1,3,5].map(i=>parseInt(nc.slice(i,i+2),16)):wrgb(S.wl2);
+function s2(){const nar=W<700;bg();const gh=nar?138:150;c2x=W*.5;c2y=(H-gh)*.5+(nar?8:4);R2=Math.max(60,Math.min(W/2-46,(H-gh)/2-40));const lam=S.wl2*P2,om=TAU*V*.8/lam,wt=om*t,nc=near(S.wl2),col=nc[0]=='#'?[1,3,5].map(i=>parseInt(nc.slice(i,i+2),16)):wrgb(S.wl2);
  if($('vm').checked){field();const d=img.data,c=Math.cos(wt),s=Math.sin(wt);for(let n=0;n<FW*FH;n++){const v=(Fr[n]*c+Fi[n]*s)*9,a=Math.min(1,Math.abs(v));d[4*n]=v>0?col[0]:4;d[4*n+1]=v>0?col[1]:10;d[4*n+2]=v>0?col[2]:26;d[4*n+3]=a*(v>0?200:150)}fx.putImageData(img,0,0);X.imageSmoothingEnabled=true;X.drawImage(fld,0,0,W,H)}
  const E=els(),a=S.th2*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
  // incoming
@@ -244,10 +244,11 @@ cv.onpointerdown=e=>{const[x,y]=pos(e);touched=true;drag=null;const he=Math.hypo
 function move(x,y){if(drag=='e'){if(S.tab==0)S.th=ang(x,y,cx,cy);else S.th2=ang(x,y,c2x,c2y)}else if(drag=='s'){const nar=W<700,hz=H*.8;S.h=cl(Math.round(Math.asin(cl((hz-26-y)/(hz-(nar?150:110)),0,1))*180/Math.PI),1,90)}sync()}
 cv.onpointermove=e=>{const[x,y]=pos(e);if(drag)move(x,y);else cv.style.cursor=(S.tab<2&&Math.hypot(x-ex,y-ey)<48)||(S.tab==2&&y<H*.8)?'grab':S.tab==0&&x<160&&Math.abs(y-cy)<60?'pointer':'default'};cv.onpointerup=cv.onpointercancel=()=>drag=null;
 cv.addEventListener('touchstart',e=>{if(drag)e.preventDefault()},{passive:false});
-function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width<620?600:Math.max(900,Math.min(1100,r.width));k=r.width/W;H=r.height/k;cv.width=r.width*d;cv.height=r.height*d;X.setTransform(d*k,0,0,d*k,0,0);sync()}
+let sharp=Math.min(2,devicePixelRatio||1),tq=0,nq=0;const pace=d=>{if(d>.2||document.hidden){tq=nq=0;return}tq+=d;if(++nq<40)return;if(tq/nq>.026&&sharp>1.2){sharp=Math.max(1.2,sharp-.4);size()}tq=nq=0};
+function size(){const r=cv.getBoundingClientRect(),d=sharp;if(!r.width)return;W=r.width<620?600:Math.max(900,Math.min(1100,r.width));k=r.width/W;H=r.height/k;cv.width=r.width*d;cv.height=r.height*d;X.setTransform(d*k,0,0,d*k,0,0);sync()}
 function draw(){[s1,s2,s3][S.tab]()}
 const START=1,hs=()=>{const[n,...q]=location.hash.slice(1).split('&'),ok=n>=1&&n<=3&&n%1==0;S.tab=(ok?+n:START)-1;if(ok)for(const x of q){const[k,v]=x.split('='),z=+v;if(!Number.isFinite(z))continue;if(k=='d')S.d=cl(z,.3,10000);if(k=='wl')S.mono=cl(z,400,700);if(k=='wl2')S.wl2=cl(z,400,700);if(k=='ne'&&[1,2,44].includes(z))S.ne=z;if(k=='sp')S.sp=cl(z,20,1000);if(k=='th')S.th=S.th2=cl(z,-180,180);if(k=='h')S.h=cl(z,1,90);if(k=='cl')S.cl=cl(z,0,100);if(k=='air')S.air=!!z;if(k=='part')S.part=!!z;if(k=='on')light(!!z)}sync()};hs();addEventListener('hashchange',hs);
-let last=0;function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(run){t+=dt*(slow?.3:1);draw()}requestAnimationFrame(loop)}
+let last=0;function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);if(run&&last)pace((n-last)/1000);last=n;if(run){t+=dt*(slow?.3:1);draw()}}
 new ResizeObserver(size).observe($('stage'));if(document.fonts)document.fonts.ready.then(size);size();requestAnimationFrame(loop);
 // the description under the simulation follows the open screen
 {const h=document.getElementById('help'),T=document.getElementById('tabs'),f=()=>{const n=[...T.children].findIndex(b=>b.getAttribute('aria-pressed')=='true');h.querySelectorAll('article').forEach((a,i)=>a.hidden=i!=n)};new MutationObserver(f).observe(T,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});f();document.getElementById('hb').onclick=()=>{h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.focus({preventScroll:true})}}

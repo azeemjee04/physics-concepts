@@ -1,14 +1,97 @@
-// Keeps every page that was opened once, so the same link also works without internet.
-// With internet the newest page is always used.
+// Makes the website an app that also opens without internet. tools/publish.py fills in the two lists.
+// Each file is stored only if its sha-256 is exactly the published one, so a broken or changed download is never kept.
 const C = 'physics-concepts-pages';
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+const CORE = {
+ "": "d72247be18802b89e3fe7cdedcbd1ec9",
+ "offline.html": "66107458f5699d2dc9bffbd8d343b0f5",
+ "entry-test/": "d2d075747824c2878f380ff556f5d85e",
+ "manifest.webmanifest": "204d51663a074afe94a70d7cf5d95e3f",
+ "offline-simulations/Scattering_Lab_Offline.html": "bdb99db9f8a82e13c7f42c53ad0813fc",
+ "offline-simulations/Reflection_of_Light_Offline.html": "c7cf07a114123ff0c10e62eb886202c4",
+ "offline-simulations/Mirage_Offline.html": "d50eab47ba5be101558816a51cef5f04",
+ "offline-simulations/Why_Objects_Have_Colour_Offline.html": "9a3d0813e861cf0cd5a4bb84b8eb63f6",
+ "site/azeem-small.jpg": "38e0e12060145fac69a6a4515f4f3584",
+ "site/azeem.jpg": "7db234a0f1e0248843656111c97b5593",
+ "site/icon-192.png": "a717c79203c055e0f20ddca2f934c07d",
+ "site/icon-apple.png": "e7e13afbd07905c57d4de525bd219a90",
+ "site/kalam-latin-400-normal.woff2": "30379ca08c8e9c8da42bf22d0ead184c",
+ "site/kalam-latin-700-normal.woff2": "0572280c066933c815dd49a2abe113fb",
+ "site/lab-colour.jpg": "e36c7b18401d373bddf9f574fb203109",
+ "site/lab-mirage.jpg": "968ab2a4dab1e8478ad3dc5a15c4d057",
+ "site/lab-reflection.jpg": "9b3ea6765850294aa7dd304b73f87885",
+ "site/lab-scattering.jpg": "2960821f31a18ae1591cf252f3105646",
+ "site/lexend-latin-400-normal.woff2": "0601e0a909219a542cdd581e3f8f1ff8",
+ "site/lexend-latin-700-normal.woff2": "52dcdaa127bac4a5ea4c39ee17a3f454",
+ "site/short-1.jpg": "c1c093f37479cd4cc035c04388266d3b",
+ "site/short-2.jpg": "8ea33ea71d6d24ce53558a43f77568df",
+ "site/short-3.jpg": "22d34e9132d8b2182ad6a8199dc03754",
+ "site/short-4.jpg": "605c9676e4aa9b8e9308a67575da6f4d",
+ "site/video-1.jpg": "342d8660f4a1c10ffbd662538d7838b7",
+ "site/video-2.jpg": "6f18ca11cf22e309b78b52efc64ee93b",
+ "site/video-3.jpg": "661f7086b965de95ec16fe562566455c"
+};
+const MORE = {
+ "worksheets/How_Light_Is_Scattered_Worksheet.html": "57a0296636132c1f15592d2f1f560547",
+ "worksheets/Mirage_Worksheet.html": "901c1afb5e405e5ff80a41b9292d770a",
+ "worksheets/Object_Colours_Worksheet.html": "7f471b0945914a6063697ee1f8a7909c",
+ "worksheets/Red_Sun_at_Sunset_Worksheet.html": "47183fb57235bff4e1a19260bb0b270f",
+ "worksheets/Reflection_of_Light_Worksheet.html": "e823c5c9dfcf2716285c244c7e453fe9",
+ "worksheets/Scattering_Lab_Worksheet.html": "8fb007eaa9fd508e93bf2e9b4f11e53d",
+ "worksheets/Scattering_of_Light_Worksheet.html": "cb0665fab1d8ab0fbb9174d5f2152d4f",
+ "worksheets/Sky_Clouds_and_Red_Sun_Worksheet.html": "40476de7444c21e72259058e47225f1a",
+ "worksheets/What_Is_Scattering_Worksheet.html": "fb41021054ab1ddf5977dbbe376c345f"
+};
+const B = new URL('./', self.location).href;
+const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
+const good = async (r, h) => !!r && await hex(await r.arrayBuffer()) === h;
+
+// Brings the stored copy of every listed file up to date. onlyHeld: leave files that this phone never stored.
+async function sync(list, onlyHeld, tell = () => {}) {
+  const c = await caches.open(C), all = Object.entries(list);
+  let done = 0, ok = 0;
+  for (const [p, h] of all) {
+    const u = B + p;
+    try {
+      const old = await c.match(u);
+      if (await good(old, h) || (!old && onlyHeld)) ok++;
+      else {
+        const r = await fetch(u, { cache: 'reload' });
+        if (r.ok && await good(r.clone(), h)) { await c.put(u, r); ok++; }
+      }
+    } catch { /* no internet or no space: tried again next time */ }
+    tell(++done, all.length);
+  }
+  return ok === all.length;
+}
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(sync(CORE)); });
+self.addEventListener('activate', e => { e.waitUntil(self.clients.claim().then(() => sync(MORE, true))); });
+self.addEventListener('message', e => {
+  if (e.data !== 'save-all' || !e.source) return;
+  const s = e.source, n = Object.keys(CORE).length + Object.keys(MORE).length;
+  e.waitUntil((async () => {
+    const a = await sync(CORE, false, d => s.postMessage({ saved: d, of: n }));
+    const b = await sync(MORE, false, d => s.postMessage({ saved: Object.keys(CORE).length + d, of: n }));
+    s.postMessage({ finished: a && b });
+  })());
+});
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || e.request.mode !== 'navigate' || u.origin !== location.origin) return;
-  const key = u.origin + u.pathname;
-  e.respondWith(fetch(e.request).then(r => {
-    if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(key, copy))); }
-    return r;
-  }).catch(async () => (await caches.match(key)) || Response.error()));
+  if (e.request.method !== 'GET' || u.origin !== location.origin || !u.href.startsWith(B) || e.request.headers.has('range')) return;
+  const key = u.origin + u.pathname.replace(/index\.html$/, '');
+  // Pages: the newest one with internet. If the internet is slow (4 s) or missing, the stored one opens.
+  if (e.request.mode === 'navigate') {
+    const net = fetch(e.request).then(r => {
+      if (r.ok && !r.redirected) { const copy = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(key, copy)).catch(() => {})); }
+      return r;
+    });
+    e.respondWith((async () => {
+      const held = await caches.match(key);
+      if (!held) return net.catch(async () => (await caches.match(B + 'offline.html')) || Response.error());
+      return Promise.race([net.then(r => r.ok ? r : held).catch(() => held), new Promise(f => setTimeout(f, 4000, held))]);
+    })());
+    e.waitUntil(net.catch(() => {}));
+    return;
+  }
+  // Pictures and fonts that belong to the app: the stored copy first, it is the published one.
+  if (u.pathname.slice(new URL(B).pathname.length) in CORE) e.respondWith(caches.match(key).then(r => r || fetch(e.request)));
 });
