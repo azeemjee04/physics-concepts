@@ -1,0 +1,23 @@
+{"checked":"2026-12-28","news":[
+{"u": "COMSATS Lahore", "c": "Computing and science", "t": "BS admissions for Spring 2027", "d": "Apply online by 4 January 2027. Classes begin on 1 February.", "s": "4 Jan", "until": "2027-01-04", "a": "https://lahore.comsats.edu.pk/new/news/spring-2027-admissions-open-comsats-lahore-campus"},
+{"u": "NUST", "c": "Engineering", "t": "NET-2027 Series 2: registration is open", "d": "Last date 17 January 2027. The computer-based test in Islamabad starts on 23 January.", "s": "17 Jan", "until": "2027-01-17", "a": "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/"},
+{"u": "LUMS", "c": "Computing and science", "t": "Undergraduate applications for Fall 2027", "d": "Online application deadline 27 January 2027. Documents and fee by 28 January.", "s": "27 Jan", "until": "2027-01-27", "a": "https://admission.lums.edu.pk/undergraduate-programmes"},
+{"u": "UHS Lahore", "c": "Medical", "t": "MBBS and BDS Punjab, session 2026-27: selection lists", "d": "New lists and notices are placed on the UHS admission page.", "s": "", "until": "2027-03-31", "a": "https://www.uhs.edu.pk/mdcatadmissionnews.php"},
+{"u": "LUMS", "c": "Computing and science", "t": "Last date to take the SAT for Fall 2027", "d": "6 March 2027.", "s": "6 Mar", "until": "2027-03-06", "a": "https://admission.lums.edu.pk/undergraduate-programmes"},
+{"u": "NUST", "c": "Engineering", "t": "NET-2027 Series 2 in Karachi and Quetta", "d": "Karachi, paper-based: 13 to 16 March 2027. Quetta, computer-based: 20 to 22 March. NUST calls this schedule tentative.", "s": "13 Mar", "until": "2027-03-22", "a": "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/"},
+{"u": "NUST", "c": "Engineering", "t": "NET-2027 Series 3", "d": "Registration in February and March 2027, test in April. NUST calls this schedule tentative.", "s": "Feb to Mar", "until": "2027-03-31", "a": "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/"},
+{"u": "NUST", "c": "Engineering", "t": "Applications on ACT or SAT basis", "d": "Last date 25 July 2027.", "s": "25 Jul", "until": "2027-07-25", "a": "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/"}],
+"sites":[
+["Medical", "PM&DC", "MDCAT", "https://pmdc.pk/"],
+["Medical", "UHS Lahore", "MDCAT merit, Punjab", "https://www.uhs.edu.pk/mdcatadmissionnews.php"],
+["Medical", "NUMS", "National University of Medical Sciences", "https://numspak.edu.pk/"],
+["Engineering", "NUST", "NUST Entry Test (NET)", "https://ugadmissions.nust.edu.pk/"],
+["Engineering", "UET Lahore", "ECAT", "https://ecat.uet.edu.pk/"],
+["Engineering", "GIKI", "GIKI admission test", "https://giki.edu.pk/admissions/admissions-undergraduates/"],
+["Engineering", "PIEAS", "PIEAS admission test", "https://admissions.pieas.edu.pk/"],
+["Engineering", "NED Karachi", "NED entry test", "https://www.neduet.edu.pk/admission"],
+["Computing and science", "FAST-NUCES", "NU admission test", "https://nu.edu.pk/Admissions/Schedule"],
+["Computing and science", "COMSATS Lahore", "Computer-based test or NTS", "https://lahore.comsats.edu.pk/"],
+["Computing and science", "LUMS", "SAT, ACT or LCAT", "https://admission.lums.edu.pk/undergraduate-programmes"],
+["Computing and science", "QAU Islamabad", "Quaid-i-Azam University", "https://qau.edu.pk/"],
+["Computing and science", "BZU Multan", "Bahauddin Zakariya University", "https://bzu.edu.pk/"]]}

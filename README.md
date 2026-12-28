@@ -38,3 +38,7 @@ cd sunset-red-sun && bash build.sh
 - `manifest.webmanifest`, `sw.js`, `offline.html`, `404.html`: make the website an app that installs on a phone and opens without internet.
 
 - `tools/publish.py`: **run it after any change of a published page.** It writes the security policy (only the page's own scripts may run) into every page and the file list into `sw.js`. `python3 tools/publish.py --check` tells whether everything is up to date.
+
+- `physics-lab/`: the Physics Lab part (simulations, worksheets, topic finder). `entry-test/trial/` holds the trial test and the contents list. Old addresses such as `/#simulations` and `entry-test/#quiz` lead there.
+
+- `admissions/`: admission news with links to the universities' own pages. All items are in `admissions/news.json`, which the moving news line on Home, Entry Test and Admissions also reads. `until` is the last day (Pakistan time) on which an item is shown; `checked` is the day the official pages were read. Put in only what an official page says.

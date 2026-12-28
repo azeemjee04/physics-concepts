@@ -2,11 +2,14 @@
 // Each file is stored only if its sha-256 is exactly the published one, so a broken or changed download is never kept.
 const C = 'physics-concepts-pages';
 const CORE = {
- "": "c4cbfdef8eed420949c71cf2de444d42",
+ "": "5ffd4c59b95760568fec697f93ab1f8e",
  "offline.html": "66107458f5699d2dc9bffbd8d343b0f5",
- "lectures/": "174842169c01222cfff4170a4d5ad7aa",
- "entry-test/": "9397daecdc184131a93a60e285bb9d4f",
- "manifest.webmanifest": "a8a7f0f7f0e21c8eec312d557925f151",
+ "lectures/": "e9b5626d347ecaf9166a5e9588f6a085",
+ "entry-test/": "d2360572fe62c4eb124785b70a18b9ec",
+ "entry-test/trial/": "cfabe74a5553a2057272ff3a6f2fb92f",
+ "physics-lab/": "72f471055287cb0f5b40bc632a6011b1",
+ "admissions/": "7d2a81718edf03a59c4aec2e0de3925c",
+ "manifest.webmanifest": "d03f4f948e2be8807519c78703839205",
  "offline-simulations/Scattering_Lab_Offline.html": "31460f2f598cafa0e87a949f0ec3b1c4",
  "offline-simulations/Reflection_of_Light_Offline.html": "ad576aeeebf0d0e4949e16cc2f0975ec",
  "offline-simulations/Mirage_Offline.html": "f1631058ba5d78e2f6c55ade2cdf43a9",
@@ -15,6 +18,10 @@ const CORE = {
  "site/azeem.jpg": "7db234a0f1e0248843656111c97b5593",
  "site/baloo-2-latin-600-normal.woff2": "5012d32bca63970f862fd019cf4787bb",
  "site/baloo-2-latin-700-normal.woff2": "3ae9044d8d24b73bdddc1572035866e1",
+ "site/bench-off-s.jpg": "6de449df8592b451ee1e36258c2cd36c",
+ "site/bench-off.jpg": "f6841f6f7607bad0208ac1913bd34b9c",
+ "site/bench-on-s.jpg": "6d1c90d04d007a25e4a0de07758a20cd",
+ "site/bench-on.jpg": "401a14faa64f4c1f6920ad21d32c7f86",
  "site/icon-192.png": "a717c79203c055e0f20ddca2f934c07d",
  "site/icon-apple.png": "e7e13afbd07905c57d4de525bd219a90",
  "site/kalam-latin-400-normal.woff2": "30379ca08c8e9c8da42bf22d0ead184c",
@@ -23,6 +30,10 @@ const CORE = {
  "site/lab-mirage.jpg": "968ab2a4dab1e8478ad3dc5a15c4d057",
  "site/lab-reflection.jpg": "9b3ea6765850294aa7dd304b73f87885",
  "site/lab-scattering.jpg": "2960821f31a18ae1591cf252f3105646",
+ "site/level-1.webp": "4dc0a0f24d32d0bc6b5d2fa8f4b06b9d",
+ "site/level-2.webp": "34633d4f18fa879825af11977a149139",
+ "site/level-3.webp": "de3de2ea97fc1200e2cb694288c30b9a",
+ "site/level-4.webp": "35adcf27d544cd060c750ae2a6b13c7c",
  "site/lexend-latin-400-normal.woff2": "0601e0a909219a542cdd581e3f8f1ff8",
  "site/lexend-latin-500-normal.woff2": "7c71bd8cb48d3fba75640f88f6a1c2c8",
  "site/lexend-latin-700-normal.woff2": "52dcdaa127bac4a5ea4c39ee17a3f454",
@@ -32,7 +43,8 @@ const CORE = {
  "site/short-4.jpg": "605c9676e4aa9b8e9308a67575da6f4d",
  "site/video-1.jpg": "342d8660f4a1c10ffbd662538d7838b7",
  "site/video-2.jpg": "6f18ca11cf22e309b78b52efc64ee93b",
- "site/video-3.jpg": "661f7086b965de95ec16fe562566455c"
+ "site/video-3.jpg": "661f7086b965de95ec16fe562566455c",
+ "site/wood.jpg": "7f80901d2bb530d1b35283ea77256b3f"
 };
 const MORE = {
  "worksheets/How_Light_Is_Scattered_Worksheet.html": "57a0296636132c1f15592d2f1f560547",
