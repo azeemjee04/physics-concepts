@@ -23,8 +23,10 @@
 ["Engineering", "GIKI", "GIKI admission test", "https://giki.edu.pk/admissions/admissions-undergraduates/"],
 ["Engineering", "PIEAS", "PIEAS admission test", "https://admissions.pieas.edu.pk/"],
 ["Engineering", "NED Karachi", "NED entry test", "https://www.neduet.edu.pk/admission"],
+["Engineering", "Punjab University", "BSc Chemical Engineering", "https://admissions.pu.edu.pk/admissions/"],
 ["Computing and science", "FAST-NUCES", "NU admission test", "https://nu.edu.pk/Admissions/Schedule"],
 ["Computing and science", "COMSATS Lahore", "Computer-based test or NTS", "https://lahore.comsats.edu.pk/"],
+["Computing and science", "Punjab University", "BS Computer Science", "https://admissions.pu.edu.pk/admissions/"],
 ["Computing and science", "LUMS", "SAT, ACT or LCAT", "https://admission.lums.edu.pk/undergraduate-programmes"],
 ["Computing and science", "QAU Islamabad", "Quaid-i-Azam University", "https://qau.edu.pk/"],
 ["Computing and science", "BZU Multan", "Bahauddin Zakariya University", "https://bzu.edu.pk/"]]}
