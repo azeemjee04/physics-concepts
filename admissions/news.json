@@ -1,6 +1,5 @@
 {"checked":"2026-12-29","news":[
 {"u": "COMSATS Lahore", "c": "Computing and science", "t": "BS admissions for Spring 2027", "d": "Apply online by 4 January 2027. Classes begin on 1 February.", "s": "4 Jan", "until": "2027-01-04", "a": "https://lahore.comsats.edu.pk/new/news/spring-2027-admissions-open-comsats-lahore-campus"},
-{"u": "BZU Multan", "c": "Computing and science", "t": "Spring 2027 merit lists", "d": "Applications closed on 28 December. Merit lists are displayed on 4 January 2027.", "s": "4 Jan", "until": "2027-01-08", "a": "https://bzu.edu.pk/news.php?newsID=1521"},
 {"u": "UHS Lahore", "c": "Medical", "t": "BDS Punjab: last date extended", "d": "Public dental colleges 14 January 2027, private 15 January, quota seats for other provinces 12 January, all until 5 pm.", "s": "14 Jan", "until": "2027-01-15", "a": "https://www.uhs.edu.pk/downloads/Extensionapplication.pdf"},
 {"u": "PM&DC", "c": "Medical", "t": "MBBS and BDS session 2026-27: admission dates extended", "d": "Admissions now end on 15 January 2027 for public medical colleges and 28 February for private. For dental colleges: public 2 March, private 31 March.", "s": "15 Jan", "until": "2027-03-31", "a": "https://pmdc.pk/Documents/Others/Notification%20-Timelines%20Extension%20for%20Admission%202026-27%20(1388).pdf"},
 {"u": "NUST", "c": "Engineering", "t": "NET-2027 Series 2: registration is open", "d": "Last date 17 January 2027. The computer-based test in Islamabad starts on 23 January.", "s": "17 Jan", "until": "2027-01-17", "a": "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/"},
@@ -11,6 +10,10 @@
 {"u": "NUST", "c": "Engineering", "t": "NET-2027 Series 2 in Karachi and Quetta", "d": "Karachi, paper-based: 13 to 16 March 2027. Quetta, computer-based: 20 to 22 March. NUST calls this schedule tentative.", "s": "13 Mar", "until": "2027-03-22", "a": "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/"},
 {"u": "NUST", "c": "Engineering", "t": "NET-2027 Series 3", "d": "Registration in February and March 2027, test in April. NUST calls this schedule tentative.", "s": "Feb to Mar", "until": "2027-03-31", "a": "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/"},
 {"u": "NUST", "c": "Engineering", "t": "Applications on ACT or SAT basis", "d": "Last date 25 July 2027.", "s": "25 Jul", "until": "2027-07-25", "a": "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/"}],
+"syllabus":[
+{"u": "NUST", "c": "Engineering", "t": "NET Engineering and Computing", "d": "Mathematics 50%, Physics 30%, English 20%. For Pre-Engineering, Pre-Medical and ICS students.", "s": "NET", "a": "https://nust.edu.pk/admissions/undergraduates/subjects-included-in-net-with-weightings/"},
+{"u": "GIKI", "c": "Engineering", "t": "Engineering and computing test syllabus", "d": "Complete list of topics, with a sample paper.", "s": "GIKI", "a": "https://giki.edu.pk/admissions/admissions-undergraduates/undergraduate-admission-test-syllabus/"},
+{"u": "FAST-NUCES", "c": "Computing and science", "t": "Test pattern for BS Computer Science and Engineering", "d": "Advanced Math 50%, Basic Math 20%, Analytical Skills and IQ 20%, English 10%. Wrong answers lose marks and no calculator is allowed.", "s": "FAST", "a": "https://nu.edu.pk/Admissions/TestPattern"}],
 "sites":[
 ["Medical", "PM&DC", "MDCAT", "https://pmdc.pk/"],
 ["Medical", "UHS Lahore", "MDCAT merit, Punjab", "https://www.uhs.edu.pk/mdcatadmissionnews.php"],
