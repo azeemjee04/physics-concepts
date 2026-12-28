@@ -1,5 +1,5 @@
 # shell.html + core.js + one lab -> its shared address in offline-simulations/ (one file, works without internet).
-# Style comes from scattering-lab/lab.html, so all Labs look the same. "Kaise chalayein?" text is in help.json.
+# Style comes from scattering-lab/lab.html, so all Labs look the same. "How to use" text is in help.json.
 import re,json,sys
 R='../';L=open(R+'scattering-lab/lab.html').read();css=re.search(r'<style>\n(.*?)</style>',L,re.S)[1]+open('help.css').read()
 w=open(R+'worksheets/What_Is_Scattering_Worksheet.html').read();css=css.replace('/*FONT*/',''.join(x for x in re.findall(r'@font-face\{[^}]*\}',w) if 'font-family:L' in x))

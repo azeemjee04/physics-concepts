@@ -13,7 +13,7 @@ PAGES={ # address: (title, first screen, its worksheet)
  'Particle_Size_and_Scattering':('Particle Size and Scattering | Scattering Lab',2,'How_Light_Is_Scattered'),
  'Why_Sun_Looks_Red_at_Sunset':('Why the Sun Looks Red at Sunset | Scattering Lab',3,'Red_Sun_at_Sunset')}
 h=open('lab.html').read()
-os.chdir(R+'labs');sys.path.insert(0,'.');from build import help_html # same "Kaise chalayein?" as the other Labs
+os.chdir(R+'labs');sys.path.insert(0,'.');from build import help_html # same "How to use" as the other Labs
 h=h.replace('</style>',open('help.css').read()+'</style>',1).replace('<!--HELP-->',help_html('scattering',json.load(open('help.json'))['scattering'])).replace('/*HELPJS*/',open('help.js').read())
 for p,(t,n,ws) in PAGES.items():
     s=h.replace('/*FONT*/',f).replace('/*SW*/',sw).replace(L,t).replace('/*START*/1',str(n)).replace('worksheets/Scattering_Lab_Worksheet','worksheets/'+ws+'_Worksheet')
