@@ -5,7 +5,7 @@ const CORE = {
  "": "c4cbfdef8eed420949c71cf2de444d42",
  "offline.html": "66107458f5699d2dc9bffbd8d343b0f5",
  "lectures/": "174842169c01222cfff4170a4d5ad7aa",
- "entry-test/": "6999982045e573399c0bfedc8cd37b37",
+ "entry-test/": "b1a4d7a48a4895a12d23a1c99ca6c647",
  "manifest.webmanifest": "a8a7f0f7f0e21c8eec312d557925f151",
  "offline-simulations/Scattering_Lab_Offline.html": "31460f2f598cafa0e87a949f0ec3b1c4",
  "offline-simulations/Reflection_of_Light_Offline.html": "ad576aeeebf0d0e4949e16cc2f0975ec",
