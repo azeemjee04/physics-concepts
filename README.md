@@ -19,7 +19,7 @@ Physics lesson videos and the code that draws them.
 - `sunset-red-sun/`: the latest sunset lesson. `scene.html` draws every frame, `voice.wav` is the edited narration, `data.js` holds the caption times, `caps.txt` the captions.
 - `electromagnetic-induction/`: the cartoon and photo versions, and `Voice_Script.txt`.
 - `object-colours/index.html`: interactive simulation of why objects look red, blue, white or black. Open it in a browser.
-- `offline-simulations/`: single-file copies of four simulations (object colours, sunset, mirage, reflection). Download one and double-click it; no internet needed.
+- `offline-simulations/`: single-file simulations. Download one and double-click it; no internet needed.
 
 To rebuild the sunset video you need Node.js with Playwright (Chromium) and ffmpeg:
 
@@ -31,4 +31,6 @@ cd sunset-red-sun && bash build.sh
 
 - `scattering-waves-3d/`: source of the 3D lesson "Scattering with waves" (film, simulation, captions and speaking guide). Build with `npm install` and `bash build.sh`.
 
-- `scattering-lab/`: source of the hands-on Scattering Lab. `python3 build.py` makes `offline-simulations/Scattering_Lab_Offline.html`.
+- `scattering-lab/`: source of the hands-on Scattering Lab. `python3 build.py` puts the same Lab on every scattering address that was already shared (list `PAGES` in `build.py`), so an old link always opens the newest version.
+
+- `older-simulations/`: earlier versions of the scattering simulations, kept for reference. `scattering-3d/` is the source of one of them.

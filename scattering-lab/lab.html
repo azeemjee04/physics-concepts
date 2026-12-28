@@ -238,7 +238,7 @@ cv.onpointermove=e=>{const[x,y]=pos(e);if(drag)move(x,y);else cv.style.cursor=(S
 cv.addEventListener('touchstart',e=>{if(drag)e.preventDefault()},{passive:false});
 function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width<620?600:Math.max(900,Math.min(1100,r.width));k=r.width/W;H=r.height/k;cv.width=r.width*d;cv.height=r.height*d;X.setTransform(d*k,0,0,d*k,0,0);sync()}
 function draw(){[s1,s2,s3][S.tab]()}
-const hs=()=>{const n=+location.hash.slice(1);if(n>=1&&n<=3){S.tab=n-1;sync()}};hs();addEventListener('hashchange',hs);
+const START=/*START*/1,hs=()=>{const[n,...q]=location.hash.slice(1).split('&'),ok=n>=1&&n<=3&&n%1==0;S.tab=(ok?+n:START)-1;if(ok)for(const x of q){const[k,v]=x.split('='),z=+v;if(!Number.isFinite(z))continue;if(k=='d')S.d=cl(z,.3,10000);if(k=='wl')S.mono=cl(z,400,700);if(k=='wl2')S.wl2=cl(z,400,700);if(k=='ne'&&[1,2,44].includes(z))S.ne=z;if(k=='sp')S.sp=cl(z,20,1000);if(k=='th')S.th=S.th2=cl(z,-180,180);if(k=='h')S.h=cl(z,1,90);if(k=='cl')S.cl=cl(z,0,100);if(k=='air')S.air=!!z;if(k=='part')S.part=!!z;if(k=='on')light(!!z)}sync()};hs();addEventListener('hashchange',hs);
 let last=0;function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(run){t+=dt*(slow?.3:1);draw()}requestAnimationFrame(loop)}
 new ResizeObserver(size).observe($('stage'));if(document.fonts)document.fonts.ready.then(size);size();requestAnimationFrame(loop);
 /*SW*/
