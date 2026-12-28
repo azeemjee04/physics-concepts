@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:L;src:url(400.woff2);font-weight:400}@font-face{font-family:L;src:url(700.woff2);font-weight:700}body{margin:0}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas><script>
+const X=c.getContext('2d'),W=1920,H=1080,T=Math.PI*2,hw=.577,cut=2.2,hc=.52,top0=.215,PX=W/(2*hw)/cut; // px per metre on the cut
+const im={};const ready=Promise.all([['s0','side0.png'],['s1','side1.png']].map(([k,s])=>new Promise(r=>{const i=im[k]=new Image();i.onload=r;i.src=s})).concat(document.fonts.load('700 40px L'),document.fonts.load('400 40px L')));
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const pr=(x,a)=>a*(.032*Math.sin(x*9.2+.4)+.009*Math.sin(x*21.5+1.9)),dp=(x,a)=>(pr(x+1e-4,a)-pr(x-1e-4,a))/2e-4;
+const sx=x=>W/2+x*PX,sy=(x,a)=>(top0+hc/cut)*W/(2*hw)-pr(x,a)*PX;
+function rich(s){return s.split(/(\*[^*]+\*)/).filter(Boolean).map(t=>t[0]=='*'?[t.slice(1,-1),'#ffd25e']:[t,'#fff'])}
+function cap(lines,al,y=0){if(al<=0)return;X.save();X.globalAlpha=al;X.font='700 44px L';const w=Math.max(...lines.map(l=>X.measureText(l.replace(/\*/g,'')).width)),h=lines.length*62+36,y0=H-46-h+y;X.fillStyle='#08162ed9';X.beginPath();X.roundRect(W/2-w/2-44,y0,w+88,h,20);X.fill();X.textBaseline='middle';X.textAlign='left';lines.forEach((l,i)=>{let x=W/2-X.measureText(l.replace(/\*/g,'')).width/2;for(const[t,k]of rich(l)){X.fillStyle=k;X.fillText(t,x,y0+18+31+i*62);x+=X.measureText(t).width}});X.restore()}
+function lab(s,x,y,k='#fff',z=30,al=1){if(al<=0)return;X.save();X.globalAlpha=al;X.font=`700 ${z}px L`;X.textAlign='center';X.textBaseline='middle';X.lineJoin='round';X.lineWidth=8;X.strokeStyle='#081630';X.strokeText(s,x,y);X.fillStyle=k;X.fillText(s,x,y);X.restore()}
+// light wave from A to B, front = drawn length, s0 = distance travelled before A
+function wave(ax,ay,bx,by,front,s0,t,k){const N=Math.hypot(bx-ax,by-ay),F=Math.min(N,front);if(F<=2)return;const ux=(bx-ax)/N,uy=(by-ay)/N,lam=46;X.strokeStyle=k;X.lineWidth=5.5;X.lineCap=X.lineJoin='round';X.beginPath();for(let s=0;;s+=2){if(s>F)s=F;const e=Math.min(1,s/26+(s0?0:1),(N-s)/26+(s0?1:0)),v=12*Math.max(0,e)*Math.sin(T*(s+s0-t*95)/lam);X.lineTo(ax+ux*s-uy*v,ay+uy*s+ux*v);if(s>=F)break}X.stroke()}
+const head=(x,y,a,k)=>{X.save();X.translate(x,y);X.rotate(a);X.fillStyle='#fff';X.strokeStyle='#081630';X.lineWidth=3;X.beginPath();X.moveTo(20,0);X.lineTo(-13,-14);X.lineTo(-13,14);X.closePath();X.fill();X.stroke();X.restore()};
+const I0=[42,42,42].map(d=>d*Math.PI/180),K=['#ffd84a','#ffd84a','#ffd84a'];
+// incoming direction makes 42 degrees with the vertical; each reflected direction from r = d - 2(d.n)n
+function side(t,a,xs){X.drawImage(im['s'+a],0,0);const th=42*Math.PI/180,d=[Math.sin(th),Math.cos(th)],V=430; // y down
+ const P=xs.map(x=>{const m=dp(x,a),l=Math.hypot(1,m),n=[-m/l,-1/l],q=d[0]*n[0]+d[1]*n[1];return{x:sx(x),y:sy(x,a),n,r:[d[0]-2*q*n[0],d[1]-2*q*n[1]],i:Math.acos(-q)}});
+ const Ls=P.map(p=>Math.min(p.y+30,1200)/d[1]);
+ P.forEach((p,j)=>{const na=ss(2.2,3,t),L=Ls[j];if(na>0){X.save();X.globalAlpha=na;X.setLineDash([12,10]);X.lineWidth=3.5;X.strokeStyle='#fff';X.beginPath();X.moveTo(p.x-p.n[0]*50,p.y-p.n[1]*50);X.lineTo(p.x+p.n[0]*330,p.y+p.n[1]*330);X.stroke();X.restore()}});
+ P.forEach((p,j)=>{const L=Ls[j],fr=Math.max(0,t-.4)*V;wave(p.x-d[0]*L,p.y-d[1]*L,p.x,p.y,fr,0,t,'#ffd84a');wave(p.x,p.y,p.x+p.r[0]*1500,p.y+p.r[1]*1500,fr-L,L,t,'#ffd84a');
+  if(fr>L*.6)head(p.x-d[0]*L*.45,p.y-d[1]*L*.45,Math.atan2(d[1],d[0]));if(fr>L+330)head(p.x+p.r[0]*300,p.y+p.r[1]*300,Math.atan2(p.r[1],p.r[0]))});
+ P.forEach((p,j)=>{const al=ss(3.6,4.4,t);if(al<=0)return;const nA=Math.atan2(p.n[1],p.n[0]),R=120;X.save();X.globalAlpha=al;X.lineWidth=5;X.strokeStyle='#7fe08a';X.beginPath();X.arc(p.x,p.y,R,nA-p.i,nA);X.stroke();X.strokeStyle='#ff9d5c';X.beginPath();X.arc(p.x,p.y,R,nA,nA+p.i);X.stroke();X.restore();const f=.5,rr=R+34,g=Math.round(p.i*180/Math.PI);
+  const u=nA-p.i*f,v=nA+p.i*f;lab('i',p.x+rr*Math.cos(u),p.y+rr*Math.sin(u),'#a5f0ae',34,al);lab('r',p.x+rr*Math.cos(v),p.y+rr*Math.sin(v),'#ffc08f',34,al);lab(`i = r = ${g}°`,p.x,p.y+68,'#fff',34,al)});
+ lab("Not to scale",W-130,sy(1,a)+112,"#cfeaf5",22); lab('Normal',P[0].x+P[0].n[0]*362,P[0].y+P[0].n[1]*362,'#fff',30,ss(2.2,3,t));lab('Light wave',P[0].x-d[0]*Ls[0]*.72-105,P[0].y-d[1]*Ls[0]*.72+55,'#ffe37d',32,ss(1,1.6,t));lab('Water',W-130,sy(1,a)+72,'#cfeaf5',32)}
+const fade=(t,a,b)=>ss(a,a+.5,t)*(1-ss(b-.4,b,t));
+const SH={A:[7,t=>{cap(['Lake ka pani calm hai: *image bilkul saaf* nazar aata hai'],fade(t,1.2,7))}],
+B:[11,t=>{side(t,0,[-.76,.02,.80]);cap(['Surface smooth hai: har jagah *normal* aik hi direction mein hai'],fade(t,2.2,6.4));cap(['Parallel light reflect ho kar bhi *parallel* rehti hai','Ye *regular reflection* hai'],fade(t,6.5,11.3))}],
+C:[9,t=>{cap(['Hawa se surface par *ripples* ban gaye: image toot gaya'],fade(t,2.6,9))}],
+D:[13,t=>{side(t,1,XD);cap(['Ripples par har jagah *normal* ki direction alag hai'],fade(t,2.2,5.6));cap(['Lekin har point par ab bhi *i = r* hai'],fade(t,5.7,8.6));cap(['Is liye reflected light *different directions* mein jati hai','Ye *irregular reflection* hai'],fade(t,8.7,13.4))}]};
+let XD=[-.76,.02,.87];
+function shot(k,t){X.clearRect(0,0,W,H);SH[k][1](t)}
+</script>
