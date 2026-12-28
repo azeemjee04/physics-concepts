@@ -2,10 +2,11 @@
 // Each file is stored only if its sha-256 is exactly the published one, so a broken or changed download is never kept.
 const C = 'physics-concepts-pages';
 const CORE = {
- "": "d72247be18802b89e3fe7cdedcbd1ec9",
+ "": "c4cbfdef8eed420949c71cf2de444d42",
  "offline.html": "66107458f5699d2dc9bffbd8d343b0f5",
- "entry-test/": "d2d075747824c2878f380ff556f5d85e",
- "manifest.webmanifest": "204d51663a074afe94a70d7cf5d95e3f",
+ "lectures/": "174842169c01222cfff4170a4d5ad7aa",
+ "entry-test/": "a3fb8692e67c920fb20c6bf0cb11b849",
+ "manifest.webmanifest": "a8a7f0f7f0e21c8eec312d557925f151",
  "offline-simulations/Scattering_Lab_Offline.html": "bdb99db9f8a82e13c7f42c53ad0813fc",
  "offline-simulations/Reflection_of_Light_Offline.html": "c7cf07a114123ff0c10e62eb886202c4",
  "offline-simulations/Mirage_Offline.html": "d50eab47ba5be101558816a51cef5f04",

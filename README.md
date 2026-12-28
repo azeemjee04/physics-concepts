@@ -39,6 +39,8 @@ cd sunset-red-sun && bash build.sh
 
 - `index.html` + `site/`: the home page and its pictures and fonts.
 
+- `lectures/`: the Video Lectures part of the app (its own look), with a banner for every lecture that opens on YouTube.
+
 - `entry-test/`: the Entry Test part of the app (its own look). One sample question for now: answer, then Reason or a live board Explanation. The question bank is not kept in this public repository.
 
 - `manifest.webmanifest`, `sw.js`, `offline.html`, `404.html`: make the website an app that installs on a phone and opens without internet.
