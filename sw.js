@@ -2,13 +2,13 @@
 // Each file is stored only if its sha-256 is exactly the published one, so a broken or changed download is never kept.
 const C = 'physics-concepts-pages';
 const CORE = {
- "": "5ffd4c59b95760568fec697f93ab1f8e",
+ "": "63c096f4e9595faf788f65d9530d7eaf",
  "offline.html": "66107458f5699d2dc9bffbd8d343b0f5",
  "lectures/": "e9b5626d347ecaf9166a5e9588f6a085",
  "entry-test/": "d2360572fe62c4eb124785b70a18b9ec",
  "entry-test/trial/": "cfabe74a5553a2057272ff3a6f2fb92f",
  "physics-lab/": "72f471055287cb0f5b40bc632a6011b1",
- "admissions/": "7d2a81718edf03a59c4aec2e0de3925c",
+ "admissions/": "aa092cff1b1fb364d25255d987f8e27a",
  "manifest.webmanifest": "d03f4f948e2be8807519c78703839205",
  "offline-simulations/Scattering_Lab_Offline.html": "31460f2f598cafa0e87a949f0ec3b1c4",
  "offline-simulations/Reflection_of_Light_Offline.html": "ad576aeeebf0d0e4949e16cc2f0975ec",
@@ -37,6 +37,7 @@ const CORE = {
  "site/lexend-latin-400-normal.woff2": "0601e0a909219a542cdd581e3f8f1ff8",
  "site/lexend-latin-500-normal.woff2": "7c71bd8cb48d3fba75640f88f6a1c2c8",
  "site/lexend-latin-700-normal.woff2": "52dcdaa127bac4a5ea4c39ee17a3f454",
+ "site/share-home.jpg": "bc97729bef2c1633d3f066a62c7fc35b",
  "site/short-1.jpg": "c1c093f37479cd4cc035c04388266d3b",
  "site/short-2.jpg": "8ea33ea71d6d24ce53558a43f77568df",
  "site/short-3.jpg": "22d34e9132d8b2182ad6a8199dc03754",
