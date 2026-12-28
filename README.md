@@ -34,3 +34,5 @@ cd sunset-red-sun && bash build.sh
 - `scattering-lab/`: source of the hands-on Scattering Lab. `python3 build.py` puts the same Lab on every scattering address that was already shared (list `PAGES` in `build.py`), so an old link always opens the newest version.
 
 - `older-simulations/`: earlier versions of the scattering simulations, kept for reference. `scattering-3d/` is the source of one of them.
+
+- `labs/`: source of the Reflection, Mirage and Colour Labs. `core.js` is shared, `help.json` holds the "Kaise chalayein?" text of every Lab. `python3 build.py` writes them to `offline-simulations/` on the addresses that were already shared.
