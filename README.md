@@ -2,17 +2,9 @@
 
 Physics lesson videos and the code that draws them.
 
-## Videos (`videos/`)
+## Videos
 
-| File | What it is |
-|---|---|
-| `Why_Sun_Looks_Red_at_Sunset_Azeem_Red_Sun.mp4` | **Latest sunset lesson** (3:18): own voice, Urdu captions, simulation, red Sun at sunset |
-| `Why_Sun_Looks_Red_at_Sunset_Azeem_Full_Simulation.mp4` | Earlier: Sun still white in the main diagram |
-| `Why_Sun_Looks_Red_at_Sunset_Azeem_with_Simulation.mp4` | Earlier: simulation in three places only |
-| `Why_Sun_Looks_Red_at_Sunset_Azeem_Corrected.mp4` | Earlier: violet corrected as the shortest wavelength, no simulation |
-| `Why_Sun_Looks_Red_at_Sunset_Azeem.mp4` | First version: says blue is the shortest wavelength (wrong, it is violet) |
-| `Electromagnetic_Induction_Photo_Version.mp4` | Electromagnetic induction (2:00), photo of the teacher, computer voice |
-| `Electromagnetic_Induction_Grade12.mp4` | The same lesson with a cartoon teacher |
+The finished videos are on YouTube, not in this repository: https://www.youtube.com/channel/UCypXVC2DFAYmqxp3GYIxzwA
 
 ## Source
 
