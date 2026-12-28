@@ -8,7 +8,7 @@ import re,sys,glob,hashlib,base64,os,json
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));CHECK='--check' in sys.argv;stale=[]
 H='https://azeemjee04.github.io';COUNT='https://abacus.jasoncameron.dev'
 labs=['Scattering_Lab','Reflection_of_Light','Mirage','Why_Objects_Have_Colour']
-PAGES=['index.html','offline.html','404.html','lectures/index.html','entry-test/index.html']+sorted(glob.glob('offline-simulations/*.html')+glob.glob('worksheets/*.html'))
+PAGES=['index.html','offline.html','404.html','lectures/index.html','entry-test/index.html','entry-test/20-questions/index.html']+sorted(glob.glob('offline-simulations/*.html')+glob.glob('worksheets/*.html'))
 def write(f,s):
     if open(f,encoding='utf-8',newline='').read()!=s:
         stale.append(f)
@@ -17,7 +17,7 @@ def policy(s,f):
     n=[ "'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',s,re.S)]
     assert not re.search(r'<script[^>]+src=',s),f+': outside script'
     assert not re.search(r'<[a-z][^<>]*\son[a-z]+\s*=\s*["\']',re.sub(r'<script>.*?</script>','',s,flags=re.S)),f+': script inside a tag'
-    c="default-src 'none'; script-src "+(' '.join(n) or "'none'")+"; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' "+COUNT+"; frame-src 'self' "+H+"; base-uri 'none'; form-action 'none'; object-src 'none'"
+    c="default-src 'none'; script-src "+(' '.join(n) or "'none'")+"; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'"+(' blob:' if '20-questions' in f else '')+"; manifest-src 'self'; worker-src 'self'; connect-src 'self' "+COUNT+"; frame-src 'self' "+H+"; base-uri 'none'; form-action 'none'; object-src 'none'"
     return c
 for f in PAGES:
     s=open(f,encoding='utf-8',newline='').read();s=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>','',s)
