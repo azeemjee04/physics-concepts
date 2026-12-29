@@ -33,13 +33,13 @@ cd sunset-red-sun && bash build.sh
 
 - `lectures/`: the Video Lectures part of the app (its own look), with a banner for every lecture that opens on YouTube.
 
-- `entry-test/`: the Entry Test part of the app (its own look). A trial test of 20 MCQs on Force and Motion (three on a page, each answered only once, then Reason or a live board Explanation) and a contents list of 28 units with topics, sub-topics and curriculum marks. The question bank is not kept in this public repository.
+- `entry-test/`: the Entry Test part of the app (its own look). Only `20-questions/` is open to the public. `trial/` only leads there, so that old links still work. The question bank, the trial test and the list of units are not kept in this public repository.
 
 - `manifest.webmanifest`, `sw.js`, `offline.html`, `404.html`: make the website an app that installs on a phone and opens without internet.
 
 - `tools/publish.py`: **run it after any change of a published page.** It writes the security policy (only the page's own scripts may run) into every page and the file list into `sw.js`. `python3 tools/publish.py --check` tells whether everything is up to date.
 
-- `physics-lab/`: the Physics Lab part (simulations, worksheets, topic finder). `entry-test/trial/` holds the trial test and the contents list. Old addresses such as `/#simulations` and `entry-test/#quiz` lead there.
+- `physics-lab/`: the Physics Lab part (simulations, worksheets, topic finder). Old addresses such as `/#simulations` lead there.
 
 - `admissions/`: admission news with links to the universities' own pages. All items are in `admissions/news.json`, which the moving news line on Home, Entry Test and Admissions also reads. `until` is the last day (Pakistan time) on which an item is shown; `checked` is the day the official pages were read. Put in only what an official page says, and only admission after Intermediate to MBBS, BDS, engineering and computer science at BS level; `syllabus` holds the entry test syllabi. `python3 tools/news_check.py` prints the date lines of the official pages.
 - `admissions/criteria/`: merit formula and conditions of each university, with an aggregate calculator. The rules are in `admissions/criteria.json`: field, university, programme, parts of the formula (name, percent, kind), conditions, note, source, link. Put in only what an official page says, and change the "Read from the official pages on" date in the page after reading them again.
