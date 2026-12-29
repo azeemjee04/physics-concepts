@@ -8,7 +8,7 @@ import re,sys,glob,hashlib,base64,os,json
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));CHECK='--check' in sys.argv;stale=[]
 H='https://azeemjee04.github.io';COUNT='https://abacus.jasoncameron.dev'
 labs=['Scattering_Lab','Reflection_of_Light','Mirage','Why_Objects_Have_Colour']
-PAGES=['index.html','offline.html','404.html','lectures/index.html','entry-test/index.html','entry-test/20-questions/index.html','entry-test/trial/index.html','physics-lab/index.html','admissions/index.html','admissions/criteria/index.html']+sorted(glob.glob('offline-simulations/*.html')+glob.glob('worksheets/*.html'))
+PAGES=['index.html','offline.html','404.html','lectures/index.html','entry-test/index.html','entry-test/20-questions/index.html','entry-test/trial/index.html','physics-lab/index.html','admissions/index.html','admissions/criteria/index.html']+sorted(glob.glob('offline-simulations/*.html')+glob.glob('worksheets/*.html')+glob.glob('older-simulations/*.html'))
 def write(f,s):
     if open(f,encoding='utf-8',newline='').read()!=s:
         stale.append(f)
