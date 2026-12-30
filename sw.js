@@ -2,7 +2,7 @@
 // Each file is stored only if its sha-256 is exactly the published one, so a broken or changed download is never kept.
 const C = 'physics-concepts-pages';
 const CORE = {
- "": "63c096f4e9595faf788f65d9530d7eaf",
+ "": "45dcbaef6431bf0bd81b645b4509a920",
  "offline.html": "66107458f5699d2dc9bffbd8d343b0f5",
  "lectures/": "e9b5626d347ecaf9166a5e9588f6a085",
  "entry-test/": "8b1ac5757ab5e419fddcb543b3c0844f",
