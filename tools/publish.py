@@ -17,6 +17,8 @@ def policy(s,f):
     n=[ "'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',s,re.S)]
     assert not re.search(r'<script[^>]+src=',s),f+': outside script'
     assert not re.search(r'<[a-z][^<>]*\son[a-z]+\s*=\s*["\']',re.sub(r'<script>.*?</script>','',s,flags=re.S)),f+': script inside a tag'
+    # the 3D library is the one script file that is allowed: by its exact address, and the page checks its sha-384 (integrity)
+    if "'three-parts.js'" in s:n.append(H+'/physics-concepts/'+os.path.dirname(f)+'/three-parts.js')
     c="default-src 'none'; script-src "+(' '.join(n) or "'none'")+"; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'"+(' blob:' if '20-questions' in f else '')+"; manifest-src 'self'; worker-src 'self'; connect-src 'self' "+COUNT+"; frame-src 'self' "+H+"; base-uri 'none'; form-action 'none'; object-src 'none'"
     return c
 for f in PAGES:

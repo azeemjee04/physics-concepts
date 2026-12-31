@@ -33,7 +33,7 @@ cd sunset-red-sun && bash build.sh
 
 - `lectures/`: the Video Lectures part of the app (its own look), with a banner for every lecture that opens on YouTube.
 
-- `entry-test/`: the Entry Test part of the app (its own look). Only `20-questions/` is open to the public. `trial/` only leads there, so that old links still work. The question bank, the trial test and the list of units are not kept in this public repository.
+- `entry-test/`: the Entry Test part of the app (its own look). Only `20-questions/` is open to the public. `trial/` only leads there, so that old links still work. Its explanations are small interactive 3D lessons with voice; `three-parts.js` holds only the needed parts of three.js (MIT licence) and is loaded when a student opens an explanation. The question bank, the trial test and the list of units are not kept in this public repository.
 
 - `manifest.webmanifest`, `sw.js`, `offline.html`, `404.html`: make the website an app that installs on a phone and opens without internet.
 
